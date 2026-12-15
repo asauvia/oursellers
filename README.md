@@ -39,3 +39,4 @@ cd casmikadmin # or casmikcustomer, casmikexec, casmikpartner
 flutter pub get
 flutter run
 ```
+# oursellers
