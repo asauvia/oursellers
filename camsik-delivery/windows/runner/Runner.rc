@@ -89,11 +89,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "in.camsik" "\0"
+            VALUE "CompanyName", "in.rsellers" "\0"
             VALUE "FileDescription", "casmik_delivery_app" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "casmik_delivery_app" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 in.camsik. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 in.rsellers. All rights reserved." "\0"
             VALUE "OriginalFilename", "casmik_delivery_app.exe" "\0"
             VALUE "ProductName", "casmik_delivery_app" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

@@ -296,13 +296,23 @@ class DeliveryEarningsScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  const Icon(Icons.emoji_events_rounded, color: Color(0xFFEA580C), size: 20),
-                  const SizedBox(width: 6),
-                  Text('Weekly Milestone Bonus', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15.sp, color: const Color(0xFF7C2D12))),
-                ],
+              Expanded(
+                child: Row(
+                  children: [
+                    const Icon(Icons.emoji_events_rounded, color: Color(0xFFEA580C), size: 20),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        'Weekly Milestone Bonus',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15.sp, color: const Color(0xFF7C2D12)),
+                      ),
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3), decoration: BoxDecoration(color: const Color(0xFFEA580C), borderRadius: BorderRadius.circular(10)), child: Text('+₹500 Extra', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: Colors.white))),
             ],
           ),

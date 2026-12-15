@@ -8,7 +8,7 @@
 PRODUCT_NAME = casmik_delivery_app
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = in.camsik.casmikDeliveryApp
+PRODUCT_BUNDLE_IDENTIFIER = in.rsellers.casmikDeliveryApp
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 in.camsik. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 in.rsellers. All rights reserved.

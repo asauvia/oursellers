@@ -152,6 +152,7 @@ class _PartnerInspectionScreenState extends State<PartnerInspectionScreen> {
         if (widget.onOrderUpdated != null) {
           await widget.onOrderUpdated!();
         } else {
+          if (!mounted) return;
           context.read<OrdersCubit>().loadOrders();
         }
       },

@@ -1,4 +1,4 @@
-package `in`.camsik.delivery
+package `in`.rsellers.delivery
 
 import io.flutter.embedding.android.FlutterActivity
 

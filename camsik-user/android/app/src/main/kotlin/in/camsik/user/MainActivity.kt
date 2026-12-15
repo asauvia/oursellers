@@ -1,4 +1,4 @@
-package `in`.camsik.user
+package `in`.rsellers.user
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -12,9 +12,9 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
-    private val CHANNEL = "in.camsik.user/notifications"
-    private val NOTIF_CHANNEL_ID = "camsik_orders_channel"
-    private val NOTIF_CHANNEL_NAME = "Camsik Order Updates"
+    private val CHANNEL = "in.rsellers.user/notifications"
+    private val NOTIF_CHANNEL_ID = "rsellers_orders_channel"
+    private val NOTIF_CHANNEL_NAME = "rsellers Order Updates"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -24,7 +24,7 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "showNotification" -> {
-                    val title = call.argument<String>("title") ?: "Camsik Order Update"
+                    val title = call.argument<String>("title") ?: "rsellers Order Update"
                     val message = call.argument<String>("message") ?: "Your order has been updated."
                     val orderId = call.argument<String>("orderId") ?: ""
                     showAndroidNotification(title, message, orderId)
@@ -39,7 +39,7 @@ class MainActivity : FlutterActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val importance = NotificationManager.IMPORTANCE_HIGH
             val channel = NotificationChannel(NOTIF_CHANNEL_ID, NOTIF_CHANNEL_NAME, importance).apply {
-                description = "Real-time updates for Camsik device orders and payouts"
+                description = "Real-time updates for rsellers device orders and payouts"
                 enableLights(true)
                 enableVibration(true)
             }

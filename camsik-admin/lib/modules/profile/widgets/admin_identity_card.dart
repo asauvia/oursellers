@@ -19,11 +19,19 @@ class AdminIdentityCard extends StatelessWidget {
         duration: const Duration(seconds: 2),
         content: const Row(
           children: [
-            Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 18),
+            Icon(
+              Icons.check_circle_rounded,
+              color: Color(0xFF10B981),
+              size: 18,
+            ),
             SizedBox(width: 10),
             Text(
               'Email copied to clipboard',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Colors.white),
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                color: Colors.white,
+              ),
             ),
           ],
         ),
@@ -33,8 +41,8 @@ class AdminIdentityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userName = profileUser?.name ?? 'Camsik Super Admin';
-    final userEmail = profileUser?.email ?? 'admin@camsik.com';
+    final userName = profileUser?.name ?? 'oursellers Super Admin';
+    final userEmail = profileUser?.email ?? 'admin@oursellers.com';
     final userRole = (profileUser?.role ?? 'superadmin').toUpperCase();
 
     return Container(
@@ -57,7 +65,11 @@ class AdminIdentityCard extends StatelessWidget {
             decoration: const BoxDecoration(
               borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               gradient: LinearGradient(
-                colors: [Color(0xFF7C3AED), Color(0xFF6366F1), Color(0xFF3B82F6)],
+                colors: [
+                  Color(0xFF7C3AED),
+                  Color(0xFF6366F1),
+                  Color(0xFF3B82F6),
+                ],
               ),
             ),
           ),
@@ -81,7 +93,9 @@ class AdminIdentityCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF7C3AED).withValues(alpha: 0.28),
+                            color: const Color(
+                              0xFF7C3AED,
+                            ).withValues(alpha: 0.28),
                             blurRadius: 14,
                             offset: const Offset(0, 6),
                           ),
@@ -107,7 +121,9 @@ class AdminIdentityCard extends StatelessWidget {
                           border: Border.all(color: Colors.white, width: 2.5),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF10B981).withValues(alpha: 0.5),
+                              color: const Color(
+                                0xFF10B981,
+                              ).withValues(alpha: 0.5),
                               blurRadius: 4,
                             ),
                           ],
@@ -162,16 +178,26 @@ class AdminIdentityCard extends StatelessWidget {
                         runSpacing: 6,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3.5),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 3.5,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFF3E8FF),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: const Color(0xFFD8B4FE), width: 0.8),
+                              border: Border.all(
+                                color: const Color(0xFFD8B4FE),
+                                width: 0.8,
+                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.shield_rounded, size: 11, color: Color(0xFF7C3AED)),
+                                const Icon(
+                                  Icons.shield_rounded,
+                                  size: 11,
+                                  color: Color(0xFF7C3AED),
+                                ),
                                 const SizedBox(width: 4),
                                 Text(
                                   userRole,
@@ -186,11 +212,17 @@ class AdminIdentityCard extends StatelessWidget {
                             ),
                           ),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3.5,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFDCFCE7),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: const Color(0xFF86EFAC), width: 0.8),
+                              border: Border.all(
+                                color: const Color(0xFF86EFAC),
+                                width: 0.8,
+                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

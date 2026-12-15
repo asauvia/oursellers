@@ -1,15 +1,15 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  FileText, 
-  ShieldAlert, 
-  CheckCircle2, 
-  RefreshCw, 
-  Truck, 
-  Zap, 
-  Scale, 
-  AlertTriangle, 
-  ChevronRight, 
+import {
+  FileText,
+  ShieldAlert,
+  CheckCircle2,
+  RefreshCw,
+  Truck,
+  Zap,
+  Scale,
+  AlertTriangle,
+  ChevronRight,
   Building2,
   Clock,
   HelpCircle
@@ -18,8 +18,8 @@ import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
 
 export const metadata = {
-  title: 'Terms of Service & User Agreement | Camsik ReCommerce',
-  description: 'Review the Terms of Service for Camsik Electronics Pvt. Ltd. governing device buyback, physical diagnostics, certified refurbished sales, warranties, and exchanges.',
+  title: 'Terms of Service & User Agreement | oursellers ReCommerce',
+  description: 'Review the Terms of Service for oursellers Electronics Pvt. Ltd. governing device buyback, physical diagnostics, certified refurbished sales, warranties, and exchanges.',
 };
 
 export default function TermsOfServicePage() {
@@ -48,7 +48,7 @@ export default function TermsOfServicePage() {
                 Terms of Service
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                These terms govern your access to Camsik’s services—including selling pre-owned electronics, purchasing certified refurbished gadgets, exchanging equipment, and scheduling doorstep pickups.
+                These terms govern your access to oursellers’s services—including selling pre-owned electronics, purchasing certified refurbished gadgets, exchanging equipment, and scheduling doorstep pickups.
               </p>
             </div>
 
@@ -63,7 +63,7 @@ export default function TermsOfServicePage() {
               </div>
               <div className="flex items-center gap-2">
                 <Building2 size={14} className="text-blue-400" />
-                <span>Camsik Electronics Pvt. Ltd.</span>
+                <span>oursellers Electronics Pvt. Ltd.</span>
               </div>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function TermsOfServicePage() {
                     <span>Need Clarification?</span>
                   </div>
                   <p>
-                    Contact our legal team at <a href="mailto:sellatcamsik@gmail.com" className="text-purple-400 underline">sellatcamsik@gmail.com</a> or call our helpline at <span className="text-white">+91 8976000010</span>.
+                    Contact our legal team at <a href="mailto:sellatoursellers@gmail.com" className="text-purple-400 underline">sellatoursellers@gmail.com</a> or call our helpline at <span className="text-white">+91 8976000010</span>.
                   </p>
                 </div>
               </div>
@@ -115,10 +115,10 @@ export default function TermsOfServicePage() {
                   1. Acceptance of Terms &amp; Eligibility
                 </h2>
                 <p>
-                  By creating an account, browsing, requesting a quote, booking a doorstep pickup, purchasing refurbished electronics, or utilizing any services provided by <strong>Camsik Electronics Pvt. Ltd.</strong>, you acknowledge that you have read, understood, and agreed to be bound by these Terms of Service.
+                  By creating an account, browsing, requesting a quote, booking a doorstep pickup, purchasing refurbished electronics, or utilizing any services provided by <strong>oursellers Electronics Pvt. Ltd.</strong>, you acknowledge that you have read, understood, and agreed to be bound by these Terms of Service.
                 </p>
                 <p>
-                  To transact on Camsik, you must be at least <strong>18 years of age</strong> and legally capable of entering into binding contracts under the Indian Contract Act, 1872. If you are under 18, you may only transact with the explicit involvement and consent of a parent or legal guardian.
+                  To transact on oursellers, you must be at least <strong>18 years of age</strong> and legally capable of entering into binding contracts under the Indian Contract Act, 1872. If you are under 18, you may only transact with the explicit involvement and consent of a parent or legal guardian.
                 </p>
               </section>
 
@@ -132,7 +132,7 @@ export default function TermsOfServicePage() {
                   2. Device Ownership &amp; Zero Tolerance Anti-Theft Policy
                 </h2>
                 <p>
-                  As a seller on Camsik, you explicitly represent, warrant, and certify that:
+                  As a seller on oursellers, you explicitly represent, warrant, and certify that:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-xs text-slate-300">
                   <li><strong>Lawful Sole Owner:</strong> You are the sole, rightful, and lawful legal owner of the device offered for sale or exchange.</li>
@@ -143,7 +143,7 @@ export default function TermsOfServicePage() {
                 </ul>
                 <div className="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/30 text-xs text-amber-200">
                   <strong className="block mb-1">Police / Law Enforcement Escalation:</strong>
-                  Camsik logs all IMEI numbers and hardware serials. If a device is detected as blacklisted, stolen, or associated with a police FIR, Camsik will immediately suspend the transaction, retain the hardware, and provide the seller&apos;s KYC details to cybercrime and local law enforcement authorities.
+                  oursellers logs all IMEI numbers and hardware serials. If a device is detected as blacklisted, stolen, or associated with a police FIR, oursellers will immediately suspend the transaction, retain the hardware, and provide the seller&apos;s KYC details to cybercrime and local law enforcement authorities.
                 </div>
               </section>
 
@@ -174,7 +174,7 @@ export default function TermsOfServicePage() {
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-xs text-slate-300">
                   <li><strong>Spot Payment:</strong> The exact agreed amount is transferred instantly to your verified UPI VPA or Bank Account via IMPS. Funds credit in your account in real-time before you release the device.</li>
-                  <li><strong>Finality of Sale:</strong> Upon receipt of the electronic payout and execution of the digital bill of sale, all legal title, ownership, rights, and claims to the device transfer unconditionally and irrevocably to Camsik.</li>
+                  <li><strong>Finality of Sale:</strong> Upon receipt of the electronic payout and execution of the digital bill of sale, all legal title, ownership, rights, and claims to the device transfer unconditionally and irrevocably to oursellers.</li>
                   <li><strong>No Returns on Sold Devices:</strong> Because devices undergo immediate factory-grade data wiping and enter the refurbishment stream, a completed sale cannot be cancelled, reversed, or refunded by the seller.</li>
                 </ul>
               </section>
@@ -189,12 +189,12 @@ export default function TermsOfServicePage() {
                   5. Certified Refurbished Products &amp; Warranty Policy
                 </h2>
                 <p>
-                  All refurbished smartphones, laptops, MacBooks, tablets, and cameras sold on Camsik undergo rigorous testing and are backed by certified warranty coverage:
+                  All refurbished smartphones, laptops, MacBooks, tablets, and cameras sold on oursellers undergo rigorous testing and are backed by certified warranty coverage:
                 </p>
                 <div className="space-y-3 text-xs">
                   <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
                     <strong className="text-emerald-400 block mb-1">Standard Warranty Period:</strong>
-                    Every certified device comes with either a <strong>6-Month</strong> or <strong>1-Year</strong> Camsik Functional Warranty as explicitly designated on the product page.
+                    Every certified device comes with either a <strong>6-Month</strong> or <strong>1-Year</strong> oursellers Functional Warranty as explicitly designated on the product page.
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
                     <strong className="text-emerald-400 block mb-1">What Is Covered:</strong>
@@ -206,7 +206,7 @@ export default function TermsOfServicePage() {
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
                     <strong className="text-blue-400 block mb-1">7-Day Replacement Guarantee:</strong>
-                    If your purchased device arrives Dead On Arrival (DOA) or exhibits a verifiable functional hardware defect within 7 days of delivery, Camsik will repair or provide an exact like-for-like replacement at zero cost.
+                    If your purchased device arrives Dead On Arrival (DOA) or exhibits a verifiable functional hardware defect within 7 days of delivery, oursellers will repair or provide an exact like-for-like replacement at zero cost.
                   </div>
                 </div>
               </section>
@@ -245,10 +245,10 @@ export default function TermsOfServicePage() {
                   8. Limitation of Liability &amp; Indemnity
                 </h2>
                 <p className="text-xs text-slate-400">
-                  To the fullest extent permitted by applicable Indian law, Camsik Electronics Pvt. Ltd., its directors, officers, employees, and authorized agents shall not be liable for any indirect, punitive, special, or consequential damages, including loss of data, loss of business goodwill, or data recovery fees resulting from the factory reset and sanitization of sold devices.
+                  To the fullest extent permitted by applicable Indian law, oursellers Electronics Pvt. Ltd., its directors, officers, employees, and authorized agents shall not be liable for any indirect, punitive, special, or consequential damages, including loss of data, loss of business goodwill, or data recovery fees resulting from the factory reset and sanitization of sold devices.
                 </p>
                 <p className="text-xs text-slate-400">
-                  You agree to defend, indemnify, and hold harmless Camsik from any claims, damages, liabilities, or expenses (including legal fees) arising from any breach of your ownership warranties or submission of stolen/encumbered hardware.
+                  You agree to defend, indemnify, and hold harmless oursellers from any claims, damages, liabilities, or expenses (including legal fees) arising from any breach of your ownership warranties or submission of stolen/encumbered hardware.
                 </p>
               </section>
 

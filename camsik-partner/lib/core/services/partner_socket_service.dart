@@ -62,6 +62,8 @@ class PartnerSocketService {
           _scheduleReconnect(partnerId);
         });
       } else {
+        _client?.close(force: true);
+        _client = null;
         _scheduleReconnect(partnerId);
       }
     } catch (_) {

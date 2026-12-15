@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 // ── ROBUST IMAGE RENDERER (ASSETS, NETWORK & GRACEFUL FALLBACK) ──
-class CamsikSmartImage extends StatelessWidget {
+class oursellersSmartImage extends StatelessWidget {
   final String? image;
   final double? width;
   final double? height;
@@ -10,7 +10,7 @@ class CamsikSmartImage extends StatelessWidget {
   final double iconSize;
   final Color iconColor;
 
-  const CamsikSmartImage({
+  const oursellersSmartImage({
     super.key,
     required this.image,
     this.width,
@@ -24,7 +24,8 @@ class CamsikSmartImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final raw = (image ?? '').trim();
-    final defaultFallback = fallback ?? Icon(Icons.devices, size: iconSize, color: iconColor);
+    final defaultFallback =
+        fallback ?? Icon(Icons.devices, size: iconSize, color: iconColor);
 
     if (raw.isEmpty) {
       return defaultFallback;
@@ -45,7 +46,8 @@ class CamsikSmartImage extends StatelessWidget {
               child: CircularProgressIndicator(
                 strokeWidth: 2,
                 value: loadingProgress.expectedTotalBytes != null
-                    ? loadingProgress.cumulativeBytesLoaded / (loadingProgress.expectedTotalBytes ?? 1)
+                    ? loadingProgress.cumulativeBytesLoaded /
+                          (loadingProgress.expectedTotalBytes ?? 1)
                     : null,
                 color: const Color(0xFF059669),
               ),

@@ -1,22 +1,22 @@
 'use client';
 import React, { useState, useRef } from 'react';
 import { deliveryAgents } from '@/lib/casmikData';
-import { 
-  User, 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Truck, 
-  Star, 
-  Edit3, 
-  Camera, 
-  CheckCircle, 
-  Shield, 
-  FileText, 
-  LogOut, 
-  Upload, 
-  Eye, 
-  X, 
+import {
+  User,
+  Phone,
+  Mail,
+  MapPin,
+  Truck,
+  Star,
+  Edit3,
+  Camera,
+  CheckCircle,
+  Shield,
+  FileText,
+  LogOut,
+  Upload,
+  Eye,
+  X,
   CheckCircle2,
   Building2,
   CreditCard,
@@ -48,7 +48,7 @@ export default function DeliveryProfile() {
   const [email, setEmail] = useState('raghu.sharma@casmikfleet.in');
   const [address, setAddress] = useState('Flat 402, Green Glen Layout, Bellandur, Bengaluru - 560103');
   const [emergencyPhone, setEmergencyPhone] = useState('+91 98450 11223 (Brother)');
-  
+
   const [previewDoc, setPreviewDoc] = useState<{ label: string; url: string } | null>(null);
   const [uploadSuccess, setUploadSuccess] = useState<string | null>(null);
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -113,7 +113,7 @@ export default function DeliveryProfile() {
           {/* Executive ID Badge Card */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 p-6 text-white shadow-xl shadow-slate-900/15">
             <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
-            
+
             <div className="flex flex-col items-center text-center relative z-10">
               <div className="relative mb-4">
                 <img
@@ -185,7 +185,7 @@ export default function DeliveryProfile() {
                 <Building2 size={15} className="text-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="font-bold text-slate-900">Base Processing Hub</p>
-                  <p className="text-slate-400 mt-0.5">Camsik Hub #12, 100ft Road, 4th Block Koramangala</p>
+                  <p className="text-slate-400 mt-0.5">oursellers Hub #12, 100ft Road, 4th Block Koramangala</p>
                 </div>
               </div>
             </div>
@@ -228,7 +228,7 @@ export default function DeliveryProfile() {
               <div>
                 <h4 className="text-base font-black text-emerald-900">100% KYC Verified Delivery Agent</h4>
                 <p className="text-xs text-emerald-700 mt-0.5">
-                  Aadhaar, Driving License, Background Check, and Vehicle RC verified by Camsik Security.
+                  Aadhaar, Driving License, Background Check, and Vehicle RC verified by oursellers Security.
                 </p>
               </div>
             </div>

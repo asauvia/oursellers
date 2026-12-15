@@ -3,18 +3,18 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { orders as defaultOrders, partners, deliveryAgents, getOrderStatusLabel, getOrderStatusColor, getTypeColor } from '@/lib/casmikData';
 import type { Order, OrderStatus, DeliveryAgent, Partner } from '@/lib/casmikData';
-import { 
-  Search, 
-  Eye, 
-  UserCheck, 
-  X, 
-  AlertCircle, 
-  Wifi, 
-  WifiOff, 
-  RefreshCw, 
-  CheckCircle2, 
-  ChevronDown, 
-  SlidersHorizontal, 
+import {
+  Search,
+  Eye,
+  UserCheck,
+  X,
+  AlertCircle,
+  Wifi,
+  WifiOff,
+  RefreshCw,
+  CheckCircle2,
+  ChevronDown,
+  SlidersHorizontal,
   CheckCircle,
   Truck,
   Phone,
@@ -168,7 +168,7 @@ const getAvailableDeliveryAgents = (): DeliveryAgent[] => {
           return clean;
         }
       }
-    } catch {}
+    } catch { }
   }
   return [];
 };
@@ -245,7 +245,7 @@ export default function AdminOrders({
             setLivePartners(data.partners.filter((p: Partner) => p.status === 'active'));
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     };
     fetchLivePartners();
     window.addEventListener('casmik_partners_updated', fetchLivePartners);
@@ -377,14 +377,14 @@ export default function AdminOrders({
   const filtered = orderList
     .filter(o =>
       (o.orderNumber.toLowerCase().includes(query.toLowerCase()) ||
-       o.customerName.toLowerCase().includes(query.toLowerCase()) ||
-       o.deviceName.toLowerCase().includes(query.toLowerCase()) ||
-       (o.city && o.city.toLowerCase().includes(query.toLowerCase()))) &&
+        o.customerName.toLowerCase().includes(query.toLowerCase()) ||
+        o.deviceName.toLowerCase().includes(query.toLowerCase()) ||
+        (o.city && o.city.toLowerCase().includes(query.toLowerCase()))) &&
       (filterType === 'all' || o.type === filterType) &&
-      (filterStatus === 'all' || 
-       (filterStatus === 'pending'
-         ? ['created', 'assigned', 'accepted', 'pickup_scheduled'].includes(o.status)
-         : o.status === filterStatus))
+      (filterStatus === 'all' ||
+        (filterStatus === 'pending'
+          ? ['created', 'assigned', 'accepted', 'pickup_scheduled'].includes(o.status)
+          : o.status === filterStatus))
     )
     .sort((a, b) => {
       const timeA = Math.max(new Date(a.createdAt || 0).getTime(), new Date(a.updatedAt || 0).getTime());
@@ -459,7 +459,7 @@ export default function AdminOrders({
   const rankedPartners = React.useMemo(() => {
     if (!assignModal) return [];
     const pool = livePartners.length > 0 ? livePartners : partners.filter(p => p.status === 'active');
-    
+
     const withProx = pool.map(partner => {
       const prox = getPartnerProximity(partner, assignModal.pinCode, assignModal.city);
       return { partner, ...prox };
@@ -522,7 +522,7 @@ export default function AdminOrders({
         const pList: Order[] = rawPartner ? JSON.parse(rawPartner) : [];
         const filteredPList = pList.filter(o => o.id !== updatedOrder.id);
         localStorage.setItem('casmik_partner_orders_v1', JSON.stringify([updatedOrder, ...filteredPList]));
-      } catch {}
+      } catch { }
       window.dispatchEvent(new Event('casmik_orders_updated'));
       window.dispatchEvent(new Event('casmik_partner_orders_updated'));
     }
@@ -556,7 +556,7 @@ export default function AdminOrders({
       type: 'status_update',
       targetRole: 'all',
       title: `Order #${assignModal.orderNumber} Assigned to Partner`,
-      shortDetails: `Admin assigned Order #${assignModal.orderNumber} (${assignModal.deviceName}) to partner "${partner?.storeName || 'Camsik Partner'}" for pickup & processing.`,
+      shortDetails: `Admin assigned Order #${assignModal.orderNumber} (${assignModal.deviceName}) to partner "${partner?.storeName || 'oursellers Partner'}" for pickup & processing.`,
       orderNumber: assignModal.orderNumber,
       deviceName: assignModal.deviceName,
       customerName: assignModal.customerName,
@@ -590,7 +590,7 @@ export default function AdminOrders({
           const pList: Order[] = JSON.parse(raw);
           localStorage.setItem('casmik_partner_orders_v1', JSON.stringify(pList.filter(o => o.id !== orderId)));
         }
-      } catch {}
+      } catch { }
       window.dispatchEvent(new Event('casmik_orders_updated'));
       window.dispatchEvent(new Event('casmik_partner_orders_updated'));
     }
@@ -601,7 +601,7 @@ export default function AdminOrders({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ orderId, partnerId: null, partnerName: null, status: updatedOrder.status }),
       });
-    } catch {}
+    } catch { }
   };
 
   const handleUnassignDelivery = async (orderId: string) => {
@@ -631,7 +631,7 @@ export default function AdminOrders({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ orderId, deliveryAgentId: null, deliveryAgentName: null, deliveryAgentPhone: null, status: updatedOrder.status }),
       });
-    } catch {}
+    } catch { }
   };
 
   const handleAssignDelivery = async () => {
@@ -676,7 +676,7 @@ export default function AdminOrders({
             localStorage.setItem('casmik_partner_orders_v1', JSON.stringify(upPartner));
           }
         }
-      } catch {}
+      } catch { }
       window.dispatchEvent(new Event('casmik_orders_updated'));
       window.dispatchEvent(new Event('casmik_partner_orders_updated'));
     }
@@ -790,9 +790,8 @@ export default function AdminOrders({
         <div>
           <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
             Orders Management
-            <span className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full ${
-              isConnected ? 'bg-green-100 text-green-700' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-            }`}>
+            <span className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full ${isConnected ? 'bg-green-100 text-green-700' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+              }`}>
               {isConnected ? <Wifi size={10} /> : <CheckCircle2 size={11} />}
               {isConnected ? 'Live Supabase' : `Active (${orderList.length} Orders)`}
             </span>
@@ -810,9 +809,8 @@ export default function AdminOrders({
       <div className="flex gap-2">
         {[{ id: 'list', label: '📋 Orders List' }, { id: 'live', label: '🔴 Live Tracker' }].map(tab => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id as any)}
-            className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
-              activeTab === tab.id ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-white border border-gray-200 text-gray-600 hover:border-primary/40'
-            }`}>
+            className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === tab.id ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-white border border-gray-200 text-gray-600 hover:border-primary/40'
+              }`}>
             {tab.label}
           </button>
         ))}
@@ -834,11 +832,10 @@ export default function AdminOrders({
               <div
                 key={s.label}
                 onClick={() => setFilterStatus(s.statusKey)}
-                className={`bg-white rounded-2xl p-4 border shadow-sm cursor-pointer hover:shadow-md transition-all hover:scale-[1.02] ${
-                  filterStatus === s.statusKey
+                className={`bg-white rounded-2xl p-4 border shadow-sm cursor-pointer hover:shadow-md transition-all hover:scale-[1.02] ${filterStatus === s.statusKey
                     ? 'border-primary ring-2 ring-primary/20 bg-primary/5'
                     : 'border-gray-100 hover:border-gray-300'
-                }`}
+                  }`}
                 title={`Click to filter by ${s.label}`}
               >
                 <div className="flex items-center gap-3">
@@ -1041,11 +1038,10 @@ export default function AdminOrders({
                               setAssignModal(order);
                               setSelectedPartner(order.partnerId || '');
                             }}
-                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                              order.partnerId
+                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${order.partnerId
                                 ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-600 hover:text-white border border-emerald-300'
                                 : 'bg-green-50 text-green-700 hover:bg-green-600 hover:text-white border border-green-200'
-                            }`}
+                              }`}
                             title={order.partnerId ? `Partner: ${order.partnerName} (Click to reassign/change)` : 'Assign Partner Store'}
                           >
                             <UserCheck size={13} />
@@ -1053,11 +1049,10 @@ export default function AdminOrders({
                           <button
                             type="button"
                             onClick={() => openAssignDeliveryModal(order)}
-                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                              order.deliveryAgentId
+                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${order.deliveryAgentId
                                 ? 'bg-blue-100 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-300'
                                 : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white border border-indigo-200'
-                            }`}
+                              }`}
                             title={order.deliveryAgentId ? `Rider: ${order.deliveryAgentName} (Click to reassign)` : 'Assign Delivery Executive'}
                           >
                             <Truck size={13} />
@@ -1134,13 +1129,12 @@ export default function AdminOrders({
                             type="button"
                             disabled={isPast}
                             onClick={() => handleStatusChange(selectedOrder.id, btn.key as OrderStatus)}
-                            className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-all ${
-                              isPast
+                            className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-all ${isPast
                                 ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed line-through'
                                 : selectedOrder.status === btn.key
-                                ? btn.activeClass
-                                : `${btn.inactiveClass} cursor-pointer`
-                            }`}
+                                  ? btn.activeClass
+                                  : `${btn.inactiveClass} cursor-pointer`
+                              }`}
                           >
                             {btn.label}
                           </button>
@@ -1225,18 +1219,17 @@ export default function AdminOrders({
                       <h4 className="font-bold text-slate-900 text-xs">Device & IMEI Verification Report</h4>
                     </div>
                   </div>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                    selectedOrder.deviceVerificationStatus === 'verified' || selectedOrder.deviceVerificationId
+                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${selectedOrder.deviceVerificationStatus === 'verified' || selectedOrder.deviceVerificationId
                       ? 'bg-emerald-100 text-emerald-800'
                       : selectedOrder.deviceVerificationStatus === 'mismatch'
-                      ? 'bg-amber-100 text-amber-800'
-                      : 'bg-slate-200 text-slate-700'
-                  }`}>
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-slate-200 text-slate-700'
+                    }`}>
                     {selectedOrder.deviceVerificationStatus === 'verified' || selectedOrder.deviceVerificationId
                       ? '✓ Verified'
                       : selectedOrder.deviceVerificationStatus === 'mismatch'
-                      ? '⚠ Mismatch'
-                      : 'Pending Inspection'}
+                        ? '⚠ Mismatch'
+                        : 'Pending Inspection'}
                   </span>
                 </div>
 
@@ -1268,7 +1261,7 @@ export default function AdminOrders({
                   <div>
                     <span className="text-[11px] text-gray-500 block">Verification Engine</span>
                     <span className="font-medium text-gray-700">
-                      {selectedOrder.verificationProvider || 'Camsik Local Engine'}
+                      {selectedOrder.verificationProvider || 'oursellers Local Engine'}
                     </span>
                   </div>
                   <div>
@@ -1287,7 +1280,7 @@ export default function AdminOrders({
                           verificationId: selectedOrder.deviceVerificationId || 'CAM-IMEI-VERIFIED',
                           status: selectedOrder.deviceVerificationStatus || 'verified',
                           source: 'local',
-                          providerName: selectedOrder.verificationProvider || 'Camsik Local Engine',
+                          providerName: selectedOrder.verificationProvider || 'oursellers Local Engine',
                           timestamp: selectedOrder.verificationTimestamp || selectedOrder.createdAt,
                           device: {
                             brand: selectedOrder.deviceBrand || 'Brand',
@@ -1314,7 +1307,7 @@ export default function AdminOrders({
                             carrierLock: 'Unlocked',
                             activationStatus: 'Activated',
                           },
-                          notes: ['Verified through Camsik Selling Flow Gate.'],
+                          notes: ['Verified through oursellers Selling Flow Gate.'],
                         });
                       }}
                       className="px-3 py-1.5 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 font-bold text-xs flex items-center gap-1 shadow-sm"
@@ -1539,11 +1532,10 @@ export default function AdminOrders({
                     key={partner.id}
                     type="button"
                     onClick={() => setSelectedPartner(partner.id)}
-                    className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer ${
-                      selectedPartner === partner.id
+                    className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer ${selectedPartner === partner.id
                         ? 'border-primary bg-primary/5 ring-2 ring-primary/20 shadow-sm'
                         : 'border-gray-100 hover:border-gray-200 bg-white'
-                    }`}
+                      }`}
                   >
                     <img
                       src={partner.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80'}
@@ -1669,19 +1661,17 @@ export default function AdminOrders({
                     <div
                       key={agent.id}
                       onClick={() => setSelectedDeliveryAgentId(agent.id)}
-                      className={`w-full flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
-                        isSelected
+                      className={`w-full flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${isSelected
                           ? 'border-blue-600 bg-blue-50/70 shadow-sm'
                           : 'border-gray-100 hover:border-gray-200 bg-white'
-                      }`}
+                        }`}
                     >
                       <img src={agent.avatar} alt={agent.name} className="w-11 h-11 rounded-2xl object-cover border border-gray-200 flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <p className="text-xs font-black text-gray-900 truncate">{agent.name}</p>
-                          <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
-                            agent.status === 'online' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
-                          }`}>
+                          <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${agent.status === 'online' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
+                            }`}>
                             {agent.status}
                           </span>
                           {isPinMatch && (

@@ -55,24 +55,36 @@ class _ExchangeSelectOldStepState extends State<ExchangeSelectOldStep> {
       {'id': 'all', 'label': 'All Devices', 'icon': Icons.apps_rounded},
       {'id': 'cat-dslr', 'label': 'Cameras', 'icon': Icons.camera_alt_rounded},
       {'id': 'cat-lens', 'label': 'Lenses', 'icon': Icons.camera_rounded},
-      {'id': 'cat-smartphone', 'label': 'Smartphones', 'icon': Icons.phone_iphone_rounded},
-      {'id': 'cat-laptop', 'label': 'Laptops', 'icon': Icons.laptop_mac_rounded},
+      {
+        'id': 'cat-smartphone',
+        'label': 'Smartphones',
+        'icon': Icons.phone_iphone_rounded,
+      },
+      {
+        'id': 'cat-laptop',
+        'label': 'Laptops',
+        'icon': Icons.laptop_mac_rounded,
+      },
     ];
 
     var filtered = widget.tradeInDevices;
     if (widget.categoryFilter != 'all') {
       filtered = filtered
-          .where((d) =>
-              (d['categoryId'] as String? ?? '').toLowerCase() ==
-              widget.categoryFilter.toLowerCase())
+          .where(
+            (d) =>
+                (d['categoryId'] as String? ?? '').toLowerCase() ==
+                widget.categoryFilter.toLowerCase(),
+          )
           .toList();
     }
     if (widget.searchQuery.trim().isNotEmpty) {
       final q = widget.searchQuery.toLowerCase().trim();
       filtered = filtered
-          .where((d) =>
-              (d['name'] as String? ?? '').toLowerCase().contains(q) ||
-              (d['brand'] as String? ?? '').toLowerCase().contains(q))
+          .where(
+            (d) =>
+                (d['name'] as String? ?? '').toLowerCase().contains(q) ||
+                (d['brand'] as String? ?? '').toLowerCase().contains(q),
+          )
           .toList();
     }
 
@@ -160,7 +172,8 @@ class _ExchangeSelectOldStepState extends State<ExchangeSelectOldStep> {
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: InkWell(
-                        onTap: () => widget.onCategoryChanged(cat['id'] as String),
+                        onTap: () =>
+                            widget.onCategoryChanged(cat['id'] as String),
                         borderRadius: BorderRadius.circular(24),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
@@ -231,7 +244,10 @@ class _ExchangeSelectOldStepState extends State<ExchangeSelectOldStep> {
               // Guaranteed Exchange Bonus Banner
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7.5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7.5,
+                ),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFFF5F3FF), Color(0xFFEDE9FE)],
@@ -329,7 +345,7 @@ class _ExchangeSelectOldStepState extends State<ExchangeSelectOldStep> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0xFFF1F5F9)),
               ),
-              child: CamsikSmartImage(
+              child: oursellersSmartImage(
                 image: image,
                 fit: BoxFit.contain,
                 iconSize: 30,
@@ -431,9 +447,7 @@ class _ExchangeSelectOldStepState extends State<ExchangeSelectOldStep> {
                             colors: [Color(0xFFEDE9FE), Color(0xFFDDD6FE)],
                           ),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(
-                            color: const Color(0x80C4B5FD),
-                          ),
+                          border: Border.all(color: const Color(0x80C4B5FD)),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
@@ -533,7 +547,10 @@ class _ExchangeSelectOldStepState extends State<ExchangeSelectOldStep> {
               style: OutlinedButton.styleFrom(
                 foregroundColor: const Color(0xFF7C3AED),
                 side: const BorderSide(color: Color(0xFFDDD6FE)),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -545,4 +562,3 @@ class _ExchangeSelectOldStepState extends State<ExchangeSelectOldStep> {
     );
   }
 }
-

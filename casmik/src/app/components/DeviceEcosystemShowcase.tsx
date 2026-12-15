@@ -87,7 +87,7 @@ export default function DeviceEcosystemShowcase() {
             One Platform to <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Sell, Buy &amp; Exchange</span> All Tech
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
-            Whether upgrading your daily smartphone, liquidating studio gear, or picking up a certified MacBook, Camsik delivers peak value with 100% security.
+            Whether upgrading your daily smartphone, liquidating studio gear, or picking up a certified MacBook, oursellers delivers peak value with 100% security.
           </p>
         </div>
 

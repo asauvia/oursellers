@@ -6,23 +6,24 @@ import '../../widgets/auth_input_field.dart';
 import 'bloc/auth_cubit.dart';
 import 'bloc/auth_state.dart';
 
-class CamsikAuthScreen extends StatefulWidget {
+class oursellersAuthScreen extends StatefulWidget {
   final Function(UserProfile) onAuthSuccess;
   final UserProfile initialProfile;
 
-  const CamsikAuthScreen({
+  const oursellersAuthScreen({
     super.key,
     required this.onAuthSuccess,
     required this.initialProfile,
   });
 
   @override
-  State<CamsikAuthScreen> createState() => _CamsikAuthScreenState();
+  State<oursellersAuthScreen> createState() => _oursellersAuthScreenState();
 }
 
-class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
+class _oursellersAuthScreenState extends State<oursellersAuthScreen> {
   final TextEditingController _loginIdController = TextEditingController();
-  final TextEditingController _loginPasswordController = TextEditingController();
+  final TextEditingController _loginPasswordController =
+      TextEditingController();
 
   final TextEditingController _regNameController = TextEditingController();
   final TextEditingController _regPhoneController = TextEditingController();
@@ -78,15 +79,17 @@ class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state.isAuthenticated && state.user != null) {
-          widget.onAuthSuccess(UserProfile(
-            name: state.user!.name,
-            phone: state.user!.phone,
-            email: state.user!.email,
-            avatarIndex: 0,
-            upiId: '',
-            bankAccount: '',
-            address: '',
-          ));
+          widget.onAuthSuccess(
+            UserProfile(
+              name: state.user!.name,
+              phone: state.user!.phone,
+              email: state.user!.email,
+              avatarIndex: 0,
+              upiId: '',
+              bankAccount: '',
+              address: '',
+            ),
+          );
         } else if (state.isFailure && state.errorMessage != null) {
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
           ScaffoldMessenger.of(context).showSnackBar(
@@ -121,21 +124,31 @@ class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
                           height: 64,
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
-                              colors: [Color(0xFF7C3AED), Color(0xFF4F46E5), Color(0xFF2563EB)],
+                              colors: [
+                                Color(0xFF7C3AED),
+                                Color(0xFF4F46E5),
+                                Color(0xFF2563EB),
+                              ],
                               begin: Alignment.bottomLeft,
                               end: Alignment.topRight,
                             ),
                             borderRadius: BorderRadius.circular(20),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF7C3AED).withValues(alpha: 0.4),
+                                color: const Color(
+                                  0xFF7C3AED,
+                                ).withValues(alpha: 0.4),
                                 blurRadius: 16,
                                 offset: const Offset(0, 4),
                               ),
                             ],
                           ),
                           child: const Center(
-                            child: Icon(Icons.camera_alt_rounded, color: Colors.white, size: 32),
+                            child: Icon(
+                              Icons.camera_alt_rounded,
+                              color: Colors.white,
+                              size: 32,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -144,7 +157,12 @@ class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
                             children: [
                               TextSpan(
                                 text: 'CAM',
-                                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 28, letterSpacing: -0.5),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 28,
+                                  letterSpacing: -0.5,
+                                ),
                               ),
                               TextSpan(
                                 text: 'SIK',
@@ -179,18 +197,24 @@ class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap: state.isLoading ? null : () => cubit.switchMode(false),
+                            onTap: state.isLoading
+                                ? null
+                                : () => cubit.switchMode(false),
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               decoration: BoxDecoration(
-                                color: !state.isRegister ? const Color(0xFF059669) : Colors.transparent,
+                                color: !state.isRegister
+                                    ? const Color(0xFF059669)
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Center(
                                 child: Text(
                                   'Sign In',
                                   style: TextStyle(
-                                    color: !state.isRegister ? Colors.white : Colors.white60,
+                                    color: !state.isRegister
+                                        ? Colors.white
+                                        : Colors.white60,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                   ),
@@ -201,23 +225,33 @@ class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
                         ),
                         Expanded(
                           child: GestureDetector(
-                            onTap: state.isLoading ? null : () {
-                              cubit.switchMode(true);
-                              Future.delayed(const Duration(milliseconds: 150), () {
-                                if (mounted) _regNameFocus.requestFocus();
-                              });
-                            },
+                            onTap: state.isLoading
+                                ? null
+                                : () {
+                                    cubit.switchMode(true);
+                                    Future.delayed(
+                                      const Duration(milliseconds: 150),
+                                      () {
+                                        if (mounted)
+                                          _regNameFocus.requestFocus();
+                                      },
+                                    );
+                                  },
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               decoration: BoxDecoration(
-                                color: state.isRegister ? const Color(0xFF059669) : Colors.transparent,
+                                color: state.isRegister
+                                    ? const Color(0xFF059669)
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Center(
                                 child: Text(
                                   'Create Account',
                                   style: TextStyle(
-                                    color: state.isRegister ? Colors.white : Colors.white60,
+                                    color: state.isRegister
+                                        ? Colors.white
+                                        : Colors.white60,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                   ),
@@ -232,15 +266,24 @@ class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
                   const SizedBox(height: 24),
 
                   Text(
-                    state.isRegister ? 'Create Camsik Account' : 'Welcome to Camsik',
-                    style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                    state.isRegister
+                        ? 'Create oursellers Account'
+                        : 'Welcome to oursellers',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     state.isRegister
                         ? 'Enter your details to start buying, selling & exchanging.'
                         : 'Sign in with your phone or email to access your orders.',
-                    style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                    style: const TextStyle(
+                      color: Color(0xFF94A3B8),
+                      fontSize: 13,
+                    ),
                   ),
                   const SizedBox(height: 24),
 
@@ -325,7 +368,9 @@ class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF059669),
                         foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
                         elevation: 4,
                       ),
                       onPressed: state.isLoading ? null : _handleSubmit,
@@ -333,26 +378,46 @@ class _CamsikAuthScreenState extends State<CamsikAuthScreen> {
                           ? const SizedBox(
                               width: 22,
                               height: 22,
-                              child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                color: Colors.white,
+                              ),
                             )
                           : Text(
-                              state.isRegister ? 'Create Account & Continue' : 'Sign In to Camsik',
-                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                              state.isRegister
+                                  ? 'Create Account & Continue'
+                                  : 'Sign In to oursellers',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                     ),
                   ),
                   const SizedBox(height: 24),
                   Center(
                     child: TextButton(
-                      onPressed: state.isLoading ? null : () => cubit.switchMode(!state.isRegister),
+                      onPressed: state.isLoading
+                          ? null
+                          : () => cubit.switchMode(!state.isRegister),
                       child: RichText(
                         text: TextSpan(
-                          text: state.isRegister ? 'Already have an account? ' : "Don't have an account? ",
-                          style: const TextStyle(color: Colors.white60, fontSize: 13),
+                          text: state.isRegister
+                              ? 'Already have an account? '
+                              : "Don't have an account? ",
+                          style: const TextStyle(
+                            color: Colors.white60,
+                            fontSize: 13,
+                          ),
                           children: [
                             TextSpan(
-                              text: state.isRegister ? 'Sign In' : 'Create One Now',
-                              style: const TextStyle(color: Color(0xFF34D399), fontWeight: FontWeight.bold),
+                              text: state.isRegister
+                                  ? 'Sign In'
+                                  : 'Create One Now',
+                              style: const TextStyle(
+                                color: Color(0xFF34D399),
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ],
                         ),

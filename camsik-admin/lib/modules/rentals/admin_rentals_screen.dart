@@ -218,13 +218,12 @@ class _AdminRentalsScreenState extends State<AdminRentalsScreen> with SingleTick
                   Navigator.pop(ctx);
                   setState(() => _isLoadingCameras = true);
                   await _rentalsRepository.deleteRentalCamera(camera.id);
+                  if (!mounted) return;
                   setState(() {
                     _cameras.removeWhere((c) => c.id == camera.id);
                     _isLoadingCameras = false;
                   });
-                  if (mounted) {
-                    showCustomSnackBar(context, 'Camera removed from fleet', isError: false);
-                  }
+                  showCustomSnackBar(context, 'Camera removed from fleet', isError: false);
                 },
               ),
             ],

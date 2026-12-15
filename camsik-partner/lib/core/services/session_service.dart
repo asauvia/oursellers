@@ -30,6 +30,8 @@ class SessionService {
     _currentUser = null;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(AppKeys.userProfile);
+    await prefs.remove(AppKeys.accessToken);
+    await prefs.remove(AppKeys.refreshToken);
     await prefs.setBool(AppKeys.isLoggedIn, false);
   }
 

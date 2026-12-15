@@ -103,28 +103,28 @@ export default function AppDownloadCTA() {
   return (
     <section className="bg-slate-50 pt-8 pb-16 sm:pb-20 w-full overflow-hidden">
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        
+
         {/* Floating App Showcase Card */}
         <div className="relative rounded-3xl bg-gradient-to-br from-slate-950 via-[#0a101f] to-slate-900 border border-slate-800/90 shadow-2xl p-6 sm:p-10 lg:p-12 overflow-hidden text-white">
-          
+
           {/* Dynamic ambient background glows inside the card */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-[450px] h-[450px] bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute top-1/3 -left-20 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-            
+
             {/* Left Column: Heading, Value Props & Download Badges */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/20 text-xs font-bold text-primary mb-5 border border-primary/30 shadow-sm backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                OFFICIAL CAMSIK RECOMMERCE APP • IOS &amp; ANDROID
+                OFFICIAL oursellers RECOMMERCE APP • IOS &amp; ANDROID
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4 leading-tight">
                 Trade, Buy &amp; Sell Tech Smarter with the{' '}
                 <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-primary bg-clip-text text-transparent">
-                  Camsik App
+                  oursellers App
                 </span>
               </h2>
 
@@ -205,7 +205,7 @@ export default function AppDownloadCTA() {
             </div>
 
             {/* Right Column: Interactive Multi-Device Diagnostic Simulator */}
-            <div 
+            <div
               className="lg:col-span-5 flex flex-col items-center justify-center"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
@@ -219,11 +219,10 @@ export default function AppDownloadCTA() {
                     <button
                       key={dev.id}
                       onClick={() => setActiveTab(dev.id)}
-                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
-                        isActive
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isActive
                           ? 'bg-primary text-white shadow-md shadow-primary/30'
                           : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
-                      }`}
+                        }`}
                     >
                       <IconComponent size={14} />
                       <span>{dev.label}</span>
@@ -235,9 +234,9 @@ export default function AppDownloadCTA() {
               {/* Mockup Display Card */}
               <div className="relative w-full max-w-md">
                 <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-primary/30 via-emerald-500/20 to-purple-600/30 blur-2xl animate-pulse" />
-                
+
                 <div className="relative z-10 w-full rounded-3xl border-2 border-slate-700/80 bg-slate-900/95 p-5 sm:p-6 flex flex-col justify-between shadow-2xl backdrop-blur-xl transition-all">
-                  
+
                   {/* Header status */}
                   <div className="flex items-center justify-between pb-3.5 border-b border-slate-800">
                     <div className="flex items-center gap-2.5">
@@ -246,7 +245,7 @@ export default function AppDownloadCTA() {
                         <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
                       </span>
                       <div>
-                        <span className="text-xs font-bold text-white block">Camsik AI Smart Diagnostic</span>
+                        <span className="text-xs font-bold text-white block">oursellers AI Smart Diagnostic</span>
                         <span className="text-[10px] text-slate-400">Automated 45-Pt Verification</span>
                       </div>
                     </div>
@@ -312,7 +311,7 @@ export default function AppDownloadCTA() {
               </div>
 
               <p className="text-[11px] text-slate-500 mt-2.5 text-center">
-                Tap any category above to simulate AI diagnostic tests on the Camsik App
+                Tap any category above to simulate AI diagnostic tests on the oursellers App
               </p>
             </div>
 

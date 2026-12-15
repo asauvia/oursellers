@@ -1,16 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  AlertCircle, 
-  HelpCircle, 
-  Cpu, 
-  CheckCircle2, 
-  XCircle, 
-  Sparkles, 
-  Camera, 
-  Smartphone, 
-  Laptop, 
-  Clock, 
+import {
+  AlertCircle,
+  HelpCircle,
+  Cpu,
+  CheckCircle2,
+  XCircle,
+  Sparkles,
+  Camera,
+  Smartphone,
+  Laptop,
+  Clock,
   ChevronRight,
   ShieldCheck,
   Scale
@@ -19,8 +19,8 @@ import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
 
 export const metadata = {
-  title: 'Device Valuation Disclaimer & Fair Pricing Policy | Camsik',
-  description: 'Understand how Camsik calculates pre-owned tech resale prices, 45-point diagnostic checks, accessory deductions, and our transparent zero-pressure pricing guarantee.',
+  title: 'Device Valuation Disclaimer & Fair Pricing Policy | oursellers',
+  description: 'Understand how oursellers calculates pre-owned tech resale prices, 45-point diagnostic checks, accessory deductions, and our transparent zero-pressure pricing guarantee.',
 };
 
 export default function ValuationDisclaimerPage() {
@@ -97,7 +97,7 @@ export default function ValuationDisclaimerPage() {
                     <span>Price Lock Feature</span>
                   </div>
                   <p className="text-slate-400 leading-relaxed">
-                    Once you schedule a pickup on Camsik, your online quote is locked for 7 full days to protect you against unexpected market depreciation.
+                    Once you schedule a pickup on oursellers, your online quote is locked for 7 full days to protect you against unexpected market depreciation.
                   </p>
                 </div>
               </div>
@@ -112,7 +112,7 @@ export default function ValuationDisclaimerPage() {
                   1. Algorithmic Real-Time Market Valuation
                 </h2>
                 <p>
-                  Unlike traditional offline brick-and-mortar shops that guess prices based on subjective opinion, Camsik operates an automated dynamic pricing engine. Our algorithms synthesize:
+                  Unlike traditional offline brick-and-mortar shops that guess prices based on subjective opinion, oursellers operates an automated dynamic pricing engine. Our algorithms synthesize:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
                   <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
@@ -248,7 +248,7 @@ export default function ValuationDisclaimerPage() {
                   5. 7-Day Price Lock Guarantee
                 </h2>
                 <p className="text-xs text-slate-300">
-                  Consumer electronics depreciate rapidly. When you complete an online quote and schedule a doorstep pickup, Camsik locks in that valuation for <strong>7 calendar days</strong>. Even if market prices crash due to sudden competitor announcements during those 7 days, your quote is honored as long as the device condition matches your self-declaration.
+                  Consumer electronics depreciate rapidly. When you complete an online quote and schedule a doorstep pickup, oursellers locks in that valuation for <strong>7 calendar days</strong>. Even if market prices crash due to sudden competitor announcements during those 7 days, your quote is honored as long as the device condition matches your self-declaration.
                 </p>
               </section>
 
@@ -278,7 +278,7 @@ export default function ValuationDisclaimerPage() {
                   7. Ineligible Devices (Non-Acceptable Criteria)
                 </h2>
                 <p className="text-xs text-slate-400">
-                  Under statutory Indian laws and company safety protocols, Camsik cannot purchase or exchange:
+                  Under statutory Indian laws and company safety protocols, oursellers cannot purchase or exchange:
                 </p>
                 <ul className="list-disc list-inside space-y-1.5 text-xs text-rose-300/90">
                   <li>Devices reported lost, stolen, or under active police investigation.</li>

@@ -49,9 +49,11 @@ class _HubDepositDialogState extends State<HubDepositDialog> {
       status: 'completed',
       deviceCollected: true,
       paymentStatus: 'paid',
-      notes: '${widget.task.notes.isNotEmpty ? "${widget.task.notes} | " : ""}Order finalized & deposited to partner hub.',
+      notes:
+          '${widget.task.notes.isNotEmpty ? "${widget.task.notes} | " : ""}Order finalized & deposited to partner hub.',
     );
 
+    if (!mounted) return;
     setState(() => _isSubmitting = false);
 
     if (success) {
@@ -87,7 +89,11 @@ class _HubDepositDialogState extends State<HubDepositDialog> {
               color: const Color(0xFF0D9488).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Icon(Icons.storefront_rounded, color: Color(0xFF0D9488), size: 22),
+            child: const Icon(
+              Icons.storefront_rounded,
+              color: Color(0xFF0D9488),
+              size: 22,
+            ),
           ),
           const SizedBox(width: 8),
           Text(
@@ -121,17 +127,24 @@ class _HubDepositDialogState extends State<HubDepositDialog> {
                   children: [
                     Text(
                       widget.task.deviceName,
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15.sp),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15.sp,
+                      ),
                     ),
                     Text(
                       CurrencyFormatter.format(widget.task.finalPrice),
-                      style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16.sp, color: AppColors.secondary),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 16.sp,
+                        color: AppColors.secondary,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Assigned Partner: ${widget.task.partnerName ?? "Camsik Central Hub"}',
+                  'Assigned Partner: ${widget.task.partnerName ?? "oursellers Central Hub"}',
                   style: TextStyle(fontSize: 14.sp, color: Colors.black87),
                 ),
                 const SizedBox(height: 4),
@@ -145,17 +158,31 @@ class _HubDepositDialogState extends State<HubDepositDialog> {
           const SizedBox(height: 14),
           Row(
             children: [
-              const Icon(Icons.check_circle, size: 16, color: AppColors.success),
+              const Icon(
+                Icons.check_circle,
+                size: 16,
+                color: AppColors.success,
+              ),
               const SizedBox(width: 6),
-              Text('Inspection verified & IMEI recorded', style: TextStyle(fontSize: 14.sp, color: Colors.black87)),
+              Text(
+                'Inspection verified & IMEI recorded',
+                style: TextStyle(fontSize: 14.sp, color: Colors.black87),
+              ),
             ],
           ),
           const SizedBox(height: 6),
           Row(
             children: [
-              const Icon(Icons.check_circle, size: 16, color: AppColors.success),
+              const Icon(
+                Icons.check_circle,
+                size: 16,
+                color: AppColors.success,
+              ),
               const SizedBox(width: 6),
-              Text('Doorstep payment disbursed to customer', style: TextStyle(fontSize: 14.sp, color: Colors.black87)),
+              Text(
+                'Doorstep payment disbursed to customer',
+                style: TextStyle(fontSize: 14.sp, color: Colors.black87),
+              ),
             ],
           ),
         ],
@@ -170,16 +197,24 @@ class _HubDepositDialogState extends State<HubDepositDialog> {
             backgroundColor: const Color(0xFF0D9488),
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
           icon: _isSubmitting
               ? const SizedBox(
                   width: 16,
                   height: 16,
-                  child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2,
+                  ),
                 )
               : const Icon(Icons.verified_rounded, size: 18),
-          label: Text('Complete & Lock Order', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.bold)),
+          label: Text(
+            'Complete & Lock Order',
+            style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.bold),
+          ),
           onPressed: _isSubmitting ? null : _handleComplete,
         ),
       ],

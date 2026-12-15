@@ -116,6 +116,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
       );
     }
 
+    if (!mounted) return;
     setState(() {
       _addresses = updated;
     });
@@ -147,6 +148,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
         updatedList = [..._addresses, newAddress];
       }
 
+      if (!mounted) return;
       setState(() {
         _addresses = updatedList;
       });
@@ -183,6 +185,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
         return a;
       }).toList();
 
+      if (!mounted) return;
       setState(() {
         _addresses = updatedList;
       });

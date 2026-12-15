@@ -64,6 +64,8 @@ class DeliverySocketService {
           _scheduleReconnect(agentId);
         });
       } else {
+        _client?.close(force: true);
+        _client = null;
         _scheduleReconnect(agentId);
       }
     } catch (_) {

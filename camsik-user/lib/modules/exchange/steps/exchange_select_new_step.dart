@@ -56,24 +56,32 @@ class _ExchangeSelectNewStepState extends State<ExchangeSelectNewStep> {
       {'id': 'all', 'label': 'All Upgrades', 'icon': Icons.apps_rounded},
       {'id': 'cameras', 'label': 'Cameras', 'icon': Icons.camera_alt_rounded},
       {'id': 'lenses', 'label': 'Lenses', 'icon': Icons.camera_rounded},
-      {'id': 'smartphones', 'label': 'Smartphones', 'icon': Icons.phone_iphone_rounded},
+      {
+        'id': 'smartphones',
+        'label': 'Smartphones',
+        'icon': Icons.phone_iphone_rounded,
+      },
       {'id': 'laptops', 'label': 'Laptops', 'icon': Icons.laptop_mac_rounded},
     ];
 
     var filtered = widget.refurbishedProducts;
     if (widget.categoryFilter != 'all') {
       filtered = filtered
-          .where((p) =>
-              (p['category'] as String? ?? '').toLowerCase() ==
-              widget.categoryFilter.toLowerCase())
+          .where(
+            (p) =>
+                (p['category'] as String? ?? '').toLowerCase() ==
+                widget.categoryFilter.toLowerCase(),
+          )
           .toList();
     }
     if (widget.searchQuery.trim().isNotEmpty) {
       final q = widget.searchQuery.toLowerCase().trim();
       filtered = filtered
-          .where((p) =>
-              (p['model'] as String? ?? '').toLowerCase().contains(q) ||
-              (p['brand'] as String? ?? '').toLowerCase().contains(q))
+          .where(
+            (p) =>
+                (p['model'] as String? ?? '').toLowerCase().contains(q) ||
+                (p['brand'] as String? ?? '').toLowerCase().contains(q),
+          )
           .toList();
     }
 
@@ -114,7 +122,8 @@ class _ExchangeSelectNewStepState extends State<ExchangeSelectNewStep> {
                     color: Color(0xFF0F172A),
                   ),
                   decoration: InputDecoration(
-                    hintText: 'Search upgrade flagships (Sony, Canon, iPhone)...',
+                    hintText:
+                        'Search upgrade flagships (Sony, Canon, iPhone)...',
                     hintStyle: const TextStyle(
                       color: Color(0xFF94A3B8),
                       fontSize: 13,
@@ -161,7 +170,8 @@ class _ExchangeSelectNewStepState extends State<ExchangeSelectNewStep> {
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: InkWell(
-                        onTap: () => widget.onCategoryChanged(cat['id'] as String),
+                        onTap: () =>
+                            widget.onCategoryChanged(cat['id'] as String),
                         borderRadius: BorderRadius.circular(24),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
@@ -230,7 +240,10 @@ class _ExchangeSelectNewStepState extends State<ExchangeSelectNewStep> {
               const SizedBox(height: 10),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7.5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7.5,
+                ),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFFECFDF5), Color(0xFFD1FAE5)],
@@ -326,7 +339,7 @@ class _ExchangeSelectNewStepState extends State<ExchangeSelectNewStep> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0xFFF1F5F9)),
               ),
-              child: CamsikSmartImage(
+              child: oursellersSmartImage(
                 image: image,
                 fit: BoxFit.contain,
                 iconSize: 30,
@@ -494,7 +507,10 @@ class _ExchangeSelectNewStepState extends State<ExchangeSelectNewStep> {
               style: OutlinedButton.styleFrom(
                 foregroundColor: const Color(0xFF7C3AED),
                 side: const BorderSide(color: Color(0xFFDDD6FE)),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),

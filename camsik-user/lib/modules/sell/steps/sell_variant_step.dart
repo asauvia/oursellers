@@ -101,33 +101,44 @@ class _SellVariantStepState extends State<SellVariantStep> {
       _isLoadingLenses = _availableLenses.isEmpty;
     });
 
-    ApiService.fetchLenses().then((fetched) {
-      if (mounted) {
-        setState(() {
-          _availableLenses = List.from(fetched);
-          _isLoadingLenses = false;
+    ApiService.fetchLenses()
+        .then((fetched) {
+          if (mounted) {
+            setState(() {
+              _availableLenses = List.from(fetched);
+              _isLoadingLenses = false;
+            });
+          }
+        })
+        .catchError((_) {
+          if (mounted) setState(() => _isLoadingLenses = false);
         });
-      }
-    }).catchError((_) {
-      if (mounted) setState(() => _isLoadingLenses = false);
-    });
   }
 
   Color _resolveColorSwatch(String colorName) {
     final lower = colorName.toLowerCase();
-    if (lower.contains('black') || lower.contains('midnight') || lower.contains('dark')) {
+    if (lower.contains('black') ||
+        lower.contains('midnight') ||
+        lower.contains('dark')) {
       return const Color(0xFF18181B);
     }
-    if (lower.contains('white') || lower.contains('starlight') || lower.contains('silver')) {
+    if (lower.contains('white') ||
+        lower.contains('starlight') ||
+        lower.contains('silver')) {
       return const Color(0xFFE2E8F0);
     }
-    if (lower.contains('grey') || lower.contains('gray') || lower.contains('graphite') || lower.contains('titanium')) {
+    if (lower.contains('grey') ||
+        lower.contains('gray') ||
+        lower.contains('graphite') ||
+        lower.contains('titanium')) {
       return const Color(0xFF64748B);
     }
     if (lower.contains('blue')) {
       return const Color(0xFF2563EB);
     }
-    if (lower.contains('gold') || lower.contains('bronze') || lower.contains('yellow')) {
+    if (lower.contains('gold') ||
+        lower.contains('bronze') ||
+        lower.contains('yellow')) {
       return const Color(0xFFD97706);
     }
     if (lower.contains('green') || lower.contains('olive')) {
@@ -176,60 +187,72 @@ class _SellVariantStepState extends State<SellVariantStep> {
 
   @override
   Widget build(BuildContext context) {
-    final storages = (widget.selectedModel?['storages'] as List?)?.cast<String>() ?? ['Standard'];
-    final colors = (widget.selectedModel?['colors'] as List?)?.cast<String>() ?? ['Standard Color'];
-    final modelName = widget.selectedModel?['name'] as String? ?? 'Selected Device';
-    final image = widget.selectedModel?['image'] as String? ?? 'assets/images/categories/dslr.png';
+    final storages =
+        (widget.selectedModel?['storages'] as List?)?.cast<String>() ??
+        ['Standard'];
+    final colors =
+        (widget.selectedModel?['colors'] as List?)?.cast<String>() ??
+        ['Standard Color'];
+    final modelName =
+        widget.selectedModel?['name'] as String? ?? 'Selected Device';
+    final image =
+        widget.selectedModel?['image'] as String? ??
+        'assets/images/categories/dslr.png';
 
     // Category & device detection logic matching the web app
-    final catId = (widget.categoryId ?? widget.selectedModel?['categoryId'] ?? '').toString().toLowerCase();
+    final catId =
+        (widget.categoryId ?? widget.selectedModel?['categoryId'] ?? '')
+            .toString()
+            .toLowerCase();
     final catName = (widget.categoryName ?? '').toString().toLowerCase();
     final modelNameLower = modelName.toLowerCase();
 
-    final isCamera = (catId == 'cat-dslr' ||
+    final isCamera =
+        (catId == 'cat-dslr' ||
             catId == 'cat-video-camera' ||
             catId == 'cat-action-camera' ||
             catId == 'cat-lens') ||
-        RegExp(r'camera|dslr|mirrorless|eos|alpha|lumix|nikon|fuji|camcorder|cinema',
-                caseSensitive: false)
-            .hasMatch(modelName);
+        RegExp(
+          r'camera|dslr|mirrorless|eos|alpha|lumix|nikon|fuji|camcorder|cinema',
+          caseSensitive: false,
+        ).hasMatch(modelName);
 
     // ignore: unused_local_variable
-    final isMobileOrSmartphone = !isCamera && (
-        catId == 'cat-smartphone' ||
-        catId == 'cat-mobile' ||
-        catId == 'cat-tablet' ||
-        catId == 'cat-tablets' ||
-        catId == 'cat-ipad' ||
-        catId.contains('phone') ||
-        catId.contains('mobile') ||
-        catId.contains('tablet') ||
-        catId.contains('ipad') ||
-        catName.contains('phone') ||
-        catName.contains('mobile') ||
-        catName.contains('tablet') ||
-        catName.contains('ipad') ||
-        modelNameLower.contains('iphone') ||
-        modelNameLower.contains('galaxy') ||
-        modelNameLower.contains('pixel') ||
-        modelNameLower.contains('ipad') ||
-        modelNameLower.contains('tab') ||
-        modelNameLower.contains('lenovo tab') ||
-        modelNameLower.contains('pro max') ||
-        modelNameLower.contains('redmi') ||
-        modelNameLower.contains('oneplus') ||
-        modelNameLower.contains('xiaomi') ||
-        modelNameLower.contains('vivo') ||
-        modelNameLower.contains('oppo') ||
-        modelNameLower.contains('realme')
-    );
+    final isMobileOrSmartphone =
+        !isCamera &&
+        (catId == 'cat-smartphone' ||
+            catId == 'cat-mobile' ||
+            catId == 'cat-tablet' ||
+            catId == 'cat-tablets' ||
+            catId == 'cat-ipad' ||
+            catId.contains('phone') ||
+            catId.contains('mobile') ||
+            catId.contains('tablet') ||
+            catId.contains('ipad') ||
+            catName.contains('phone') ||
+            catName.contains('mobile') ||
+            catName.contains('tablet') ||
+            catName.contains('ipad') ||
+            modelNameLower.contains('iphone') ||
+            modelNameLower.contains('galaxy') ||
+            modelNameLower.contains('pixel') ||
+            modelNameLower.contains('ipad') ||
+            modelNameLower.contains('tab') ||
+            modelNameLower.contains('lenovo tab') ||
+            modelNameLower.contains('pro max') ||
+            modelNameLower.contains('redmi') ||
+            modelNameLower.contains('oneplus') ||
+            modelNameLower.contains('xiaomi') ||
+            modelNameLower.contains('vivo') ||
+            modelNameLower.contains('oppo') ||
+            modelNameLower.contains('realme'));
 
     // Calculate total lens bonus
     final totalLensBonus = widget.selectedLenses.fold<int>(
       0,
       (sum, item) => sum + ((item['price'] as num?)?.toInt() ?? 0),
     );
-    final totalEstimated = widget.basePrice + totalLensBonus;
+    assert(totalLensBonus >= 0);
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -277,7 +300,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                       ),
                     ],
                   ),
-                  child: CamsikSmartImage(
+                  child: oursellersSmartImage(
                     image: image,
                     fit: BoxFit.contain,
                     iconSize: 32,
@@ -290,12 +313,17 @@ class _SellVariantStepState extends State<SellVariantStep> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 2.5,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFF38BDF8).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: const Color(0xFF38BDF8).withValues(alpha: 0.4),
+                            color: const Color(
+                              0xFF38BDF8,
+                            ).withValues(alpha: 0.4),
                             width: 0.8,
                           ),
                         ),
@@ -357,7 +385,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.sd_storage_rounded, size: 16, color: Color(0xFF059669)),
+                  Icon(
+                    Icons.sd_storage_rounded,
+                    size: 16,
+                    color: Color(0xFF059669),
+                  ),
                   SizedBox(width: 6),
                   Text(
                     'Storage & Configuration',
@@ -371,11 +403,17 @@ class _SellVariantStepState extends State<SellVariantStep> {
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 2.5,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFECFDF5),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: const Color(0xFFA7F3D0), width: 0.8),
+                  border: Border.all(
+                    color: const Color(0xFFA7F3D0),
+                    width: 0.8,
+                  ),
                 ),
                 child: Text(
                   widget.selectedStorage,
@@ -416,7 +454,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.palette_rounded, size: 16, color: Color(0xFF059669)),
+                  Icon(
+                    Icons.palette_rounded,
+                    size: 16,
+                    color: Color(0xFF059669),
+                  ),
                   SizedBox(width: 6),
                   Text(
                     'Device Color & Finish',
@@ -430,11 +472,17 @@ class _SellVariantStepState extends State<SellVariantStep> {
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 2.5,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFECFDF5),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: const Color(0xFFA7F3D0), width: 0.8),
+                  border: Border.all(
+                    color: const Color(0xFFA7F3D0),
+                    width: 0.8,
+                  ),
                 ),
                 child: Text(
                   widget.selectedColor,
@@ -518,7 +566,10 @@ class _SellVariantStepState extends State<SellVariantStep> {
                             SizedBox(height: 3),
                             Text(
                               'Bundle your lenses with this camera to dramatically increase your final payout.',
-                              style: TextStyle(color: Color(0xFF64748B), fontSize: 11),
+                              style: TextStyle(
+                                color: Color(0xFF64748B),
+                                fontSize: 11,
+                              ),
                             ),
                           ],
                         ),
@@ -537,11 +588,17 @@ class _SellVariantStepState extends State<SellVariantStep> {
                         )
                       else if (widget.selectedLenses.isNotEmpty)
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3.5,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFF86EFAC), width: 0.8),
+                            border: Border.all(
+                              color: const Color(0xFF86EFAC),
+                              width: 0.8,
+                            ),
                           ),
                           child: Text(
                             '+${widget.selectedLenses.length} Lens (+ ₹ * * * *)',
@@ -604,7 +661,9 @@ class _SellVariantStepState extends State<SellVariantStep> {
                     final lensName = lens['name'] as String? ?? 'Camera Lens';
                     final lensType = lens['type'] as String? ?? 'Lens';
                     final lensIcon = lens['icon'] as String? ?? '📷';
-                    final isSelected = widget.selectedLenses.any((l) => l['id'] == lensId);
+                    final isSelected = widget.selectedLenses.any(
+                      (l) => l['id'] == lensId,
+                    );
 
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 8),
@@ -614,7 +673,9 @@ class _SellVariantStepState extends State<SellVariantStep> {
                         child: Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: isSelected ? const Color(0xFFECFDF5) : Colors.white,
+                            color: isSelected
+                                ? const Color(0xFFECFDF5)
+                                : Colors.white,
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
                               color: isSelected
@@ -625,7 +686,9 @@ class _SellVariantStepState extends State<SellVariantStep> {
                             boxShadow: isSelected
                                 ? [
                                     BoxShadow(
-                                      color: const Color(0xFF059669).withValues(alpha: 0.1),
+                                      color: const Color(
+                                        0xFF059669,
+                                      ).withValues(alpha: 0.1),
                                       blurRadius: 6,
                                       offset: const Offset(0, 2),
                                     ),
@@ -634,7 +697,10 @@ class _SellVariantStepState extends State<SellVariantStep> {
                           ),
                           child: Row(
                             children: [
-                              Text(lensIcon, style: const TextStyle(fontSize: 18)),
+                              Text(
+                                lensIcon,
+                                style: const TextStyle(fontSize: 18),
+                              ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Column(
@@ -703,7 +769,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
                                   ),
                                 ),
                                 child: isSelected
-                                    ? const Icon(Icons.check, size: 13, color: Colors.white)
+                                    ? const Icon(
+                                        Icons.check,
+                                        size: 13,
+                                        color: Colors.white,
+                                      )
                                     : null,
                               ),
                             ],
@@ -721,11 +791,18 @@ class _SellVariantStepState extends State<SellVariantStep> {
                       onTap: () => setState(() => _showCustomLensInput = true),
                       borderRadius: BorderRadius.circular(10),
                       child: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+                        padding: EdgeInsets.symmetric(
+                          vertical: 6,
+                          horizontal: 4,
+                        ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.add_rounded, size: 16, color: Color(0xFF059669)),
+                            Icon(
+                              Icons.add_rounded,
+                              size: 16,
+                              color: Color(0xFF059669),
+                            ),
                             SizedBox(width: 4),
                             Text(
                               '+ Have another lens? Add custom lens',
@@ -745,7 +822,10 @@ class _SellVariantStepState extends State<SellVariantStep> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: const Color(0xFF059669), width: 1.2),
+                        border: Border.all(
+                          color: const Color(0xFF059669),
+                          width: 1.2,
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -754,13 +834,22 @@ class _SellVariantStepState extends State<SellVariantStep> {
                             controller: _customLensController,
                             style: const TextStyle(fontSize: 12.5),
                             decoration: InputDecoration(
-                              hintText: 'e.g. Sigma 30mm f/1.4 DC DN Contemporary',
-                              hintStyle: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                              hintText:
+                                  'e.g. Sigma 30mm f/1.4 DC DN Contemporary',
+                              hintStyle: const TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF94A3B8),
+                              ),
                               isDense: true,
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 8,
+                              ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
-                                borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+                                borderSide: const BorderSide(
+                                  color: Color(0xFFCBD5E1),
+                                ),
                               ),
                             ),
                           ),
@@ -772,7 +861,10 @@ class _SellVariantStepState extends State<SellVariantStep> {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF059669),
                                   foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 8,
+                                  ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
@@ -780,7 +872,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
                                 ),
                                 child: const Text(
                                   'Add Lens (+ ₹ * * * *)',
-                                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 0.5),
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 0.5,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 8),
@@ -791,9 +887,15 @@ class _SellVariantStepState extends State<SellVariantStep> {
                                 },
                                 style: TextButton.styleFrom(
                                   foregroundColor: const Color(0xFF64748B),
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 8,
+                                  ),
                                 ),
-                                child: const Text('Cancel', style: TextStyle(fontSize: 11.5)),
+                                child: const Text(
+                                  'Cancel',
+                                  style: TextStyle(fontSize: 11.5),
+                                ),
                               ),
                             ],
                           ),
@@ -984,7 +1086,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.verified_rounded, size: 13, color: Color(0xFF059669)),
+                Icon(
+                  Icons.verified_rounded,
+                  size: 13,
+                  color: Color(0xFF059669),
+                ),
                 SizedBox(width: 4),
                 Text(
                   'Guaranteed price match with zero doorstep renegotiation',
@@ -1004,7 +1110,8 @@ class _SellVariantStepState extends State<SellVariantStep> {
 
   // ignore: unused_element
   Widget _buildImeiVerificationCard(BuildContext context, String modelName) {
-    final isVerified = _currentVerifiedImei != null && _currentVerifiedImei!.trim().isNotEmpty;
+    final isVerified =
+        _currentVerifiedImei != null && _currentVerifiedImei!.trim().isNotEmpty;
 
     if (isVerified) {
       final maskedImei = _currentVerifiedImei!.length >= 10
@@ -1037,9 +1144,16 @@ class _SellVariantStepState extends State<SellVariantStep> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFDCFCE7),
                     shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFF86EFAC), width: 1),
+                    border: Border.all(
+                      color: const Color(0xFF86EFAC),
+                      width: 1,
+                    ),
                   ),
-                  child: const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 20),
+                  child: const Icon(
+                    Icons.check_circle_rounded,
+                    color: Color(0xFF16A34A),
+                    size: 20,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -1059,7 +1173,10 @@ class _SellVariantStepState extends State<SellVariantStep> {
                           ),
                           const SizedBox(width: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFDCFCE7),
                               borderRadius: BorderRadius.circular(6),
@@ -1088,11 +1205,17 @@ class _SellVariantStepState extends State<SellVariantStep> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFDCFCE7),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFF86EFAC), width: 0.8),
+                    border: Border.all(
+                      color: const Color(0xFF86EFAC),
+                      width: 0.8,
+                    ),
                   ),
                   child: Text(
                     widget.selectedStorage,
@@ -1116,10 +1239,17 @@ class _SellVariantStepState extends State<SellVariantStep> {
               children: [
                 const Text(
                   'Verified Device IMEI:',
-                  style: TextStyle(fontSize: 11.5, color: Color(0xFF475569), fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: Color(0xFF475569),
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(6),
@@ -1162,7 +1292,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                 Text(
                   _verificationReport?.verificationId != null
                       ? 'ID: ${_verificationReport!.verificationId}'
-                      : 'Camsik Certified Handover',
+                      : 'oursellers Certified Handover',
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
@@ -1176,7 +1306,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.refresh_rounded, size: 13, color: Color(0xFF047857)),
+                        Icon(
+                          Icons.refresh_rounded,
+                          size: 13,
+                          color: Color(0xFF047857),
+                        ),
                         SizedBox(width: 4),
                         Text(
                           'Recheck IMEI',
@@ -1204,7 +1338,10 @@ class _SellVariantStepState extends State<SellVariantStep> {
       decoration: BoxDecoration(
         color: const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.35), width: 1.5),
+        border: Border.all(
+          color: const Color(0xFF059669).withValues(alpha: 0.35),
+          width: 1.5,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -1225,7 +1362,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
                   color: const Color(0xFF059669).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.shield_rounded, color: Color(0xFF059669), size: 18),
+                child: const Icon(
+                  Icons.shield_rounded,
+                  color: Color(0xFF059669),
+                  size: 18,
+                ),
               ),
               const SizedBox(width: 10),
               const Expanded(
@@ -1291,7 +1432,9 @@ class _SellVariantStepState extends State<SellVariantStep> {
                 backgroundColor: const Color(0xFF059669),
                 foregroundColor: Colors.white,
                 elevation: 1,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               onPressed: _openImeiVerificationSheet,
               icon: const Icon(Icons.smartphone_rounded, size: 17),
@@ -1320,7 +1463,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
           const SizedBox(width: 3),
           Text(
             text,
-            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF15803D)),
+            style: const TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF15803D),
+            ),
           ),
         ],
       ),
@@ -1331,11 +1478,19 @@ class _SellVariantStepState extends State<SellVariantStep> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.check_circle_outline_rounded, size: 13, color: Color(0xFF059669)),
+        const Icon(
+          Icons.check_circle_outline_rounded,
+          size: 13,
+          color: Color(0xFF059669),
+        ),
         const SizedBox(width: 4),
         Text(
           text,
-          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF334155)),
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF334155),
+          ),
         ),
       ],
     );
@@ -1366,7 +1521,9 @@ class _ModernStorageChip extends StatelessWidget {
           color: isSelected ? const Color(0xFF059669) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: isSelected ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+            color: isSelected
+                ? const Color(0xFF059669)
+                : const Color(0xFFE2E8F0),
             width: isSelected ? 1.6 : 1.2,
           ),
           boxShadow: isSelected
@@ -1425,7 +1582,9 @@ class _ModernColorChip extends StatelessWidget {
           color: isSelected ? const Color(0xFFECFDF5) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: isSelected ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+            color: isSelected
+                ? const Color(0xFF059669)
+                : const Color(0xFFE2E8F0),
             width: isSelected ? 1.8 : 1.2,
           ),
           boxShadow: isSelected
@@ -1463,7 +1622,9 @@ class _ModernColorChip extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? const Color(0xFF047857) : const Color(0xFF1E293B),
+                color: isSelected
+                    ? const Color(0xFF047857)
+                    : const Color(0xFF1E293B),
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.w900 : FontWeight.w700,
                 letterSpacing: -0.2,

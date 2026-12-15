@@ -181,7 +181,7 @@ export default function QuoteSummaryPanel({ sellState, currentStep }: Props) {
       <div className="bg-white rounded-2xl border border-border shadow-sm p-5">
         <div className="flex items-center gap-2 mb-3">
           <div className="flex items-center gap-0.5">
-            {[1,2,3,4].map(s => (
+            {[1, 2, 3, 4].map(s => (
               <Star key={`panel-star-${s}`} size={13} className="text-warning fill-warning" />
             ))}
             <Star size={13} className="text-warning fill-warning opacity-50" />
@@ -211,7 +211,7 @@ export default function QuoteSummaryPanel({ sellState, currentStep }: Props) {
             <span className="text-sm font-semibold text-foreground">+91 8976000010</span>
           </a>
           <a
-            href="https://wa.me/918976000010?text=Hi%20Camsik%20team,%20I%20need%20help%20with%20my%20device%20valuation"
+            href="https://wa.me/918976000010?text=Hi%20oursellers%20team,%20I%20need%20help%20with%20my%20device%20valuation"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted hover:border-emerald-500/30 transition-all duration-150"

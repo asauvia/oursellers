@@ -130,6 +130,7 @@ class _DoorstepInspectionScreenState extends State<DoorstepInspectionScreen> {
       otp: enteredOtp,
     );
 
+    if (!mounted) return;
     setState(() => _isSubmitting = false);
 
     if (success) {

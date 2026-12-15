@@ -2,17 +2,17 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { DeliverySection } from '../page';
-import { 
-  LayoutDashboard, 
-  Package, 
-  DollarSign, 
-  User, 
-  MessageSquare, 
-  LogOut, 
-  Truck, 
-  Star, 
-  ShieldCheck, 
-  PhoneCall, 
+import {
+  LayoutDashboard,
+  Package,
+  DollarSign,
+  User,
+  MessageSquare,
+  LogOut,
+  Truck,
+  Star,
+  ShieldCheck,
+  PhoneCall,
   ChevronRight,
   TrendingUp,
   MapPin,
@@ -24,11 +24,11 @@ import {
 import { deliveryAgents, DeliveryAgent, orders } from '@/lib/casmikData';
 import NotificationBell from '@/components/NotificationBell';
 
-interface NavItem { 
-  id: DeliverySection; 
-  icon: React.ElementType; 
-  label: string; 
-  badge?: number; 
+interface NavItem {
+  id: DeliverySection;
+  icon: React.ElementType;
+  label: string;
+  badge?: number;
   desc: string;
 }
 
@@ -60,7 +60,7 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
       try {
         const raw = localStorage.getItem('casmik_delivery_session');
         if (raw) return JSON.parse(raw);
-      } catch {}
+      } catch { }
     }
     return null;
   };
@@ -75,13 +75,13 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
       try {
         const raw = localStorage.getItem('casmik_orders_v1');
         const all = raw ? JSON.parse(raw) : orders;
-        const activeTasks = all.filter((o: any) => 
+        const activeTasks = all.filter((o: any) =>
           Boolean(o.deliveryAgentId) &&
           (o.deliveryAgentId === agent?.id || o.deliveryAgentId === 'agent-101') &&
           ['assigned', 'accepted', 'pickup_scheduled', 'picked_up'].includes(o.status)
         );
         setTaskCount(activeTasks.length);
-      } catch {}
+      } catch { }
     };
 
     updateTaskCount();
@@ -134,7 +134,7 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-black text-lg text-slate-900 tracking-tight">CAMSIK</span>
+                <span className="font-black text-lg text-slate-900 tracking-tight">oursellers</span>
                 <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">Fleet</span>
               </div>
               <p className="text-xs text-slate-500 font-medium">Delivery Executive Portal</p>
@@ -172,7 +172,7 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
               <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-slate-400'}`} />
               {isOnline ? 'Active Online' : 'Offline'}
             </span>
-            <button 
+            <button
               type="button"
               onClick={() => setIsOnline(o => !o)}
               className={`relative w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer ${isOnline ? 'bg-emerald-500' : 'bg-slate-600'}`}
@@ -194,11 +194,10 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
                   onSectionChange(item.id);
                   setMobileMenuOpen(false);
                 }}
-                className={`w-full flex items-center justify-between p-3 rounded-2xl transition-all cursor-pointer text-left ${
-                  active 
-                    ? 'bg-primary/10 text-primary font-bold shadow-xs border border-primary/20' 
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-medium'
-                }`}
+                className={`w-full flex items-center justify-between p-3 rounded-2xl transition-all cursor-pointer text-left ${active
+                  ? 'bg-primary/10 text-primary font-bold shadow-xs border border-primary/20'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-medium'
+                  }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className={`p-2 rounded-xl transition-colors ${active ? 'bg-primary text-white shadow-sm' : 'bg-slate-100 text-slate-600'}`}>
@@ -232,7 +231,7 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
               </div>
               <div>
                 <p className="text-xs font-black text-emerald-950">Fleet Helpline</p>
-                <p className="text-[10px] text-emerald-700 font-medium">1800-CAMSIK-24</p>
+                <p className="text-[10px] text-emerald-700 font-medium">1800-OURSELLERS-24</p>
               </div>
             </div>
             <span className="text-[10px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded-md">24/7</span>
@@ -297,9 +296,9 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
               </div>
 
               {/* Notification Bell with Sound Chime & Shift to Read support */}
-              <NotificationBell 
-                role="delivery" 
-                onNavigateSection={(sec) => onSectionChange(sec as any)} 
+              <NotificationBell
+                role="delivery"
+                onNavigateSection={(sec) => onSectionChange(sec as any)}
               />
 
               {/* Agent Profile Pill */}
@@ -331,8 +330,8 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
 
           {/* Sub-header Notice Strip */}
           <div className={`px-4 sm:px-8 py-1.5 text-xs font-bold text-center transition-all ${isOnline ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
-            {isOnline 
-              ? '🟢 Ready for Pickup Tasks — GPS Location Active & Synced with Operations Center' 
+            {isOnline
+              ? '🟢 Ready for Pickup Tasks — GPS Location Active & Synced with Operations Center'
               : '⚫ You are OFFLINE — Toggle switch above to start receiving new device collection tasks'}
           </div>
         </header>
@@ -353,9 +352,8 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
                 <button
                   key={item.id}
                   onClick={() => onSectionChange(item.id)}
-                  className={`flex-1 flex flex-col items-center gap-1 py-2.5 transition-all relative ${
-                    active ? 'text-primary font-bold' : 'text-slate-500 hover:text-slate-700'
-                  }`}
+                  className={`flex-1 flex flex-col items-center gap-1 py-2.5 transition-all relative ${active ? 'text-primary font-bold' : 'text-slate-500 hover:text-slate-700'
+                    }`}
                 >
                   {item.badge && item.badge > 0 && (
                     <span className="absolute top-1.5 right-1/4 w-4 h-4 bg-rose-500 text-white text-[9px] font-black rounded-full flex items-center justify-center shadow-xs">
@@ -378,7 +376,7 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
           <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
           <div className="relative w-72 max-w-[80vw] bg-white h-full shadow-2xl flex flex-col z-10 p-5">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <span className="font-black text-lg text-slate-900">CAMSIK Delivery</span>
+              <span className="font-black text-lg text-slate-900">oursellers Delivery</span>
               <button onClick={() => setMobileMenuOpen(false)} className="p-1 rounded-lg text-slate-500 hover:bg-slate-100">
                 <X size={18} />
               </button>
@@ -391,9 +389,8 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
                     onSectionChange(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between p-3 rounded-xl text-left font-bold text-sm ${
-                    activeSection === item.id ? 'bg-primary/10 text-primary' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
+                  className={`w-full flex items-center justify-between p-3 rounded-xl text-left font-bold text-sm ${activeSection === item.id ? 'bg-primary/10 text-primary' : 'text-slate-700 hover:bg-slate-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <item.icon size={18} />

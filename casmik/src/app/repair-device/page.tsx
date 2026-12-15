@@ -33,7 +33,7 @@ export default function RepairRedirectPage() {
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-black text-foreground mb-3">
-            Camsik is Now Exclusively for Cameras &amp; Optics
+            oursellers is Now Exclusively for Cameras &amp; Optics
           </h1>
 
           <p className="text-sm sm:text-base text-muted-foreground mb-8 leading-relaxed">

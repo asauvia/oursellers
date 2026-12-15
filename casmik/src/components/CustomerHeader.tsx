@@ -90,14 +90,14 @@ export default function CustomerHeader() {
   // Load saved city from localStorage
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('camsik_city');
+      const saved = localStorage.getItem('oursellers_city');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed?.name) {
           setSelectedCity(parsed.area ? `${parsed.name} (${parsed.area})` : parsed.name);
         }
       }
-    } catch {}
+    } catch { }
   }, []);
 
   // Click outside listener
@@ -166,19 +166,19 @@ export default function CustomerHeader() {
     if (city.id === 'all') {
       setSelectedCity('All Cities');
       setSelectedArea(null);
-      localStorage.setItem('camsik_city', JSON.stringify({ id: 'all', name: 'All Cities' }));
+      localStorage.setItem('oursellers_city', JSON.stringify({ id: 'all', name: 'All Cities' }));
       setCityModalOpen(false);
       return;
     }
     if (area) {
       setSelectedCity(`${city.name} (${area})`);
       setSelectedArea(area);
-      localStorage.setItem('camsik_city', JSON.stringify({ id: city.id, name: city.name, area }));
+      localStorage.setItem('oursellers_city', JSON.stringify({ id: city.id, name: city.name, area }));
       setCityModalOpen(false);
     } else if (city.areas.length === 0) {
       setSelectedCity(city.name);
       setSelectedArea(null);
-      localStorage.setItem('camsik_city', JSON.stringify({ id: city.id, name: city.name }));
+      localStorage.setItem('oursellers_city', JSON.stringify({ id: city.id, name: city.name }));
       setCityModalOpen(false);
     }
   };
@@ -192,27 +192,26 @@ export default function CustomerHeader() {
     <>
       {/* Top Main Header */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 w-full overflow-x-clip ${
-          scrolled
+        className={`sticky top-0 z-50 transition-all duration-300 w-full overflow-x-clip ${scrolled
             ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-border/80'
             : 'bg-white border-b border-border'
-        }`}
+          }`}
       >
         <div className="max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 xl:px-10 w-full">
           <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4 lg:gap-6">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-shrink-0 group">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-purple-700 via-indigo-600 to-blue-600 flex items-center justify-center shadow-lg shadow-purple-500/25 group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
                 <div className="relative flex items-center justify-center">
                   <Camera className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.2} />
-                  <span className="absolute -top-1 -right-1 w-2 h-2 sm:w-2.5 sm:h-2.5 bg-emerald-400 rounded-full border-2 border-white animate-pulse" />
+                  <span className="absolute -top-1 -right-1 w-2 h-2 sm:w-2.5 sm:h-2.5 bg-white rounded-full border-2 border-emerald-500 animate-pulse" />
                 </div>
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center tracking-tight leading-none">
-                  <span className="font-black text-xl sm:text-2xl text-slate-900">CAM</span>
-                  <span className="font-black text-xl sm:text-2xl bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                    SIK
+                  <span className="font-black text-xl sm:text-2xl text-slate-900">our</span>
+                  <span className="font-black text-xl sm:text-2xl bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
+                    sellers
                   </span>
                 </div>
                 <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5 leading-none hidden xs:block">
@@ -223,7 +222,7 @@ export default function CustomerHeader() {
 
             {/* Live Search Bar — Desktop */}
             <div ref={searchRef} className="hidden md:flex flex-1 max-w-xl relative">
-              <div className="w-full flex items-center bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 shadow-sm focus-within:border-purple-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-purple-600/10 transition-all">
+              <div className="w-full flex items-center bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 shadow-sm focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-600/10 transition-all">
                 <Search className="w-4 h-4 text-slate-400 mr-2.5 flex-shrink-0" />
                 <input
                   type="text"
@@ -311,7 +310,7 @@ export default function CustomerHeader() {
                 onClick={() => setCityModalOpen(true)}
                 className="flex items-center gap-1 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/60 text-slate-800 text-xs sm:text-sm font-semibold transition-all duration-150 flex-shrink-0"
               >
-                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-600 flex-shrink-0" />
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 flex-shrink-0" />
                 <span className="max-w-[70px] sm:max-w-[110px] truncate text-xs sm:text-sm">{selectedCity}</span>
                 <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 flex-shrink-0" />
               </button>
@@ -325,15 +324,15 @@ export default function CustomerHeader() {
                   <button
                     type="button"
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-purple-200 bg-purple-50/70 hover:bg-purple-100/70 text-slate-800 text-xs sm:text-sm font-semibold transition-all duration-150"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-slate-800 text-xs sm:text-sm font-semibold transition-all duration-150"
                   >
-                    <div className="w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-xs">
+                    <div className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">
                       {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
                     </div>
-                    <span className="max-w-[90px] truncate font-bold text-purple-900">
+                    <span className="max-w-[90px] truncate font-bold text-emerald-900">
                       {user.name || user.phone}
                     </span>
-                    <ChevronDown size={14} className={`text-purple-600 transition-transform duration-200 ${userDropdownOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown size={14} className={`text-emerald-600 transition-transform duration-200 ${userDropdownOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {userDropdownOpen && (
@@ -385,7 +384,7 @@ export default function CustomerHeader() {
               {/* Instant Sell CTA - hidden on small mobile to keep header clean and prevent right-shift */}
               <Link
                 href="/sell-device-get-quote"
-                className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-purple-600/20 hover:shadow-purple-600/30 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap flex-shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 hover:shadow-emerald-600/30 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap flex-shrink-0"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Sell Device</span>
@@ -403,12 +402,12 @@ export default function CustomerHeader() {
             </div>
           </div>
 
-          {/* Second Navigation Row — Desktop Mega Navigation */}
-          <div className="hidden lg:flex items-center justify-between border-t border-slate-100 py-2.5">
-            <nav className="flex items-center gap-1">
+          {/* Second Navigation Row — Clean Single-Line Pill Nav */}
+          <div className="hidden lg:flex items-center justify-between border-t border-slate-100 py-2 gap-4">
+            <nav className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
               <Link
                 href="/"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-900 hover:text-purple-600 hover:bg-purple-50/60 transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-900 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Home
               </Link>
@@ -419,15 +418,14 @@ export default function CustomerHeader() {
                   type="button"
                   onClick={() => setMegaMenuOpen(!megaMenuOpen)}
                   onMouseEnter={() => setMegaMenuOpen(true)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
-                    megaMenuOpen
-                      ? 'text-purple-700 bg-purple-50'
-                      : 'text-slate-700 hover:text-purple-600 hover:bg-purple-50/60'
-                  }`}
+                  className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold transition-colors whitespace-nowrap ${megaMenuOpen
+                      ? 'text-emerald-700 bg-emerald-50'
+                      : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70'
+                    }`}
                 >
-                  <Sparkles size={15} className="text-purple-600" />
-                  <span>Sell Devices & Gear</span>
-                  <ChevronDown size={14} className={`transition-transform duration-200 ${megaMenuOpen ? 'rotate-180' : ''}`} />
+                  <Sparkles size={14} className="text-emerald-600 shrink-0" />
+                  <span>Sell Devices</span>
+                  <ChevronDown size={13} className={`transition-transform duration-200 ${megaMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {/* Mega Dropdown Menu */}
@@ -574,68 +572,68 @@ export default function CustomerHeader() {
 
               <Link
                 href="/buy-refurbished"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Buy Refurbished
               </Link>
               <Link
                 href="/rental-cameras"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50/70 transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50/70 transition-colors whitespace-nowrap"
               >
-                <Camera size={14} className="text-rose-600" />
+                <Camera size={14} className="text-rose-600 shrink-0" />
                 <span>Rent Cameras</span>
                 <span className="px-1.5 py-0.5 rounded-md bg-rose-100 text-[10px] font-black text-rose-700 uppercase">NEW</span>
               </Link>
               <Link
                 href="/exchange-device"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
-                Exchange Device
+                Exchange
               </Link>
               <Link
                 href="/my-orders"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 My Orders
               </Link>
               <Link
                 href="/track-order"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Track Order
               </Link>
               <Link
                 href="/how-it-works"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors whitespace-nowrap"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 How It Works
               </Link>
               <Link
                 href="/why-camsik"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors whitespace-nowrap"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
-                Why Camsik
+                Why oursellers
               </Link>
               <Link
                 href="/faq"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors whitespace-nowrap"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 FAQ
               </Link>
               <Link
                 href="/contact-us"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors whitespace-nowrap"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
-                Contact Us
+                Contact
               </Link>
             </nav>
 
             {/* Help & Support pill */}
-            <div className="flex items-center gap-3 text-xs text-slate-500 flex-shrink-0 pl-3">
-              <span className="hidden xl:inline-flex items-center gap-1 font-medium text-emerald-600 whitespace-nowrap">
+            <div className="flex items-center gap-3 text-xs text-slate-500 flex-shrink-0 pl-2">
+              <span className="hidden 2xl:inline-flex items-center gap-1 font-medium text-emerald-600 whitespace-nowrap">
                 <ShieldCheck size={14} /> 100% Secure Valuation
               </span>
-              <span className="hidden xl:inline">•</span>
+              <span className="hidden 2xl:inline">•</span>
               <a
                 href="tel:+918976000010"
                 className="font-bold text-slate-700 hover:text-primary transition-colors inline-flex items-center gap-1 whitespace-nowrap"
@@ -693,11 +691,10 @@ export default function CustomerHeader() {
                         key={city.id}
                         type="button"
                         onClick={() => handleCitySelect(city)}
-                        className={`flex items-center gap-2 p-3 rounded-xl border text-left transition-all ${
-                          isSelected
+                        className={`flex items-center gap-2 p-3 rounded-xl border text-left transition-all ${isSelected
                             ? 'border-purple-600 bg-purple-50/80 text-purple-800 font-bold shadow-sm'
                             : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50 text-slate-700 font-medium'
-                        }`}
+                          }`}
                       >
                         <MapPin className={`w-3.5 h-3.5 flex-shrink-0 ${isSelected ? 'text-purple-600' : 'text-slate-400'}`} />
                         <span className="text-xs truncate">{city.name}</span>
@@ -718,11 +715,10 @@ export default function CustomerHeader() {
                     <button
                       type="button"
                       onClick={() => handleCitySelect(activeCityObj)}
-                      className={`p-2.5 rounded-lg border text-xs text-left font-medium transition-colors ${
-                        !selectedArea && activeCityObj.id === 'all'
+                      className={`p-2.5 rounded-lg border text-xs text-left font-medium transition-colors ${!selectedArea && activeCityObj.id === 'all'
                           ? 'border-purple-600 bg-purple-50 text-purple-700 font-bold'
                           : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-                      }`}
+                        }`}
                     >
                       All Localities
                     </button>
@@ -731,11 +727,10 @@ export default function CustomerHeader() {
                         key={area}
                         type="button"
                         onClick={() => handleCitySelect(activeCityObj, area)}
-                        className={`p-2.5 rounded-lg border text-xs text-left font-medium transition-colors ${
-                          selectedArea === area
+                        className={`p-2.5 rounded-lg border text-xs text-left font-medium transition-colors ${selectedArea === area
                             ? 'border-purple-600 bg-purple-50 text-purple-700 font-bold'
                             : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-                        }`}
+                          }`}
                       >
                         {area}
                       </button>
@@ -759,7 +754,7 @@ export default function CustomerHeader() {
                   <div className="w-8 h-8 rounded-xl bg-purple-600 flex items-center justify-center text-white font-black text-sm">
                     C
                   </div>
-                  <span className="font-extrabold text-lg text-slate-900">CAMSIK</span>
+                  <span className="font-extrabold text-lg text-slate-900">oursellers</span>
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}
@@ -845,11 +840,11 @@ export default function CustomerHeader() {
                   How It Works
                 </Link>
                 <Link
-                  href="/why-camsik"
+                  href="/why-oursellers"
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-purple-50"
                 >
-                  Why Camsik
+                  Why oursellers
                 </Link>
                 <Link
                   href="/faq"

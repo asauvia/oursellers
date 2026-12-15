@@ -22,11 +22,11 @@ export default function PartnerDashboard({ onNavigate, partner }: PartnerDashboa
           const parsed = JSON.parse(stored);
           if (parsed && typeof parsed === 'object') return parsed as Partner;
         }
-      } catch {}
+      } catch { }
     }
     return {
       id: 'partner-default',
-      storeName: 'Camsik Certified Hub',
+      storeName: 'oursellers Certified Hub',
       name: 'Partner',
       phone: '',
       email: '',
@@ -65,7 +65,7 @@ export default function PartnerDashboard({ onNavigate, partner }: PartnerDashboa
               setDashboardStats(dashData.dashboard);
             }
           }
-        } catch {}
+        } catch { }
 
         // 2. Fetch live partner orders
         const ordersRes = await fetch(`/api/orders?partnerId=${pId}`);
@@ -73,7 +73,7 @@ export default function PartnerDashboard({ onNavigate, partner }: PartnerDashboa
           const ordData = await ordersRes.json();
           if (ordData.success && Array.isArray(ordData.orders) && isMounted) {
             const pName = currentPartner.storeName || currentPartner.name;
-            const matched = ordData.orders.filter((o: Order) => 
+            const matched = ordData.orders.filter((o: Order) =>
               o.partnerId === pId || o.assignedPartnerId === pId || o.partnerName === pName
             );
             setPartnerOrders(matched);
@@ -159,45 +159,45 @@ export default function PartnerDashboard({ onNavigate, partner }: PartnerDashboa
   const recentOrders = partnerOrders.slice(0, 5);
 
   const kpis = [
-    { 
-      label: 'TOTAL EARNINGS', 
-      value: `₹${(totalEarnings ?? 0).toLocaleString('en-IN')}`, 
-      sub: `${partnerOrders.length} active orders`, 
-      icon: '💰', 
-      color: 'text-green-600', 
-      action: () => onNavigate?.('payouts') 
+    {
+      label: 'TOTAL EARNINGS',
+      value: `₹${(totalEarnings ?? 0).toLocaleString('en-IN')}`,
+      sub: `${partnerOrders.length} active orders`,
+      icon: '💰',
+      color: 'text-green-600',
+      action: () => onNavigate?.('payouts')
     },
-    { 
-      label: 'TOTAL ORDERS', 
-      value: totalOrdersCount.toString(), 
-      sub: 'Live store orders', 
-      icon: '🛒', 
-      color: 'text-blue-600', 
-      action: () => onNavigate?.('orders') 
+    {
+      label: 'TOTAL ORDERS',
+      value: totalOrdersCount.toString(),
+      sub: 'Live store orders',
+      icon: '🛒',
+      color: 'text-blue-600',
+      action: () => onNavigate?.('orders')
     },
-    { 
-      label: 'COMMISSION RATE', 
-      value: `${commissionRate}%`, 
-      sub: `Earned ₹${(totalCommission ?? 0).toLocaleString('en-IN')}`, 
-      icon: '🏅', 
-      color: 'text-yellow-600', 
-      action: () => onNavigate?.('reports') 
+    {
+      label: 'COMMISSION RATE',
+      value: `${commissionRate}%`,
+      sub: `Earned ₹${(totalCommission ?? 0).toLocaleString('en-IN')}`,
+      icon: '🏅',
+      color: 'text-yellow-600',
+      action: () => onNavigate?.('reports')
     },
-    { 
-      label: 'AVAILABLE BALANCE', 
-      value: `₹${(availableBalance ?? 0).toLocaleString('en-IN')}`, 
-      sub: 'Ready for withdrawal', 
-      icon: '💳', 
-      color: 'text-purple-600', 
-      action: () => onNavigate?.('payouts') 
+    {
+      label: 'AVAILABLE BALANCE',
+      value: `₹${(availableBalance ?? 0).toLocaleString('en-IN')}`,
+      sub: 'Ready for withdrawal',
+      icon: '💳',
+      color: 'text-purple-600',
+      action: () => onNavigate?.('payouts')
     },
-    { 
-      label: 'PENDING PAYOUT', 
-      value: `₹${(pendingPayout ?? 0).toLocaleString('en-IN')}`, 
-      sub: 'In processing', 
-      icon: '⏳', 
-      color: 'text-orange-600', 
-      action: () => onNavigate?.('payouts') 
+    {
+      label: 'PENDING PAYOUT',
+      value: `₹${(pendingPayout ?? 0).toLocaleString('en-IN')}`,
+      sub: 'In processing',
+      icon: '⏳',
+      color: 'text-orange-600',
+      action: () => onNavigate?.('payouts')
     },
   ];
 

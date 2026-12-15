@@ -135,11 +135,14 @@ class ApiService {
               return handler.next(e);
             }
 
-            if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
+            if ((e.type == DioExceptionType.connectionTimeout ||
+                    e.type == DioExceptionType.receiveTimeout) &&
+                e.requestOptions.extra['retried'] != true) {
               appLog("⚠️ Timeout: The API took too long to respond.");
               try {
                 appLog("🔁 Retrying request once due to timeout...");
                 final retryOptions = e.requestOptions;
+                retryOptions.extra['retried'] = true;
                 retryOptions.connectTimeout = const Duration(seconds: 30);
                 retryOptions.receiveTimeout = const Duration(seconds: 30);
 

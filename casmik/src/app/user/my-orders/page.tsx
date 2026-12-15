@@ -192,17 +192,15 @@ export default function MyOrdersPage() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key as any)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-                    activeTab === tab.key
+                  className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${activeTab === tab.key
                       ? 'bg-slate-900 text-white shadow-sm'
                       : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
-                  }`}
+                    }`}
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`px-1.5 py-0.5 rounded-md text-[10px] ${
-                      activeTab === tab.key ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-500'
-                    }`}
+                    className={`px-1.5 py-0.5 rounded-md text-[10px] ${activeTab === tab.key ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-500'
+                      }`}
                   >
                     {tab.count}
                   </span>
@@ -286,11 +284,10 @@ export default function MyOrdersPage() {
                               ₹{order.netPayable.toLocaleString('en-IN')}
                             </span>
                             <span
-                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
-                                order.paymentStatus === 'paid'
+                              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${order.paymentStatus === 'paid'
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : 'bg-amber-50 text-amber-700 border border-amber-200'
-                              }`}
+                                }`}
                             >
                               {order.paymentStatus === 'paid' ? 'Paid Online' : 'Pay on Delivery'}
                             </span>
@@ -488,7 +485,7 @@ export default function MyOrdersPage() {
                   <span className="font-bold">- ₹{selectedReceiptOrder.tradeInCredit.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between text-emerald-700">
-                  <span>Guaranteed Camsik Bonus:</span>
+                  <span>Guaranteed oursellers Bonus:</span>
                   <span className="font-bold">- ₹{selectedReceiptOrder.exchangeBonus.toLocaleString('en-IN')}</span>
                 </div>
                 {selectedReceiptOrder.couponDiscount > 0 && (

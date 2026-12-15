@@ -108,7 +108,9 @@ class TopDealsShowcase extends StatelessWidget {
               final origPrice = (p['originalPrice'] as num?)?.toInt() ?? 0;
               final discount = (p['discount'] as num?)?.toInt() ?? 0;
               final bRaw = p['batteryHealth'];
-              final battery = bRaw is num ? '$bRaw% Battery' : (bRaw?.toString() ?? '98% Battery');
+              final battery = bRaw is num
+                  ? '$bRaw% Battery'
+                  : (bRaw?.toString() ?? '98% Battery');
               final warranty = p['warranty']?.toString() ?? '12M Warranty';
               final condition = p['condition'] as String? ?? 'Superb';
               final image = p['image'] as String? ?? '';
@@ -122,7 +124,10 @@ class TopDealsShowcase extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFF1F5F9), width: 1.2),
+                  border: Border.all(
+                    color: const Color(0xFFF1F5F9),
+                    width: 1.2,
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.03),
@@ -138,7 +143,10 @@ class TopDealsShowcase extends StatelessWidget {
                     Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5.5, vertical: 2.5),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5.5,
+                            vertical: 2.5,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(6),
@@ -154,7 +162,10 @@ class TopDealsShowcase extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFEDE9FE),
                             borderRadius: BorderRadius.circular(6),
@@ -181,7 +192,7 @@ class TopDealsShowcase extends StatelessWidget {
                     // Centered Device Image
                     Expanded(
                       child: Center(
-                        child: CamsikSmartImage(
+                        child: oursellersSmartImage(
                           image: image,
                           fit: BoxFit.contain,
                           iconSize: 42,

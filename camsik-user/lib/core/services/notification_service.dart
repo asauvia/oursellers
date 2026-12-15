@@ -4,14 +4,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'api_service.dart';
 
 class NotificationService {
-  static const MethodChannel _channel = MethodChannel('in.camsik.user/notifications');
+  static const MethodChannel _channel = MethodChannel(
+    'in.oursellers.user/notifications',
+  );
 
   static final List<Map<String, dynamic>> _inAppNotifications = [];
-  static List<Map<String, dynamic>> get inAppNotifications => List.unmodifiable(_inAppNotifications);
+  static List<Map<String, dynamic>> get inAppNotifications =>
+      List.unmodifiable(_inAppNotifications);
 
   static final ValueNotifier<int> unreadCountNotifier = ValueNotifier<int>(0);
 
-  static const String _kReadNotifsKey = 'camsik_read_notification_ids';
+  static const String _kReadNotifsKey = 'oursellers_read_notification_ids';
   static Set<String> _readIds = {};
   static bool _isInitialized = false;
 
@@ -76,7 +79,8 @@ class NotificationService {
       }
     }
 
-    final list = notifications ?? await ApiService.fetchNotifications(phone: phone);
+    final list =
+        notifications ?? await ApiService.fetchNotifications(phone: phone);
     for (final n in list) {
       final id = n['id']?.toString();
       if (id != null && id.isNotEmpty) {
@@ -128,7 +132,9 @@ class NotificationService {
         'orderId': orderId,
       });
     } catch (e) {
-      debugPrint('Native notification dispatch error (e.g. non-android or simulator): $e');
+      debugPrint(
+        'Native notification dispatch error (e.g. non-android or simulator): $e',
+      );
     }
 
     // 2. Add to local history
@@ -150,7 +156,9 @@ class NotificationService {
         SnackBar(
           elevation: 6,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           backgroundColor: const Color(0xFF0F172A),
           duration: const Duration(seconds: 4),
           content: Row(
@@ -161,7 +169,11 @@ class NotificationService {
                   color: const Color(0xFF059669).withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle, color: Color(0xFF34D399), size: 20),
+                child: const Icon(
+                  Icons.check_circle,
+                  color: Color(0xFF34D399),
+                  size: 20,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -171,13 +183,20 @@ class NotificationService {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
                     ),
                     Text(
                       message,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Colors.white70, fontSize: 11),
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 11,
+                      ),
                     ),
                   ],
                 ),
@@ -190,7 +209,11 @@ class NotificationService {
                   },
                   child: const Text(
                     'VIEW',
-                    style: TextStyle(color: Color(0xFF38BDF8), fontWeight: FontWeight.bold, fontSize: 12),
+                    style: TextStyle(
+                      color: Color(0xFF38BDF8),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
             ],

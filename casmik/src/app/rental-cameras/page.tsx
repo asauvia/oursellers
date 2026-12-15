@@ -232,13 +232,13 @@ function RentalCamerasContent() {
             const list = JSON.parse(localStorage.getItem('casmik_orders_v1') || '[]');
             localStorage.setItem('casmik_orders_v1', JSON.stringify([unserviceableOrder, ...list]));
             window.dispatchEvent(new Event('casmik_orders_updated'));
-          } catch {}
+          } catch { }
         }
         await fetch('/api/orders', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(unserviceableOrder),
-        }).catch(() => {});
+        }).catch(() => { });
 
         setIsSubmitting(false);
         setShowUnserviceableModal(true);
@@ -601,7 +601,7 @@ function RentalCamerasContent() {
                         className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-rose-500 bg-white"
                       >
                         <option value="doorstep">Insured Doorstep Drop &amp; Pickup</option>
-                        <option value="store_pickup">Camsik City Hub Self Pickup</option>
+                        <option value="store_pickup">oursellers City Hub Self Pickup</option>
                       </select>
                     </div>
                   </div>
@@ -725,11 +725,10 @@ function RentalCamerasContent() {
                         key={i}
                         type="button"
                         onClick={() => setActiveGalleryIndex(i)}
-                        className={`w-16 h-16 rounded-xl border p-1 bg-white shrink-0 transition-all ${
-                          activeGalleryIndex === i
+                        className={`w-16 h-16 rounded-xl border p-1 bg-white shrink-0 transition-all ${activeGalleryIndex === i
                             ? 'border-rose-600 ring-2 ring-rose-600/20'
                             : 'border-slate-200 hover:border-slate-300'
-                        }`}
+                          }`}
                       >
                         <img
                           src={img}
@@ -913,11 +912,10 @@ function RentalCamerasContent() {
                           key={item.d}
                           type="button"
                           onClick={() => setRentalDays(item.d)}
-                          className={`py-1.5 px-2 rounded-xl text-[11px] font-bold border transition-all text-center ${
-                            rentalDays === item.d
+                          className={`py-1.5 px-2 rounded-xl text-[11px] font-bold border transition-all text-center ${rentalDays === item.d
                               ? 'border-rose-600 bg-rose-50 text-rose-700 ring-2 ring-rose-600/20'
                               : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-white'
-                          }`}
+                            }`}
                         >
                           <div>{item.label}</div>
                           {item.badge && (
@@ -1014,7 +1012,7 @@ function RentalCamerasContent() {
             <div className="relative z-10 max-w-2xl">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-black uppercase tracking-wider mb-3">
                 <Camera size={13} className="text-rose-400" />
-                Camsik Professional Equipment Fleet
+                oursellers Professional Equipment Fleet
               </span>
               <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-2">
                 Rent Cinema Cameras &amp; Pro Lenses
@@ -1085,11 +1083,10 @@ function RentalCamerasContent() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
-                    activeCategory === cat.id
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${activeCategory === cat.id
                       ? 'bg-rose-600 text-white shadow-md shadow-rose-600/20'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-600'
-                  }`}
+                    }`}
                 >
                   {cat.label}
                 </button>
@@ -1104,11 +1101,10 @@ function RentalCamerasContent() {
                   <button
                     key={brand}
                     onClick={() => setActiveBrand(brand)}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors shrink-0 ${
-                      activeBrand === brand
+                    className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors shrink-0 ${activeBrand === brand
                         ? 'bg-slate-900 text-white'
                         : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/60'
-                    }`}
+                      }`}
                   >
                     {brand === 'all' ? 'All Brands' : brand}
                   </button>

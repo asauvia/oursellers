@@ -21,7 +21,7 @@ export interface CouponItem {
 const defaultCoupons: CouponItem[] = [
   {
     id: 'cpn-1',
-    code: 'CAMSIK15',
+    code: 'oursellers15',
     description: '15% Off on DSLR & Cinema Rentals',
     discountType: 'percentage',
     discountValue: 15,

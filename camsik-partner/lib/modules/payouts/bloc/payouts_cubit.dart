@@ -88,7 +88,10 @@ class PayoutsCubit extends Cubit<PayoutsState> {
     try {
       final user = SessionService.currentUser;
       final partnerId = user?.id ?? '';
-      if (partnerId.isEmpty) return false;
+      if (partnerId.isEmpty) {
+        emit(current.copyWith(isSubmittingWithdrawal: false));
+        return false;
+      }
 
       final res = await _payoutsRepository.requestWithdrawal(
         partnerId: partnerId,
@@ -136,7 +139,10 @@ class PayoutsCubit extends Cubit<PayoutsState> {
     try {
       final user = SessionService.currentUser;
       final partnerId = user?.id ?? '';
-      if (partnerId.isEmpty) return false;
+      if (partnerId.isEmpty) {
+        emit(current.copyWith(isSubmittingWithdrawal: false));
+        return false;
+      }
 
       final res = await _payoutsRepository.addFunds(
         partnerId: partnerId,

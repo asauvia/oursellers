@@ -14,7 +14,7 @@ export default function PartnerReferModal({ partner, isOpen, onClose }: Props) {
 
   if (!isOpen) return null;
 
-  const partnerCode = `CAMSIK-PTR-${(partner?.id || '001').toUpperCase().replace('PARTNER-', '')}`;
+  const partnerCode = `oursellers-PTR-${(partner?.id || '001').toUpperCase().replace('PARTNER-', '')}`;
   const referralLink = typeof window !== 'undefined'
     ? `${window.location.origin}/partner/register?ref=${partnerCode}`
     : `https://casmik-one.vercel.app/partner/register?ref=${partnerCode}`;
@@ -26,7 +26,7 @@ export default function PartnerReferModal({ partner, isOpen, onClose }: Props) {
   };
 
   const handleWhatsAppShare = () => {
-    const text = `Join the CAMSIK Tech & Camera Partner Network! Get daily device repair and doorstep inspection orders with high commissions. Use my referral code *${partnerCode}* to register: ${referralLink}`;
+    const text = `Join the oursellers Tech & Camera Partner Network! Get daily device repair and doorstep inspection orders with high commissions. Use my referral code *${partnerCode}* to register: ${referralLink}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -46,7 +46,7 @@ export default function PartnerReferModal({ partner, isOpen, onClose }: Props) {
           </div>
           <h3 className="text-xl font-black">Refer & Earn Extra Commission</h3>
           <p className="text-emerald-100 text-xs mt-1">
-            Invite fellow tech & camera stores to become Camsik Certified Partners and earn cash rewards.
+            Invite fellow tech & camera stores to become oursellers Certified Partners and earn cash rewards.
           </p>
         </div>
 
@@ -88,11 +88,10 @@ export default function PartnerReferModal({ partner, isOpen, onClose }: Props) {
               />
               <button
                 onClick={handleCopy}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all flex-shrink-0 ${
-                  copied
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all flex-shrink-0 ${copied
                     ? 'bg-emerald-600 text-white'
                     : 'bg-gray-900 hover:bg-gray-800 text-white'
-                }`}
+                  }`}
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
                 {copied ? 'Copied!' : 'Copy'}

@@ -6,10 +6,18 @@ import 'faq_screen.dart';
 class CustomerSupportScreen extends StatelessWidget {
   const CustomerSupportScreen({super.key});
 
-  Future<void> _launchOrCopy(BuildContext context, String urlString, String copyText, String label) async {
+  Future<void> _launchOrCopy(
+    BuildContext context,
+    String urlString,
+    String copyText,
+    String label,
+  ) async {
     try {
       final uri = Uri.parse(urlString);
-      final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
       if (!launched) {
         throw Exception('Could not launch');
       }
@@ -34,7 +42,11 @@ class CustomerSupportScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Customer Support & Help',
-          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16.5, color: Color(0xFF0F172A)),
+          style: TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 16.5,
+            color: Color(0xFF0F172A),
+          ),
         ),
         backgroundColor: Colors.white,
         foregroundColor: const Color(0xFF0F172A),
@@ -79,7 +91,11 @@ class CustomerSupportScreen extends StatelessWidget {
                       color: const Color(0xFF059669).withValues(alpha: 0.22),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.support_agent_rounded, color: Color(0xFF34D399), size: 30),
+                    child: const Icon(
+                      Icons.support_agent_rounded,
+                      color: Color(0xFF34D399),
+                      size: 30,
+                    ),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
@@ -114,7 +130,11 @@ class CustomerSupportScreen extends StatelessWidget {
 
             const Text(
               'Direct Support Channels',
-              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5, color: Color(0xFF0F172A)),
+              style: TextStyle(
+                fontWeight: FontWeight.w900,
+                fontSize: 14.5,
+                color: Color(0xFF0F172A),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -128,7 +148,7 @@ class CustomerSupportScreen extends StatelessWidget {
               actionLabel: 'Chat on WhatsApp',
               onTap: () => _launchOrCopy(
                 context,
-                'https://wa.me/918976000010?text=Hi%20Camsik%20Support,%20I%20need%20help%20with%20my%20order',
+                'https://wa.me/918976000010?text=Hi%20oursellers%20Support,%20I%20need%20help%20with%20my%20order',
                 '+918976000010',
                 'WhatsApp Number',
               ),
@@ -142,7 +162,7 @@ class CustomerSupportScreen extends StatelessWidget {
               icon: Icons.phone_in_talk_rounded,
               iconColor: const Color(0xFF0284C7),
               title: 'Toll-Free Phone Support',
-              subtitle: '1800-CAMSIK-CARE (Mon-Sun, 9 AM - 9 PM)',
+              subtitle: '1800-oursellers-CARE (Mon-Sun, 9 AM - 9 PM)',
               actionLabel: 'Call Now',
               onTap: () => _launchOrCopy(
                 context,
@@ -160,12 +180,12 @@ class CustomerSupportScreen extends StatelessWidget {
               icon: Icons.mail_rounded,
               iconColor: const Color(0xFF7C3AED),
               title: 'Email Helpdesk',
-              subtitle: 'support@camsik.com (24-Hour Resolution)',
+              subtitle: 'support@oursellers.com (24-Hour Resolution)',
               actionLabel: 'Write Email',
               onTap: () => _launchOrCopy(
                 context,
-                'mailto:support@camsik.com?subject=Support%20Request',
-                'support@camsik.com',
+                'mailto:support@oursellers.com?subject=Support%20Request',
+                'support@oursellers.com',
                 'Support Email',
               ),
             ),
@@ -175,7 +195,11 @@ class CustomerSupportScreen extends StatelessWidget {
             // Quick Self Help
             const Text(
               'Self Help & FAQs',
-              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5, color: Color(0xFF0F172A)),
+              style: TextStyle(
+                fontWeight: FontWeight.w900,
+                fontSize: 14.5,
+                color: Color(0xFF0F172A),
+              ),
             ),
             const SizedBox(height: 10),
             Container(
@@ -191,7 +215,11 @@ class CustomerSupportScreen extends StatelessWidget {
                     color: const Color(0xFFECFDF5),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(Icons.quiz_rounded, color: Color(0xFF059669), size: 20),
+                  child: const Icon(
+                    Icons.quiz_rounded,
+                    color: Color(0xFF059669),
+                    size: 20,
+                  ),
                 ),
                 title: const Text(
                   'Browse Frequently Asked Questions',
@@ -201,7 +229,11 @@ class CustomerSupportScreen extends StatelessWidget {
                   'Doorstep inspection, valuation criteria, payments & warranty',
                   style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
                 ),
-                trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Color(0xFF94A3B8)),
+                trailing: const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 14,
+                  color: Color(0xFF94A3B8),
+                ),
                 onTap: () {
                   Navigator.push(
                     context,
@@ -222,7 +254,11 @@ class CustomerSupportScreen extends StatelessWidget {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.schedule_rounded, color: Color(0xFF059669), size: 22),
+                  Icon(
+                    Icons.schedule_rounded,
+                    color: Color(0xFF059669),
+                    size: 22,
+                  ),
                   SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -230,12 +266,20 @@ class CustomerSupportScreen extends StatelessWidget {
                       children: [
                         Text(
                           'Executive Operating Hours',
-                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Color(0xFF0F172A)),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 13,
+                            color: Color(0xFF0F172A),
+                          ),
                         ),
                         SizedBox(height: 2),
                         Text(
                           'Monday – Sunday • 9:00 AM – 9:00 PM IST\nDoorstep pickup team operates all 7 days including holidays.',
-                          style: TextStyle(fontSize: 11, color: Color(0xFF64748B), height: 1.35),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF64748B),
+                            height: 1.35,
+                          ),
                         ),
                       ],
                     ),
@@ -289,12 +333,19 @@ class CustomerSupportScreen extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5, color: Color(0xFF0F172A)),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13.5,
+                    color: Color(0xFF0F172A),
+                  ),
                 ),
                 const SizedBox(height: 3),
                 Text(
                   subtitle,
-                  style: const TextStyle(fontSize: 11.5, color: Color(0xFF64748B)),
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    color: Color(0xFF64748B),
+                  ),
                 ),
               ],
             ),
@@ -307,7 +358,9 @@ class CustomerSupportScreen extends StatelessWidget {
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
             child: Text(
               actionLabel,

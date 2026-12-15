@@ -2,19 +2,19 @@
 import React, { useState, useEffect } from 'react';
 import { orders, deliveryAgents, getOrderStatusLabel, getOrderStatusColor } from '@/lib/casmikData';
 import type { Order, OrderStatus } from '@/lib/casmikData';
-import { 
-  MapPin, 
-  Package, 
-  CheckCircle, 
-  Clock, 
-  Star, 
-  Truck, 
-  Phone, 
-  Navigation, 
-  ArrowRight, 
-  TrendingUp, 
-  Calendar, 
-  ShieldCheck, 
+import {
+  MapPin,
+  Package,
+  CheckCircle,
+  Clock,
+  Star,
+  Truck,
+  Phone,
+  Navigation,
+  ArrowRight,
+  TrendingUp,
+  Calendar,
+  ShieldCheck,
   AlertCircle,
   ExternalLink,
   ChevronRight,
@@ -38,7 +38,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
       if (savedSession) {
         setAgent(JSON.parse(savedSession));
       }
-    } catch {}
+    } catch { }
 
     const loadDashboardData = () => {
       try {
@@ -52,7 +52,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
             return;
           }
         }
-      } catch {}
+      } catch { }
       setTaskList(orders.filter(o => Boolean(o.deliveryAgentId) && (o.deliveryAgentId === 'agent-101' || o.deliveryAgentId === 'delivery-001')));
     };
 
@@ -106,7 +106,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
 
   const currentDisplayList =
     scheduleTab === 'today' ? todayPickups :
-    scheduleTab === 'tomorrow' ? tomorrowPickups : completedOrders;
+      scheduleTab === 'tomorrow' ? tomorrowPickups : completedOrders;
 
   const handleMarkComplete = async (orderId: string) => {
     const updated = taskList.map(t => t.id === orderId ? { ...t, status: 'completed' as OrderStatus, paymentStatus: 'paid' as const } : t);
@@ -117,7 +117,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
         const newOrders = existing.map((o: any) => o.id === orderId ? { ...o, status: 'completed', paymentStatus: 'paid' } : o);
         localStorage.setItem('casmik_orders_v1', JSON.stringify(newOrders));
         window.dispatchEvent(new Event('casmik_orders_updated'));
-      } catch {}
+      } catch { }
     }
     try {
       await fetch('/api/orders', {
@@ -125,7 +125,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ orderId, status: 'completed', paymentStatus: 'paid' }),
       });
-    } catch {}
+    } catch { }
   };
 
   const pendingPickups = todayPickups.filter(o => ['assigned', 'accepted', 'pickup_scheduled'].includes(o.status));
@@ -156,10 +156,10 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
           <div className="flex items-center gap-4 sm:gap-5">
             <div className="relative flex-shrink-0">
               {agent?.avatar ? (
-                <img 
-                  src={agent.avatar} 
-                  alt={agent.name} 
-                  className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl object-cover border-4 border-white/20 shadow-lg" 
+                <img
+                  src={agent.avatar}
+                  alt={agent.name}
+                  className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl object-cover border-4 border-white/20 shadow-lg"
                 />
               ) : (
                 <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl bg-white text-emerald-700 font-black text-2xl flex items-center justify-center shadow-lg">
@@ -251,7 +251,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
           </div>
           <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
             <span>Destination:</span>
-            <span className="font-bold text-slate-800">Camsik Certified Hub</span>
+            <span className="font-bold text-slate-800">oursellers Certified Hub</span>
           </div>
         </div>
 
@@ -368,33 +368,30 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                 <button
                   type="button"
                   onClick={() => setScheduleTab('today')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                    scheduleTab === 'today'
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${scheduleTab === 'today'
                       ? 'bg-white text-emerald-700 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                    }`}
                 >
                   📅 Today ({todayPickups.length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setScheduleTab('tomorrow')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                    scheduleTab === 'tomorrow'
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${scheduleTab === 'tomorrow'
                       ? 'bg-white text-blue-700 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                    }`}
                 >
                   ⏰ Tomorrow ({tomorrowPickups.length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setScheduleTab('completed')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                    scheduleTab === 'completed'
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${scheduleTab === 'completed'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                    }`}
                 >
                   ✅ Completed ({completedOrders.length})
                 </button>
@@ -409,8 +406,8 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                   <p className="text-sm font-bold text-slate-700">No Orders in this Section</p>
                   <p className="text-xs text-slate-400 mt-1">
                     {scheduleTab === 'today' ? 'All today pickups have been completed or none assigned.' :
-                     scheduleTab === 'tomorrow' ? 'No orders scheduled for tomorrow yet.' :
-                     'Completed doorstep pickups will be cataloged here.'}
+                      scheduleTab === 'tomorrow' ? 'No orders scheduled for tomorrow yet.' :
+                        'Completed doorstep pickups will be cataloged here.'}
                   </p>
                 </div>
               ) : (
@@ -419,10 +416,9 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                     <div className="flex items-start gap-3.5 min-w-0">
                       {/* Sequence Stop Badge */}
                       <div className="flex flex-col items-center">
-                        <div className={`w-11 h-11 rounded-2xl flex flex-col items-center justify-center flex-shrink-0 font-black shadow-xs ${
-                          task.status === 'completed' ? 'bg-emerald-100 text-emerald-800' :
-                          scheduleTab === 'today' ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'
-                        }`}>
+                        <div className={`w-11 h-11 rounded-2xl flex flex-col items-center justify-center flex-shrink-0 font-black shadow-xs ${task.status === 'completed' ? 'bg-emerald-100 text-emerald-800' :
+                            scheduleTab === 'today' ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'
+                          }`}>
                           <span className="text-[10px] uppercase font-bold leading-none">Stop</span>
                           <span className="text-base font-black leading-none mt-0.5">#{idx + 1}</span>
                         </div>
@@ -572,11 +568,11 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
             </div>
           </div>
 
-          {/* Camsik Hub Operations Contact */}
+          {/* oursellers Hub Operations Contact */}
           <div className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-3">
             <h3 className="font-black text-sm text-slate-900">Assigned Processing Hub</h3>
             <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/60">
-              <p className="text-xs font-bold text-slate-900">Camsik Certified Central Hub</p>
+              <p className="text-xs font-bold text-slate-900">oursellers Certified Central Hub</p>
               <p className="text-[11px] text-slate-500 mt-0.5">Connaught Place, Outer Circle, New Delhi</p>
               <p className="text-[11px] text-slate-500 mt-1">Hub Manager: <strong>Vikram Singhania</strong></p>
             </div>

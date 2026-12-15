@@ -64,7 +64,7 @@ def add_callout(doc, title, text, bg_hex="F8FAFC", border_hex="3B82F6"):
 # 1. DOCUMENT HEADER & META
 # ─────────────────────────────────────────────────────────────────────────────
 p_tag = doc.add_paragraph()
-r_tag = p_tag.add_run("CAMSIK RECOMMERCE & CAMERA ECOSYSTEM — CLIENT STATUS REPORT")
+r_tag = p_tag.add_run("rsellers RECOMMERCE & CAMERA ECOSYSTEM — CLIENT STATUS REPORT")
 r_tag.font.name = "Calibri"
 r_tag.font.size = Pt(9.5)
 r_tag.font.bold = True
@@ -102,7 +102,7 @@ p_intro = doc.add_paragraph()
 p_intro.paragraph_format.line_spacing = 1.15
 p_intro.paragraph_format.space_after = Pt(8)
 r_intro = p_intro.add_run(
-    "This report provides a comprehensive, panel-by-panel status of the Camsik platform based on the active 'casmik' "
+    "This report provides a comprehensive, panel-by-panel status of the rsellers platform based on the active 'casmik' "
     "production codebase and associated Flutter mobile repositories. A total of 38 feature deliverables across 6 functional panels "
     "have been evaluated. All mock/static datasets have been permanently eliminated from the Admin and Partner portals, "
     "ensuring that every KPI, order list, partner detail, and financial metric connects directly to the live MongoDB Atlas cluster."
@@ -355,10 +355,10 @@ build_panel_table(doc, "Panel 5: Backend APIs, Database & Integrations", "casmik
 # PANEL 6: FLUTTER MOBILE APPLICATIONS
 # ─────────────────────────────────────────────────────────────────────────────
 p6_items = [
-    ("37. Flutter Apps Suite (4 Apps)", "Partner App (camsik-partner - 80%), Rider App (camsik-delivery - 75%), Customer App (camsik-user - 70%), Admin App (camsik-admin - 65%).", "In Progress", "75%", "High"),
+    ("37. Flutter Apps Suite (4 Apps)", "Partner App (rsellers-partner - 80%), Rider App (rsellers-delivery - 75%), Customer App (rsellers-user - 70%), Admin App (rsellers-admin - 65%).", "In Progress", "75%", "High"),
     ("38. Play Store & App Store Release", "Production AAB / IPA build generation, store listing assets, Google Play Console & Apple Developer submission.", "Pending", "20%", "High"),
 ]
-build_panel_table(doc, "Panel 6: Flutter Mobile Applications & Store Release", "camsik-partner, delivery, user, admin", p6_items)
+build_panel_table(doc, "Panel 6: Flutter Mobile Applications & Store Release", "rsellers-partner, delivery, user, admin", p6_items)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CLIENT ACTION ITEMS / DEPENDENCY SECTION
@@ -376,7 +376,7 @@ dependencies = [
     ("Payment Gateway Production Credentials:", "Provide live RazorpayX / Cashfree API Key, Secret, and Merchant ID to enable direct automated customer bank payouts."),
     ("SMS / WhatsApp DLT Approval:", "Share MSG91 or Twilio credentials along with approved DLT Entity ID and Sender Headers for live OTP delivery."),
     ("Google Play Console & Apple Developer Access:", "Provide developer access or account credentials to initiate internal test track releases for the 4 Flutter mobile apps."),
-    ("Domain & Server Finalization:", "Confirm target domain (e.g., camsik.in) and hosting server (AWS / DigitalOcean / Hostinger VPS) for live DNS mapping and SSL provisioning.")
+    ("Domain & Server Finalization:", "Confirm target domain (e.g., rsellers.in) and hosting server (AWS / DigitalOcean / Hostinger VPS) for live DNS mapping and SSL provisioning.")
 ]
 
 for title, desc in dependencies:
@@ -394,6 +394,6 @@ for title, desc in dependencies:
     r2.font.color.rgb = COLOR_SLATE
 
 # Save document
-output_path = "/Users/amankumar/Downloads/avadar_projects/cashify/camsik/Camsik_Project_Status_Report.docx"
+output_path = "/Users/amankumar/Downloads/avadar_projects/cashify/rsellers/rsellers_Project_Status_Report.docx"
 doc.save(output_path)
 print(f"Successfully generated: {output_path}")

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
-const String kAppName = 'Camsik Delivery';
+const String kAppName = 'oursellers Delivery';
 const String kRupee = '₹';
 const String kBullet = '•';
 
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFFD97706); // Amber / High-Vis Field Delivery
-  static const Color primaryDark = Color(0xFFB45309);
-  static const Color primaryLight = Color(0xFFFEF3C7);
+  static const Color primary = Color(0xFFEA580C); // High-Vis Vibrant Orange
+  static const Color primaryDark = Color(0xFFC2410C);
+  static const Color primaryLight = Color(0xFFFFF7ED);
 
-  static const Color secondary = Color(0xFF0F172A); // Dark Slate / Night Shift
+  static const Color secondary = Color(0xFF0B1120); // Deep Obsidian Night Shift
 
   static const Color success = Color(0xFF059669);
   static const Color successLight = Color(0xFFDCFCE7);
@@ -26,11 +26,11 @@ class AppColors {
   static const Color infoLight = Color(0xFFEFF6FF);
 
   static const Color textPrimary = Color(0xFF0F172A);
-  static const Color textSecondary = Color(0xFF64748B);
+  static const Color textSecondary = Color(0xFF475569);
   static const Color textMuted = Color(0xFF94A3B8);
 
   static const Color surface = Colors.white;
-  static const Color background = Color(0xFFF8FAFC);
+  static const Color background = Color(0xFFF4F7FB);
   static const Color border = Color(0xFFE2E8F0);
-  static const Color divider = Color(0xFFE2E8F0);
+  static const Color divider = Color(0xFFF1F5F9);
 }

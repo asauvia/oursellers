@@ -1,27 +1,27 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  Lock, 
-  Store, 
-  FileText, 
-  BadgeCheck, 
-  CreditCard, 
-  ChevronRight, 
-  Building2, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Clock, 
-  CheckCircle2, 
-  AlertCircle 
+import {
+  ShieldCheck,
+  Lock,
+  Store,
+  FileText,
+  BadgeCheck,
+  CreditCard,
+  ChevronRight,
+  Building2,
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  CheckCircle2,
+  AlertCircle
 } from 'lucide-react';
 import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
 
 export const metadata = {
-  title: 'Partner Privacy Policy & Data Terms | Camsik Partner Ecosystem',
-  description: 'Official privacy policy for Camsik retail hub and franchise partners. Details on partner KYC, commission payouts, customer data confidentiality, and DPDP Act 2023 compliance.',
+  title: 'Partner Privacy Policy & Data Terms | oursellers Partner Ecosystem',
+  description: 'Official privacy policy for oursellers retail hub and franchise partners. Details on partner KYC, commission payouts, customer data confidentiality, and DPDP Act 2023 compliance.',
 };
 
 export default function PartnerPrivacyPolicyPage() {
@@ -46,13 +46,13 @@ export default function PartnerPrivacyPolicyPage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-semibold mb-4">
                 <Store size={14} className="text-purple-400" />
-                CAMSIK PARTNER ECOSYSTEM PRIVACY &amp; COMPLIANCE
+                oursellers PARTNER ECOSYSTEM PRIVACY &amp; COMPLIANCE
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
                 Partner Privacy Policy
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                This policy governs the collection, processing, and protection of data for retail partners, franchise operators, and store owners operating on the Camsik Partner platform and mobile applications.
+                This policy governs the collection, processing, and protection of data for retail partners, franchise operators, and store owners operating on the oursellers Partner platform and mobile applications.
               </p>
             </div>
 
@@ -63,7 +63,7 @@ export default function PartnerPrivacyPolicyPage() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={14} className="text-emerald-400" />
-                <span>Applicable to Camsik Partner App &amp; Web Portal</span>
+                <span>Applicable to oursellers Partner App &amp; Web Portal</span>
               </div>
               <div className="flex items-center gap-2">
                 <BadgeCheck size={14} className="text-blue-400" />
@@ -116,10 +116,10 @@ export default function PartnerPrivacyPolicyPage() {
                   1. Scope &amp; Eligibility
                 </h2>
                 <p className="mb-3">
-                  This Privacy Policy applies to registered electronics store owners, franchise operators, refurbishment centers, and verified commercial trade-in partners accessing the <strong>Camsik Partner</strong> application (package: <code className="text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded">in.camsik.partner</code>) or the partner web portal.
+                  This Privacy Policy applies to registered electronics store owners, franchise operators, refurbishment centers, and verified commercial trade-in partners accessing the <strong>oursellers Partner</strong> application (package: <code className="text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded">in.oursellers.partner</code>) or the partner web portal.
                 </p>
                 <p>
-                  By enrolling as a Camsik Partner, you acknowledge and agree to the operational guidelines and data processing workflows documented herein.
+                  By enrolling as a oursellers Partner, you acknowledge and agree to the operational guidelines and data processing workflows documented herein.
                 </p>
               </section>
 
@@ -156,7 +156,7 @@ export default function PartnerPrivacyPolicyPage() {
                 </div>
                 <h2 className="text-xl font-bold text-white">3. Customer Data Confidentiality Mandate</h2>
                 <p>
-                  Partners interact directly with retail customers trading pre-owned gadgets. Under the <strong>Digital Personal Data Protection Act, 2023</strong> and Camsik policy:
+                  Partners interact directly with retail customers trading pre-owned gadgets. Under the <strong>Digital Personal Data Protection Act, 2023</strong> and oursellers policy:
                 </p>
                 <div className="p-4 rounded-xl bg-slate-950/60 border border-emerald-500/20 space-y-2 text-xs">
                   <ul className="list-disc list-inside space-y-1.5 text-slate-300">
@@ -183,7 +183,7 @@ export default function PartnerPrivacyPolicyPage() {
                   5. Anti-Theft Verification &amp; Regulatory Disclosures
                 </h2>
                 <p>
-                  In accordance with Indian second-hand goods commerce regulations and law enforcement protocols, Camsik maintains immutable audit trails of device serial numbers, IMEI records, and seller ownership affidavits. In the event of formal police or cybercrime inquiries regarding stolen property, relevant verification logs will be produced as mandated by law.
+                  In accordance with Indian second-hand goods commerce regulations and law enforcement protocols, oursellers maintains immutable audit trails of device serial numbers, IMEI records, and seller ownership affidavits. In the event of formal police or cybercrime inquiries regarding stolen property, relevant verification logs will be produced as mandated by law.
                 </p>
               </section>
 
@@ -202,14 +202,14 @@ export default function PartnerPrivacyPolicyPage() {
                 </h2>
                 <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2.5">
                   <p className="font-bold text-white text-sm">Partner Governance &amp; Compliance Cell</p>
-                  <p className="text-slate-400">Camsik Electronics Pvt. Ltd.</p>
+                  <p className="text-slate-400">oursellers Electronics Pvt. Ltd.</p>
                   <div className="flex items-center gap-2 text-slate-300">
                     <MapPin size={14} className="text-purple-400 flex-shrink-0" />
                     <span>A-315, Shanti Shopping Center, Near Mira Road Station, Mumbai, Maharashtra - 401107, India</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Mail size={14} className="text-purple-400 flex-shrink-0" />
-                    <a href="mailto:sellatcamsik@gmail.com" className="text-purple-300 hover:underline">sellatcamsik@gmail.com</a>
+                    <a href="mailto:sellatoursellers@gmail.com" className="text-purple-300 hover:underline">sellatoursellers@gmail.com</a>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Phone size={14} className="text-purple-400 flex-shrink-0" />

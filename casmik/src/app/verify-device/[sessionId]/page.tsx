@@ -1,12 +1,12 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { 
-  ShieldCheck, 
-  Smartphone, 
-  CheckCircle, 
-  AlertTriangle, 
-  Sparkles, 
+import {
+  ShieldCheck,
+  Smartphone,
+  CheckCircle,
+  AlertTriangle,
+  Sparkles,
   HelpCircle,
   Lock,
   ArrowRight
@@ -107,7 +107,7 @@ export default function MobileVerificationSessionPage() {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="text-center space-y-3">
           <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-bold text-foreground">Loading Camsik Device Diagnostics...</p>
+          <p className="text-sm font-bold text-foreground">Loading oursellers Device Diagnostics...</p>
         </div>
       </div>
     );
@@ -141,7 +141,7 @@ export default function MobileVerificationSessionPage() {
           <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-2 text-white">
             <ShieldCheck size={26} />
           </div>
-          <h1 className="text-xl font-black">Camsik Device Diagnostics</h1>
+          <h1 className="text-xl font-black">oursellers Device Diagnostics</h1>
           <p className="text-white/80 text-xs mt-0.5">Secure Sell-Flow Device Verification</p>
         </div>
 

@@ -29,10 +29,28 @@ class AdminMainShell extends StatelessWidget {
   }
 }
 
-class _AdminMainShellView extends StatelessWidget {
+class _AdminMainShellView extends StatefulWidget {
   final AdminUser? user;
 
   const _AdminMainShellView({this.user});
+
+  @override
+  State<_AdminMainShellView> createState() => _AdminMainShellViewState();
+}
+
+class _AdminMainShellViewState extends State<_AdminMainShellView> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<OverviewCubit>().loadOverview();
+      context.read<OrdersCubit>().loadOrders();
+      context.read<PartnersCubit>().loadPartners();
+      context.read<FleetCubit>().loadAgents();
+      context.read<ProfileCubit>().loadProfile();
+    });
+  }
 
   String _getTitle(int index) {
     switch (index) {
@@ -47,15 +65,17 @@ class _AdminMainShellView extends StatelessWidget {
       case 4:
         return 'Operations & Management Hub';
       default:
-        return 'Camsik Admin Suite';
+        return 'oursellers Admin Suite';
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final currentIndex = context.watch<NavigationCubit>().state;
-    final adminUser = user ?? SessionService.currentUser;
-    final serverShort = ApiConstants.serverUrl.replaceAll('http://', '').replaceAll('https://', '');
+    final adminUser = widget.user ?? SessionService.currentUser;
+    final serverShort = ApiConstants.serverUrl
+        .replaceAll('http://', '')
+        .replaceAll('https://', '');
 
     return Scaffold(
       appBar: AppBar(
@@ -82,19 +102,33 @@ class _AdminMainShellView extends StatelessWidget {
                     adminUser?.name ?? 'Admin',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Color(0xFF94A3B8),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 4),
-                const Text('•', style: TextStyle(color: Color(0xFF64748B), fontSize: 10)),
+                const Text(
+                  '•',
+                  style: TextStyle(color: Color(0xFF64748B), fontSize: 10),
+                ),
                 const SizedBox(width: 4),
                 Flexible(
                   child: InkWell(
                     onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminServerSettingsScreen()));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AdminServerSettingsScreen(),
+                        ),
+                      );
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 1,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.25),
                         borderRadius: BorderRadius.circular(4),
@@ -102,14 +136,22 @@ class _AdminMainShellView extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.circle, size: 6, color: AppColors.success),
+                          const Icon(
+                            Icons.circle,
+                            size: 6,
+                            color: AppColors.success,
+                          ),
                           const SizedBox(width: 3),
                           Flexible(
                             child: Text(
                               serverShort,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 9, color: Color(0xFFC4B5FD), fontWeight: FontWeight.bold),
+                              style: const TextStyle(
+                                fontSize: 9,
+                                color: Color(0xFFC4B5FD),
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ],
@@ -129,7 +171,12 @@ class _AdminMainShellView extends StatelessWidget {
             padding: const EdgeInsets.all(8),
             constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminServerSettingsScreen()));
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AdminServerSettingsScreen(),
+                ),
+              );
             },
           ),
           IconButton(
@@ -147,13 +194,23 @@ class _AdminMainShellView extends StatelessWidget {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.account_circle, size: 21, color: Colors.white),
+            icon: const Icon(
+              Icons.account_circle,
+              size: 21,
+              color: Colors.white,
+            ),
             tooltip: 'Super Admin Profile',
             visualDensity: VisualDensity.compact,
             padding: const EdgeInsets.all(8),
             constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => Scaffold(body: AdminProfileScreen(user: adminUser))));
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      Scaffold(body: AdminProfileScreen(user: adminUser)),
+                ),
+              );
             },
           ),
           const SizedBox(width: 4),
@@ -171,7 +228,8 @@ class _AdminMainShellView extends StatelessWidget {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: currentIndex,
-        onDestinationSelected: (idx) => context.read<NavigationCubit>().setTab(idx),
+        onDestinationSelected: (idx) =>
+            context.read<NavigationCubit>().setTab(idx),
         backgroundColor: Colors.white,
         elevation: 8,
         indicatorColor: AppColors.primary.withValues(alpha: 0.15),

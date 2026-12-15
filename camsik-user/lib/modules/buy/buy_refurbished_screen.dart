@@ -135,24 +135,30 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
     var filtered = _liveProducts;
     if (_selectedCategory != 'all') {
       filtered = filtered
-          .where((p) =>
-              (p['category'] as String).toLowerCase() ==
-              _selectedCategory.toLowerCase())
+          .where(
+            (p) =>
+                (p['category'] as String).toLowerCase() ==
+                _selectedCategory.toLowerCase(),
+          )
           .toList();
     }
     if (_selectedCondition != 'all') {
       filtered = filtered
-          .where((p) =>
-              (p['condition'] as String).toLowerCase() ==
-              _selectedCondition.toLowerCase())
+          .where(
+            (p) =>
+                (p['condition'] as String).toLowerCase() ==
+                _selectedCondition.toLowerCase(),
+          )
           .toList();
     }
     if (_searchQuery.trim().isNotEmpty) {
       final q = _searchQuery.toLowerCase().trim();
       filtered = filtered
-          .where((p) =>
-              (p['model'] as String).toLowerCase().contains(q) ||
-              (p['brand'] as String).toLowerCase().contains(q))
+          .where(
+            (p) =>
+                (p['model'] as String).toLowerCase().contains(q) ||
+                (p['brand'] as String).toLowerCase().contains(q),
+          )
           .toList();
     }
 
@@ -178,8 +184,10 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                 ),
                 const SizedBox(width: 6),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFECFDF5),
                     borderRadius: BorderRadius.circular(6),
@@ -219,8 +227,10 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(14),
-                    border:
-                        Border.all(color: const Color(0xFFE2E8F0), width: 0.8),
+                    border: Border.all(
+                      color: const Color(0xFFE2E8F0),
+                      width: 0.8,
+                    ),
                   ),
                   child: TextField(
                     controller: _searchController,
@@ -244,8 +254,11 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                       ),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
-                              icon: const Icon(Icons.close_rounded,
-                                  size: 18, color: Color(0xFF64748B)),
+                              icon: const Icon(
+                                Icons.close_rounded,
+                                size: 18,
+                                color: Color(0xFF64748B),
+                              ),
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() => _searchQuery = '');
@@ -254,7 +267,9 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                           : null,
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 12),
+                        horizontal: 12,
+                        vertical: 12,
+                      ),
                     ),
                   ),
                 ),
@@ -268,7 +283,8 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                     scrollDirection: Axis.horizontal,
                     physics: const BouncingScrollPhysics(),
                     itemCount: _categories.length,
-                    separatorBuilder: (context, index) => const SizedBox(width: 6),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(width: 6),
                     itemBuilder: (ctx, idx) {
                       final cat = _categories[idx];
                       final isSel = _selectedCategory == cat['id'];
@@ -293,19 +309,22 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                             boxShadow: isSel
                                 ? [
                                     BoxShadow(
-                                      color: const Color(0xFF059669)
-                                          .withValues(alpha: 0.25),
+                                      color: const Color(
+                                        0xFF059669,
+                                      ).withValues(alpha: 0.25),
                                       blurRadius: 6,
                                       offset: const Offset(0, 2),
-                                    )
+                                    ),
                                   ]
                                 : [],
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(cat['icon']!,
-                                  style: const TextStyle(fontSize: 13)),
+                              Text(
+                                cat['icon']!,
+                                style: const TextStyle(fontSize: 13),
+                              ),
                               const SizedBox(width: 5),
                               Text(
                                 cat['label']!,
@@ -344,11 +363,14 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                               padding: const EdgeInsets.only(right: 6),
                               child: GestureDetector(
                                 onTap: () => setState(
-                                    () => _selectedCondition = cond['id']!),
+                                  () => _selectedCondition = cond['id']!,
+                                ),
                                 child: AnimatedContainer(
                                   duration: const Duration(milliseconds: 150),
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 9, vertical: 4.5),
+                                    horizontal: 9,
+                                    vertical: 4.5,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: isSel
                                         ? const Color(0xFF6D28D9)
@@ -409,8 +431,9 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                             physics: const AlwaysScrollableScrollPhysics(),
                             children: [
                               SizedBox(
-                                  height: MediaQuery.of(context).size.height *
-                                      0.12),
+                                height:
+                                    MediaQuery.of(context).size.height * 0.12,
+                              ),
                               Center(
                                 child: Padding(
                                   padding: const EdgeInsets.all(24),
@@ -424,9 +447,10 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                                           shape: BoxShape.circle,
                                         ),
                                         child: const Icon(
-                                            Icons.search_off_rounded,
-                                            size: 40,
-                                            color: Color(0xFF94A3B8)),
+                                          Icons.search_off_rounded,
+                                          size: 40,
+                                          color: Color(0xFF94A3B8),
+                                        ),
                                       ),
                                       const SizedBox(height: 14),
                                       const Text(
@@ -442,20 +466,26 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                                         'Try adjusting your category, condition, or search query.',
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
-                                            fontSize: 12,
-                                            color: Color(0xFF64748B)),
+                                          fontSize: 12,
+                                          color: Color(0xFF64748B),
+                                        ),
                                       ),
                                       const SizedBox(height: 16),
                                       ElevatedButton(
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor:
-                                              const Color(0xFF059669),
+                                          backgroundColor: const Color(
+                                            0xFF059669,
+                                          ),
                                           foregroundColor: Colors.white,
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 20, vertical: 10),
+                                            horizontal: 20,
+                                            vertical: 10,
+                                          ),
                                           shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(12)),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
                                           elevation: 0,
                                         ),
                                         onPressed: () {
@@ -469,8 +499,9 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                                         child: const Text(
                                           'Reset All Filters',
                                           style: TextStyle(
-                                              fontSize: 12.5,
-                                              fontWeight: FontWeight.w800),
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w800,
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -484,11 +515,11 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                             padding: const EdgeInsets.all(12),
                             gridDelegate:
                                 const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              childAspectRatio: 0.61,
-                              crossAxisSpacing: 10,
-                              mainAxisSpacing: 10,
-                            ),
+                                  crossAxisCount: 2,
+                                  childAspectRatio: 0.61,
+                                  crossAxisSpacing: 10,
+                                  mainAxisSpacing: 10,
+                                ),
                             itemCount: filtered.length,
                             itemBuilder: (ctx, idx) {
                               final p = filtered[idx];
@@ -506,7 +537,8 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
     final name = p['model'] as String? ?? 'Device';
     final price = (p['sellingPrice'] as num?)?.toInt() ?? 0;
     final origPrice = (p['originalPrice'] as num?)?.toInt() ?? price;
-    final discount = (p['discount'] as num?)?.toInt() ??
+    final discount =
+        (p['discount'] as num?)?.toInt() ??
         (origPrice > price
             ? (((origPrice - price) / origPrice) * 100).round()
             : 0);
@@ -515,8 +547,8 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
     final battery = bRaw is num
         ? '$bRaw% Battery'
         : (bRaw?.toString().replaceAll('Battery', '').trim().isNotEmpty == true
-            ? '${bRaw.toString().replaceAll('Battery', '').trim()}% Battery'
-            : '98% Battery');
+              ? '${bRaw.toString().replaceAll('Battery', '').trim()}% Battery'
+              : '98% Battery');
 
     final condition = p['condition'] as String? ?? 'Superb';
     final image = p['image'] as String? ?? '';
@@ -572,7 +604,7 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                   Center(
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: CamsikSmartImage(
+                      child: oursellersSmartImage(
                         image: image,
                         fit: BoxFit.contain,
                         iconSize: 52,
@@ -587,7 +619,9 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                     left: 8,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 2.5),
+                        horizontal: 6,
+                        vertical: 2.5,
+                      ),
                       decoration: BoxDecoration(
                         color: condBg,
                         borderRadius: BorderRadius.circular(6),
@@ -610,7 +644,9 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                       right: 8,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 2.5),
+                          horizontal: 6,
+                          vertical: 2.5,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFDCFCE7),
                           borderRadius: BorderRadius.circular(6),
@@ -662,8 +698,10 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                       ),
                       const Text(
                         ' · ',
-                        style:
-                            TextStyle(color: Color(0xFFCBD5E1), fontSize: 10),
+                        style: TextStyle(
+                          color: Color(0xFFCBD5E1),
+                          fontSize: 10,
+                        ),
                       ),
                       Expanded(
                         child: Text(
@@ -687,7 +725,9 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 5, vertical: 2),
+                          horizontal: 5,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(5),
@@ -695,8 +735,11 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.shield_outlined,
-                                size: 10, color: Color(0xFF2563EB)),
+                            Icon(
+                              Icons.shield_outlined,
+                              size: 10,
+                              color: Color(0xFF2563EB),
+                            ),
                             SizedBox(width: 3),
                             Text(
                               '12M Warranty',

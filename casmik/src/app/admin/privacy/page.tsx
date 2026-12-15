@@ -1,27 +1,27 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  Lock, 
-  Key, 
-  FileText, 
-  Terminal, 
-  Server, 
-  ChevronRight, 
-  Building2, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Clock, 
-  CheckCircle2, 
-  AlertCircle 
+import {
+  ShieldCheck,
+  Lock,
+  Key,
+  FileText,
+  Terminal,
+  Server,
+  ChevronRight,
+  Building2,
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  CheckCircle2,
+  AlertCircle
 } from 'lucide-react';
 import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
 
 export const metadata = {
-  title: 'Admin Privacy & Data Governance Policy | Camsik Admin Suite',
-  description: 'Internal privacy and enterprise data governance policy for Camsik administrative personnel, system operators, and moderators. Covers RBAC, access auditing, and DPDP Act 2023 compliance.',
+  title: 'Admin Privacy & Data Governance Policy | oursellers Admin Suite',
+  description: 'Internal privacy and enterprise data governance policy for oursellers administrative personnel, system operators, and moderators. Covers RBAC, access auditing, and DPDP Act 2023 compliance.',
 };
 
 export default function AdminPrivacyPolicyPage() {
@@ -52,7 +52,7 @@ export default function AdminPrivacyPolicyPage() {
                 Admin Privacy &amp; Data Governance
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Policy governing data security, access logs, confidential record handling, and role-based permissions for administrators, inventory managers, and customer support operators of Camsik.
+                Policy governing data security, access logs, confidential record handling, and role-based permissions for administrators, inventory managers, and customer support operators of oursellers.
               </p>
             </div>
 
@@ -63,7 +63,7 @@ export default function AdminPrivacyPolicyPage() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={14} className="text-emerald-400" />
-                <span>Applicable to in.camsik.admin</span>
+                <span>Applicable to in.oursellers.admin</span>
               </div>
               <div className="flex items-center gap-2">
                 <Server size={14} className="text-blue-400" />
@@ -116,10 +116,10 @@ export default function AdminPrivacyPolicyPage() {
                   1. Scope &amp; Target Audience
                 </h2>
                 <p className="mb-3">
-                  This policy outlines internal data processing and governance standards for the <strong>Camsik Admin Suite</strong> (mobile application package: <code className="text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded">in.camsik.admin</code>) and the web administration console.
+                  This policy outlines internal data processing and governance standards for the <strong>oursellers Admin Suite</strong> (mobile application package: <code className="text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded">in.oursellers.admin</code>) and the web administration console.
                 </p>
                 <p>
-                  Access is restricted solely to authorized enterprise staff, system administrators, and vetted operational managers of Camsik Electronics Pvt. Ltd.
+                  Access is restricted solely to authorized enterprise staff, system administrators, and vetted operational managers of oursellers Electronics Pvt. Ltd.
                 </p>
               </section>
 
@@ -197,14 +197,14 @@ export default function AdminPrivacyPolicyPage() {
                 </h2>
                 <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2.5">
                   <p className="font-bold text-white text-sm">Enterprise Security &amp; Compliance Office</p>
-                  <p className="text-slate-400">Camsik Electronics Pvt. Ltd.</p>
+                  <p className="text-slate-400">oursellers Electronics Pvt. Ltd.</p>
                   <div className="flex items-center gap-2 text-slate-300">
                     <MapPin size={14} className="text-purple-400 flex-shrink-0" />
                     <span>A-315, Shanti Shopping Center, Near Mira Road Station, Mumbai, Maharashtra - 401107, India</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Mail size={14} className="text-purple-400 flex-shrink-0" />
-                    <a href="mailto:sellatcamsik@gmail.com" className="text-purple-300 hover:underline">sellatcamsik@gmail.com</a>
+                    <a href="mailto:sellatoursellers@gmail.com" className="text-purple-300 hover:underline">sellatoursellers@gmail.com</a>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Phone size={14} className="text-purple-400 flex-shrink-0" />

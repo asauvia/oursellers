@@ -21,7 +21,7 @@ export default function CustomerHomePage() {
   return (
     <main className="min-h-screen bg-background flex flex-col overflow-x-hidden w-full max-w-full">
       <CustomerHeader />
-      
+
       {/* 1. Hero Banner Promo Carousel with search & live navigation */}
       <HeroBannerCarousel />
 
@@ -46,7 +46,7 @@ export default function CustomerHomePage() {
       {/* 7. 3-Step Process for Selling, Buying Refurbished & 1-Step Doorstep Exchange */}
       <HowItWorks />
 
-      {/* 8. Why Camsik: 9 Value Propositions covering all tech (DoD data wipe, 45-pt QA, instant payout) */}
+      {/* 8. Why oursellers: 9 Value Propositions covering all tech (DoD data wipe, 45-pt QA, instant payout) */}
       <WhyCamsik />
 
       {/* 9. Customer Video Reviews & Stories (iPhones, MacBooks, DSLRs, Tablets & Exchange) */}
@@ -58,13 +58,13 @@ export default function CustomerHomePage() {
       {/* 11. Top Tech & Camera Brands Carousel (Apple, Samsung, Dell, HP, Sony, Canon, DJI) */}
       <CameraBrandsCarousel />
 
-      {/* 12. Market Comparison Table: Camsik vs Offline Shops vs Classifieds */}
+      {/* 12. Market Comparison Table: oursellers vs Offline Shops vs Classifieds */}
       <CompetitiveComparisonTable />
 
       {/* 13. Comprehensive FAQs on Selling, Refurbished Warranties & Exchange */}
       <CamsikFaqSection />
 
-      {/* 14. Official Camsik App Download Banner */}
+      {/* 14. Official oursellers App Download Banner */}
       <AppDownloadCTA />
 
       <CustomerFooter />

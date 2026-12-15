@@ -3,17 +3,17 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  Sparkles, 
-  ArrowRight, 
-  ShieldCheck, 
-  Zap, 
-  RotateCcw, 
-  Tag, 
-  CheckCircle2, 
-  Star, 
-  MapPin, 
-  Search, 
+import {
+  Sparkles,
+  ArrowRight,
+  ShieldCheck,
+  Zap,
+  RotateCcw,
+  Tag,
+  CheckCircle2,
+  Star,
+  MapPin,
+  Search,
   ChevronRight,
   TrendingUp,
   Cpu,
@@ -96,7 +96,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
     }
   ];
 
-  const filteredCategories = categories.filter(c => 
+  const filteredCategories = categories.filter(c =>
     !searchQuery || c.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -108,7 +108,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
           <div className="flex items-center gap-1.5 text-xs text-slate-300">
             <MapPin className="w-3.5 h-3.5 text-emerald-400" />
             <span className="text-slate-400">Doorstep Service in:</span>
-            <select 
+            <select
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
               className="bg-transparent text-emerald-400 font-bold border-none outline-none cursor-pointer text-xs"
@@ -248,7 +248,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
               Top Deals of the Day
             </h2>
           </div>
-          <button 
+          <button
             onClick={() => onNavigateTab('buy')}
             className="text-[11px] font-bold text-emerald-400 flex items-center hover:underline"
           >
@@ -301,7 +301,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
       <div className="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-3.5 space-y-3">
         <h3 className="text-xs font-black text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
-          Camsik Trust & Security Guarantee
+          oursellers Trust & Security Guarantee
         </h3>
 
         <div className="grid grid-cols-2 gap-2 text-[10px]">

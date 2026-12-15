@@ -14,7 +14,7 @@ export default function PartnerRiders({ partner }: Props) {
       try {
         const saved = localStorage.getItem('casmik_partner_session');
         if (saved) return JSON.parse(saved);
-      } catch {}
+      } catch { }
     }
     return null;
   };
@@ -162,7 +162,7 @@ export default function PartnerRiders({ partner }: Props) {
         const newPayload = {
           name,
           phone,
-          email: email || `${phone}@camsik.in`,
+          email: email || `${phone}@oursellers.in`,
           password,
           city: currentPartner?.city || 'Delhi NCR',
           pinCodes: pinArray.length > 0 ? pinArray : (currentPartner?.pinCodes || ['110001']),
@@ -220,9 +220,9 @@ export default function PartnerRiders({ partner }: Props) {
   };
 
   const filteredRiders = riders.filter(r => {
-    const matchQuery = (r.name || '').toLowerCase().includes(query.toLowerCase()) || 
-                       (r.phone || '').includes(query) || 
-                       (r.vehicleNumber || '').toLowerCase().includes(query.toLowerCase());
+    const matchQuery = (r.name || '').toLowerCase().includes(query.toLowerCase()) ||
+      (r.phone || '').includes(query) ||
+      (r.vehicleNumber || '').toLowerCase().includes(query.toLowerCase());
     const matchStatus = statusFilter === 'all' || r.status === statusFilter;
     return matchQuery && matchStatus;
   });
@@ -332,9 +332,8 @@ export default function PartnerRiders({ partner }: Props) {
               <div className="flex items-start gap-3">
                 <div className="relative">
                   <img src={rider.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80'} alt={rider.name} className="w-12 h-12 rounded-xl object-cover" />
-                  <div className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${
-                    rider.status === 'online' ? 'bg-green-500' : 'bg-gray-400'
-                  }`} />
+                  <div className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${rider.status === 'online' ? 'bg-green-500' : 'bg-gray-400'
+                    }`} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-gray-900 text-sm truncate">{rider.name}</p>
@@ -343,9 +342,8 @@ export default function PartnerRiders({ partner }: Props) {
                 </div>
                 <button
                   onClick={() => toggleRiderStatus(rider.id)}
-                  className={`text-[11px] font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
-                    rider.status === 'online' ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
+                  className={`text-[11px] font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer ${rider.status === 'online' ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    }`}
                 >
                   {rider.status}
                 </button>

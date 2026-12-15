@@ -1,4 +1,4 @@
-// CAMSIK Live Order Chat Service
+// oursellers Live Order Chat Service
 // Supports seamless, real-time messaging between:
 // - Delivery Executive <-> Partner
 // - Delivery Executive <-> Customer / User
@@ -58,7 +58,7 @@ const INITIAL_MESSAGES: OrderChatMessage[] = [
     senderName: 'Sameer Khan (Field Executive)',
     senderPhone: '9820123456',
     recipientRole: 'user',
-    text: 'Hello Rahul! I am your Camsik field executive. Reaching your doorstep in 15 minutes for device pickup.',
+    text: 'Hello Rahul! I am your oursellers field executive. Reaching your doorstep in 15 minutes for device pickup.',
     timestamp: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
     read: true,
   },
@@ -115,7 +115,7 @@ export async function fetchOrderChatMessages(orderId: string, orderNumber?: stri
               }
             });
             localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-          } catch {}
+          } catch { }
         }
         return data.messages;
       }
@@ -155,7 +155,7 @@ export async function sendOrderChatMessage(payload: {
       const list: OrderChatMessage[] = raw ? JSON.parse(raw) : INITIAL_MESSAGES;
       list.push(newMsg);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    } catch {}
+    } catch { }
 
     // 2. Play Notification Beep Sound
     playNotificationSound();
@@ -167,18 +167,18 @@ export async function sendOrderChatMessage(payload: {
         bc.postMessage(newMsg);
         bc.close();
       }
-    } catch {}
+    } catch { }
 
     // 4. Dispatch DOM custom event
     window.dispatchEvent(new CustomEvent('casmik_order_chat_received', { detail: newMsg }));
   }
 
   // 5. Trigger notification alert
-  const recipientLabel = payload.recipientRole === 'delivery' 
-    ? 'Delivery Executive' 
-    : payload.recipientRole === 'partner' 
-    ? 'Partner Hub' 
-    : 'Customer';
+  const recipientLabel = payload.recipientRole === 'delivery'
+    ? 'Delivery Executive'
+    : payload.recipientRole === 'partner'
+      ? 'Partner Hub'
+      : 'Customer';
 
   triggerNotification({
     type: 'general',
@@ -195,8 +195,8 @@ export async function sendOrderChatMessage(payload: {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newMsg),
-    }).catch(() => {});
-  } catch {}
+    }).catch(() => { });
+  } catch { }
 
   return newMsg;
 }
@@ -205,7 +205,7 @@ export function addOrderChatListener(
   orderId: string,
   callback: (msg: OrderChatMessage) => void
 ): () => void {
-  if (typeof window === 'undefined') return () => {};
+  if (typeof window === 'undefined') return () => { };
 
   const handleCustomEvent = (e: any) => {
     if (e.detail && (e.detail.orderId === orderId || e.detail.orderNumber === orderId)) {
@@ -223,7 +223,7 @@ export function addOrderChatListener(
         }
       };
     }
-  } catch {}
+  } catch { }
 
   window.addEventListener('casmik_order_chat_received', handleCustomEvent);
 
@@ -232,7 +232,7 @@ export function addOrderChatListener(
     if (bc) {
       try {
         bc.close();
-      } catch {}
+      } catch { }
     }
   };
 }

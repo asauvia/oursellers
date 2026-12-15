@@ -23,7 +23,7 @@ export default function LoginPage() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    
+
     if (!name.trim()) {
       setError('Please enter your full name');
       return;
@@ -155,7 +155,7 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-slate-50 flex flex-col justify-between">
       <CustomerHeader />
-      
+
       <div className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6">
         <div className="w-full max-w-md">
           {/* Back link */}
@@ -174,7 +174,7 @@ export default function LoginPage() {
                 <ShieldCheck size={28} className="text-white" />
               </div>
               <h1 className="text-2xl font-black tracking-tight mb-1">
-                {mode === 'register' ? 'Create Camsik Account' : 'Welcome Back'}
+                {mode === 'register' ? 'Create oursellers Account' : 'Welcome Back'}
               </h1>
               <p className="text-emerald-100 text-xs font-medium max-w-xs mx-auto">
                 {mode === 'register'
@@ -192,11 +192,10 @@ export default function LoginPage() {
                     setMode('login');
                     setError('');
                   }}
-                  className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${
-                    mode === 'login'
+                  className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${mode === 'login'
                       ? 'bg-white shadow-sm text-slate-900'
                       : 'text-slate-500 hover:text-slate-800'
-                  }`}
+                    }`}
                 >
                   Sign In
                 </button>
@@ -206,11 +205,10 @@ export default function LoginPage() {
                     setMode('register');
                     setError('');
                   }}
-                  className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${
-                    mode === 'register'
+                  className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${mode === 'register'
                       ? 'bg-white shadow-sm text-slate-900'
                       : 'text-slate-500 hover:text-slate-800'
-                  }`}
+                    }`}
                 >
                   Create Account
                 </button>
@@ -364,7 +362,7 @@ export default function LoginPage() {
                       <label className="block text-xs font-bold text-slate-700">Password</label>
                       <button
                         type="button"
-                        onClick={() => alert('For password reset assistance, contact Camsik support at support@camsik.in or +91 8976000010.')}
+                        onClick={() => alert('For password reset assistance, contact oursellers support at support@oursellers.in or +91 8976000010.')}
                         className="text-[11px] font-bold text-emerald-600 hover:underline"
                       >
                         Forgot?
@@ -400,7 +398,7 @@ export default function LoginPage() {
                     ) : (
                       <>
                         <CheckCircle size={15} />
-                        <span>Sign In to Camsik</span>
+                        <span>Sign In to oursellers</span>
                       </>
                     )}
                   </button>
@@ -423,8 +421,8 @@ export default function LoginPage() {
 
               <div className="mt-6 pt-5 border-t border-slate-100">
                 <p className="text-[11px] text-slate-400 text-center leading-relaxed">
-                  By signing in or registering, you agree to Camsik&apos;s{' '}
-                  <Link href="/why-camsik" className="text-emerald-700 font-bold hover:underline">
+                  By signing in or registering, you agree to oursellers&apos;s{' '}
+                  <Link href="/why-oursellers" className="text-emerald-700 font-bold hover:underline">
                     Terms &amp; DoD Data Security Policy
                   </Link>
                 </p>

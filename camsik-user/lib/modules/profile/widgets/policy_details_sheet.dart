@@ -30,7 +30,7 @@ class PolicyDetailsSheet extends StatelessWidget {
           {
             'title': 'DoD 5220.22-M Data Sanitization Standard',
             'body':
-                'Every device sold, traded, or exchanged through Camsik undergoes certified 3-pass hardware sanitization in compliance with US Department of Defense DoD 5220.22-M specifications. All user partitions, NAND flash blocks, and cache sectors are permanently overwritten, making personal data 100% forensically unrecoverable.',
+                'Every device sold, traded, or exchanged through oursellers undergoes certified 3-pass hardware sanitization in compliance with US Department of Defense DoD 5220.22-M specifications. All user partitions, NAND flash blocks, and cache sectors are permanently overwritten, making personal data 100% forensically unrecoverable.',
           },
           {
             'title': '45-Point Hardware Quality Assurance',
@@ -45,7 +45,7 @@ class PolicyDetailsSheet extends StatelessWidget {
           {
             'title': '7-Day Replacement Guarantee',
             'body':
-                'If your refurbished camera or device fails to meet specifications or develops any functional glitch within 7 days of delivery, Camsik offers an immediate free replacement or full refund.',
+                'If your refurbished camera or device fails to meet specifications or develops any functional glitch within 7 days of delivery, oursellers offers an immediate free replacement or full refund.',
           },
         ],
       ),
@@ -59,7 +59,7 @@ class PolicyDetailsSheet extends StatelessWidget {
       backgroundColor: Colors.transparent,
       builder: (ctx) => const PolicyDetailsSheet(
         title: 'Privacy Policy & Terms of Service',
-        subtitle: 'Camsik ReCommerce Fair Practices & Legal Terms',
+        subtitle: 'oursellers ReCommerce Fair Practices & Legal Terms',
         icon: Icons.privacy_tip_outlined,
         iconColor: Color(0xFF4F46E5),
         sections: [
@@ -131,13 +131,20 @@ class PolicyDetailsSheet extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF0F172A),
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
                       subtitle,
-                      style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF64748B),
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -172,7 +179,11 @@ class PolicyDetailsSheet extends StatelessWidget {
                           Expanded(
                             child: Text(
                               s['title']!,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF0F172A)),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                                color: Color(0xFF0F172A),
+                              ),
                             ),
                           ),
                         ],
@@ -180,7 +191,11 @@ class PolicyDetailsSheet extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         s['body']!,
-                        style: const TextStyle(fontSize: 11.5, color: Color(0xFF475569), height: 1.45),
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          color: Color(0xFF475569),
+                          height: 1.45,
+                        ),
                       ),
                     ],
                   ),
@@ -196,10 +211,15 @@ class PolicyDetailsSheet extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF0F172A),
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               onPressed: () => Navigator.pop(context),
-              child: const Text('Understood & Agree', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+              child: const Text(
+                'Understood & Agree',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+              ),
             ),
           ),
         ],

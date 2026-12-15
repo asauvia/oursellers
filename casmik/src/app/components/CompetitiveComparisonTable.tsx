@@ -5,8 +5,8 @@ import Link from 'next/link';
 
 interface FeatureComparison {
   feature: string;
-  camsik: string;
-  camsikPositive: boolean;
+  oursellers: string;
+  oursellersPositive: boolean;
   localShops: string;
   localPositive: boolean;
   classifieds: string;
@@ -16,8 +16,8 @@ interface FeatureComparison {
 const comparisonData: FeatureComparison[] = [
   {
     feature: 'Valuation Method',
-    camsik: 'Objective AI algorithm based on live market liquidity, battery cycles & hardware diagnostics',
-    camsikPositive: true,
+    oursellers: 'Objective AI algorithm based on live market liquidity, battery cycles & hardware diagnostics',
+    oursellersPositive: true,
     localShops: 'Arbitrary verbal quote, heavy dealer margin deducted',
     localPositive: false,
     classifieds: 'Tire-kickers, lowballers, and unpredictable bargaining',
@@ -25,8 +25,8 @@ const comparisonData: FeatureComparison[] = [
   },
   {
     feature: 'Payment Speed & Mode',
-    camsik: 'Instant UPI / IMPS directly to bank within 2 mins before device handover',
-    camsikPositive: true,
+    oursellers: 'Instant UPI / IMPS directly to bank within 2 mins before device handover',
+    oursellersPositive: true,
     localShops: 'Deferred payment or cheque after selling to their customer',
     localPositive: false,
     classifieds: 'High risk of fraudulent payment screenshots or counterfeit cash',
@@ -34,8 +34,8 @@ const comparisonData: FeatureComparison[] = [
   },
   {
     feature: 'Doorstep Convenience',
-    camsik: 'Free doorstep inspection, delivery & trade-in swap across 200+ Indian cities',
-    camsikPositive: true,
+    oursellers: 'Free doorstep inspection, delivery & trade-in swap across 200+ Indian cities',
+    oursellersPositive: true,
     localShops: 'Must travel in traffic with fragile, expensive phones, laptops & cameras',
     localPositive: false,
     classifieds: 'Meet strangers in parking lots or invite unknown people home',
@@ -43,8 +43,8 @@ const comparisonData: FeatureComparison[] = [
   },
   {
     feature: 'Hardware & Screen Diagnostics',
-    camsik: 'Automated 45-point digital diagnostics (OLED, battery health, sensor & optics)',
-    camsikPositive: true,
+    oursellers: 'Automated 45-point digital diagnostics (OLED, battery health, sensor & optics)',
+    oursellersPositive: true,
     localShops: 'Subjective visual inspection used to artificially drop price',
     localPositive: false,
     classifieds: 'Buyers demanding free testing days without deposit',
@@ -52,8 +52,8 @@ const comparisonData: FeatureComparison[] = [
   },
   {
     feature: 'Data Privacy & Wipe',
-    camsik: 'Certified DoD 5220.22-M military-grade purge on SSDs, phones & camera buffers',
-    camsikPositive: true,
+    oursellers: 'Certified DoD 5220.22-M military-grade purge on SSDs, phones & camera buffers',
+    oursellersPositive: true,
     localShops: 'Rarely performed, risk of personal photos & accounts lingering',
     localPositive: false,
     classifieds: 'Completely on seller, no technical assistance provided',
@@ -61,8 +61,8 @@ const comparisonData: FeatureComparison[] = [
   },
   {
     feature: '1-Step Device Exchange',
-    camsik: 'Doorstep 1-step swap with extra ₹5,000 bonus; pay only remaining balance',
-    camsikPositive: true,
+    oursellers: 'Doorstep 1-step swap with extra ₹5,000 bonus; pay only remaining balance',
+    oursellersPositive: true,
     localShops: 'Must sell first, bear downtime, then buy at full retail price',
     localPositive: false,
     classifieds: 'Virtually impossible to coordinate safely',
@@ -70,8 +70,8 @@ const comparisonData: FeatureComparison[] = [
   },
   {
     feature: 'Legal Indemnity & Bill of Sale',
-    camsik: 'Official digital GST invoice & liability waiver certificate provided',
-    camsikPositive: true,
+    oursellers: 'Official digital GST invoice & liability waiver certificate provided',
+    oursellersPositive: true,
     localShops: 'Kachha receipt or no formal legal transfer paperwork',
     localPositive: false,
     classifieds: 'Zero documentation, leaves you legally liable if misused',
@@ -91,10 +91,10 @@ export default function CompetitiveComparisonTable() {
             Honest Market Comparison
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-            Why Smart Customers Choose <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Camsik</span>
+            Why Smart Customers Choose <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">oursellers</span>
           </h2>
           <p className="text-slate-500 mt-2 text-xs sm:text-sm lg:text-base max-w-xl mx-auto">
-            See how buying, selling, or exchanging tech on Camsik compares against traditional offline shops and risky classifieds.
+            See how buying, selling, or exchanging tech on oursellers compares against traditional offline shops and risky classifieds.
           </p>
         </div>
 
@@ -103,33 +103,30 @@ export default function CompetitiveComparisonTable() {
           <button
             type="button"
             onClick={() => setMobileTab('all')}
-            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${
-              mobileTab === 'all'
+            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${mobileTab === 'all'
                 ? 'bg-white text-purple-700 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
-            }`}
+              }`}
           >
             All Features
           </button>
           <button
             type="button"
             onClick={() => setMobileTab('offline')}
-            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${
-              mobileTab === 'offline'
+            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${mobileTab === 'offline'
                 ? 'bg-white text-purple-700 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
-            }`}
+              }`}
           >
             vs Offline Shops
           </button>
           <button
             type="button"
             onClick={() => setMobileTab('classifieds')}
-            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${
-              mobileTab === 'classifieds'
+            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${mobileTab === 'classifieds'
                 ? 'bg-white text-purple-700 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
-            }`}
+              }`}
           >
             vs Classifieds
           </button>
@@ -153,18 +150,18 @@ export default function CompetitiveComparisonTable() {
                   </span>
                 </div>
 
-                {/* Camsik (Recommended) Card */}
+                {/* oursellers (Recommended) Card */}
                 <div className="rounded-xl bg-gradient-to-r from-purple-50/90 to-indigo-50/70 border border-purple-200/90 p-3 mb-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-black text-purple-800 mb-1">
                     <span className="w-2 h-2 rounded-full bg-purple-600 animate-pulse" />
-                    <span>Camsik (Recommended)</span>
+                    <span>oursellers (Recommended)</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <div className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                       <Check size={12} strokeWidth={3} />
                     </div>
                     <p className="text-xs font-semibold text-slate-800 leading-snug">
-                      {row.camsik}
+                      {row.oursellers}
                     </p>
                   </div>
                 </div>
@@ -210,7 +207,7 @@ export default function CompetitiveComparisonTable() {
             <div className="grid grid-cols-2 bg-slate-50 border-b border-slate-200 text-xs font-bold text-center">
               <div className="py-3 px-2 bg-purple-50/80 text-purple-800 border-r border-slate-200 flex items-center justify-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-purple-600 animate-pulse" />
-                Camsik
+                oursellers
               </div>
               <div className="py-3 px-2 text-slate-600 flex items-center justify-center">
                 {mobileTab === 'offline' ? 'Offline Shops' : 'Classifieds'}
@@ -228,7 +225,7 @@ export default function CompetitiveComparisonTable() {
                         <Check size={10} strokeWidth={3} />
                       </div>
                       <p className="text-[11px] font-semibold text-slate-800 leading-snug">
-                        {row.camsik}
+                        {row.oursellers}
                       </p>
                     </div>
                     <div className="flex items-start gap-1.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
@@ -257,7 +254,7 @@ export default function CompetitiveComparisonTable() {
                 <th className="py-5 px-6 font-black text-sm text-purple-700 bg-purple-50/50 w-1/3 border-x border-purple-200/60">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-pulse" />
-                    Camsik (Recommended)
+                    oursellers (Recommended)
                   </div>
                 </th>
                 <th className="py-5 px-6 font-bold text-sm text-slate-500 w-1/4">
@@ -275,14 +272,14 @@ export default function CompetitiveComparisonTable() {
                     {row.feature}
                   </td>
 
-                  {/* Camsik Column */}
+                  {/* oursellers Column */}
                   <td className="py-5 px-6 bg-purple-50/[0.15] border-x border-purple-200/60 align-top">
                     <div className="flex items-start gap-2.5">
                       <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
                         <Check size={13} strokeWidth={3} />
                       </div>
                       <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                        {row.camsik}
+                        {row.oursellers}
                       </span>
                     </div>
                   </td>

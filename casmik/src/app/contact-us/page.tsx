@@ -1,14 +1,14 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Send, 
-  CheckCircle2, 
-  Clock, 
-  MessageCircle, 
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Send,
+  CheckCircle2,
+  Clock,
+  MessageCircle,
   ChevronRight,
   ShieldCheck,
   Building2,
@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: 'Can I choose free doorstep pickup instead of visiting in person?',
-    a: 'Absolutely! If you are located in Mumbai, Thane, Navi Mumbai, Pune, Delhi NCR, Bangalore, or any of our 200+ covered cities, a certified Camsik executive will visit your home or office, inspect the device, and transfer your payout instantly on the spot.'
+    a: 'Absolutely! If you are located in Mumbai, Thane, Navi Mumbai, Pune, Delhi NCR, Bangalore, or any of our 200+ covered cities, a certified oursellers executive will visit your home or office, inspect the device, and transfer your payout instantly on the spot.'
   },
   {
     q: 'What accessories should I bring to get the maximum valuation?',
@@ -99,7 +99,7 @@ export default function ContactUsPage() {
       {/* Main Content Area */}
       <section className="flex-1 py-6 sm:py-8 lg:py-12">
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-10 sm:space-y-12">
-          
+
           {/* Breadcrumbs */}
           <nav className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <Link href="/" className="hover:text-primary transition-colors">
@@ -174,7 +174,7 @@ export default function ContactUsPage() {
 
           {/* Primary Two-Column Grid: Contact Info + Message Form */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            
+
             {/* Left Column: Official Contact Channels */}
             <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 lg:p-9 shadow-sm flex flex-col justify-between space-y-6">
               <div>
@@ -289,10 +289,10 @@ export default function ContactUsPage() {
                           </h3>
                         </div>
                         <a
-                          href="mailto:sellatcamsik@gmail.com"
+                          href="mailto:sellatoursellers@gmail.com"
                           className="text-base sm:text-lg font-black text-slate-900 hover:text-indigo-600 transition-colors block break-all"
                         >
-                          sellatcamsik@gmail.com
+                          sellatoursellers@gmail.com
                         </a>
                         <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
                           <Zap size={12} className="text-amber-500" />
@@ -307,7 +307,7 @@ export default function ContactUsPage() {
               {/* Action Buttons: WhatsApp & Call */}
               <div className="pt-4 border-t border-slate-200/80 space-y-3">
                 <a
-                  href="https://wa.me/918976000010?text=Hi%20Camsik%20team,%20I%20want%20to%20sell/trade-in%20my%20device"
+                  href="https://wa.me/918976000010?text=Hi%20oursellers%20team,%20I%20want%20to%20sell/trade-in%20my%20device"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 btn-press"
@@ -361,11 +361,10 @@ export default function ContactUsPage() {
                       key={type.id}
                       type="button"
                       onClick={() => setSelectedInquiry(type.id)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
-                        selectedInquiry === type.id
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${selectedInquiry === type.id
                           ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
+                        }`}
                     >
                       {type.label}
                     </button>
@@ -382,7 +381,7 @@ export default function ContactUsPage() {
                     Inquiry Submitted Successfully!
                   </h3>
                   <p className="text-sm text-emerald-800 max-w-md mx-auto mb-6 leading-relaxed">
-                    Thank you, <strong>{formData.name}</strong>. Your inquiry regarding <strong>{INQUIRY_TYPES.find(t => t.id === selectedInquiry)?.label}</strong> has been routed to our Mumbai desk. A Camsik advisor will reach out to you via <strong>{formData.phone}</strong> shortly.
+                    Thank you, <strong>{formData.name}</strong>. Your inquiry regarding <strong>{INQUIRY_TYPES.find(t => t.id === selectedInquiry)?.label}</strong> has been routed to our Mumbai desk. A oursellers advisor will reach out to you via <strong>{formData.phone}</strong> shortly.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3">
                     <button
@@ -395,7 +394,7 @@ export default function ContactUsPage() {
                       Send Another Inquiry
                     </button>
                     <a
-                      href={`https://wa.me/918976000010?text=Hi%20Camsik,%20I%20just%20submitted%20an%20inquiry%20for%20${encodeURIComponent(formData.name)}`}
+                      href={`https://wa.me/918976000010?text=Hi%20oursellers,%20I%20just%20submitted%20an%20inquiry%20for%20${encodeURIComponent(formData.name)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5 transition-colors"
@@ -492,11 +491,10 @@ export default function ContactUsPage() {
                             key={mode.id}
                             type="button"
                             onClick={() => setFormData({ ...formData, preferredContact: mode.id })}
-                            className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ${
-                              isSelected
+                            className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ${isSelected
                                 ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
                                 : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-                            }`}
+                              }`}
                           >
                             <Icon size={14} />
                             {mode.label}
@@ -576,7 +574,7 @@ export default function ContactUsPage() {
               {/* Google Maps Embed iframe */}
               <div className="w-full h-[380px] sm:h-[460px] lg:h-[500px]">
                 <iframe
-                  title="Camsik Official Mumbai Office Location"
+                  title="oursellers Official Mumbai Office Location"
                   src={googleMapEmbedSrc}
                   width="100%"
                   height="100%"
@@ -593,7 +591,7 @@ export default function ContactUsPage() {
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="font-extrabold text-slate-900 uppercase tracking-wider text-[11px]">
-                    Camsik Registered Office
+                    oursellers Registered Office
                   </span>
                 </div>
                 <p className="font-bold text-slate-800 leading-snug">
@@ -737,11 +735,10 @@ export default function ContactUsPage() {
                   <div
                     key={index}
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className={`p-5 rounded-2xl border transition-all cursor-pointer ${
-                      isOpen
+                    className={`p-5 rounded-2xl border transition-all cursor-pointer ${isOpen
                         ? 'bg-slate-50/80 border-emerald-400 shadow-sm'
                         : 'bg-white border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/40'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-sm font-bold text-slate-900">
@@ -749,9 +746,8 @@ export default function ContactUsPage() {
                       </h3>
                       <ChevronRight
                         size={16}
-                        className={`shrink-0 text-slate-400 transition-transform ${
-                          isOpen ? 'rotate-90 text-emerald-600' : ''
-                        }`}
+                        className={`shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-90 text-emerald-600' : ''
+                          }`}
                       />
                     </div>
                     {isOpen && (
@@ -771,7 +767,7 @@ export default function ContactUsPage() {
       {/* Floating Call & WhatsApp Buttons */}
       <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
         <a
-          href="https://wa.me/918976000010?text=Hi%20Camsik%20team,%20I%20have%20an%20inquiry"
+          href="https://wa.me/918976000010?text=Hi%20oursellers%20team,%20I%20have%20an%20inquiry"
           target="_blank"
           rel="noopener noreferrer"
           className="w-13 h-13 rounded-full bg-emerald-500 text-white shadow-xl flex items-center justify-center hover:scale-110 transition-transform ring-4 ring-emerald-500/20 group relative"
@@ -785,7 +781,7 @@ export default function ContactUsPage() {
         <a
           href="tel:+918976000010"
           className="w-13 h-13 rounded-full bg-blue-600 text-white shadow-xl flex items-center justify-center hover:scale-110 transition-transform ring-4 ring-blue-600/20 group relative"
-          aria-label="Call Camsik Support"
+          aria-label="Call oursellers Support"
         >
           <Phone size={24} />
           <span className="hidden group-hover:block absolute right-16 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap shadow-lg">

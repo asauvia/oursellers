@@ -118,7 +118,7 @@ export default function AdminModels() {
         name: form.name,
         slug: form.name.toLowerCase().replace(/\s+/g, '-'),
         basePrice: Number(form.basePrice) || 0,
-        image: form.image || '/assets/images/phones/generic.png',
+        image: form.image || '/assets/images/refurbished/iphone-15-pro.png',
         alt: form.name,
         storages: storagesArr.length ? storagesArr : ['128GB', '256GB'],
         colors: ['Default'],

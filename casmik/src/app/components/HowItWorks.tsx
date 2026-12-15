@@ -117,7 +117,7 @@ export default function HowItWorks() {
             Simple 3-Step Process
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            How <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Camsik</span> Works
+            How <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">oursellers</span> Works
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
             Sell old tech for instant liquid cash, buy certified refurbished flagships, or upgrade via 1-step doorstep exchange.
@@ -133,15 +133,14 @@ export default function HowItWorks() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-5 sm:px-7 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all duration-200 flex items-center gap-2 ${
-                  isActive
+                className={`px-5 sm:px-7 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all duration-200 flex items-center gap-2 ${isActive
                     ? tab.id === 'tab-sell'
                       ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 ring-2 ring-emerald-600/20'
                       : tab.id === 'tab-buy'
-                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-600/20'
-                      : 'bg-purple-600 text-white shadow-lg shadow-purple-600/30 ring-2 ring-purple-600/20'
+                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 ring-2 ring-indigo-600/20'
+                        : 'bg-purple-600 text-white shadow-lg shadow-purple-600/30 ring-2 ring-purple-600/20'
                     : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-sm'
-                }`}
+                  }`}
               >
                 <Icon size={16} />
                 <span>{tab.label}</span>
@@ -167,25 +166,23 @@ export default function HowItWorks() {
                 <div>
                   {/* Icon Circle */}
                   <div
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-md text-white group-hover:scale-110 transition-transform duration-300 ${
-                      activeTab === 'tab-sell'
+                    className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-md text-white group-hover:scale-110 transition-transform duration-300 ${activeTab === 'tab-sell'
                         ? 'bg-gradient-to-br from-emerald-500 to-teal-600 shadow-emerald-500/20'
                         : activeTab === 'tab-buy'
-                        ? 'bg-gradient-to-br from-indigo-500 to-blue-600 shadow-indigo-500/20'
-                        : 'bg-gradient-to-br from-purple-500 to-fuchsia-600 shadow-purple-500/20'
-                    }`}
+                          ? 'bg-gradient-to-br from-indigo-500 to-blue-600 shadow-indigo-500/20'
+                          : 'bg-gradient-to-br from-purple-500 to-fuchsia-600 shadow-purple-500/20'
+                      }`}
                   >
                     <Icon size={26} />
                   </div>
 
                   <span
-                    className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-3 ${
-                      activeTab === 'tab-sell'
+                    className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-3 ${activeTab === 'tab-sell'
                         ? 'text-emerald-700 bg-emerald-50'
                         : activeTab === 'tab-buy'
-                        ? 'text-indigo-700 bg-indigo-50'
-                        : 'text-purple-700 bg-purple-50'
-                    }`}
+                          ? 'text-indigo-700 bg-indigo-50'
+                          : 'text-purple-700 bg-purple-50'
+                      }`}
                   >
                     <CheckCircle2 size={12} />
                     {step.highlight}

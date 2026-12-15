@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 const VALID_ADMIN_EMAILS = [
   'casmikadmin9967@gmail.com',
   'admin@casmik.com',
-  'admin@camsik.com',
+  'admin@oursellers.com',
 ];
 const ADMIN_PASSWORD = 'Casmik@9967';
 
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
           message: 'Admin authenticated successfully',
           user: {
             id: 'admin-super-01',
-            name: 'Camsik Super Admin',
+            name: 'oursellers Super Admin',
             email: cleanEmail,
             role: 'admin',
             createdAt: new Date().toISOString(),
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     // 2. PARTNER CHECK
     let partner = await findPartnerByIdentifier(identifier);
     const isExplicitPartnerEmail =
-      cleanEmail === 'partner@camsik.com' ||
+      cleanEmail === 'partner@oursellers.com' ||
       cleanEmail === 'partner@casmik.com' ||
       cleanEmail === 'contact@camerahub.in';
 
@@ -110,7 +110,7 @@ export async function POST(request: Request) {
             {
               success: false,
               status: partner.status,
-              message: 'Your partner account has been suspended or rejected. Please contact support@camsik.com.',
+              message: 'Your partner account has been suspended or rejected. Please contact support@oursellers.com.',
             },
             { status: 403 }
           );
@@ -225,7 +225,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             success: false,
-            message: 'Your delivery executive account has been deactivated or suspended. Please contact support@camsik.com.',
+            message: 'Your delivery executive account has been deactivated or suspended. Please contact support@oursellers.com.',
           },
           { status: 403 }
         );
@@ -235,7 +235,7 @@ export async function POST(request: Request) {
         id: deliveryAgentDoc.id || deliveryAgentDoc._id.toString(),
         name: deliveryAgentDoc.name,
         phone: deliveryAgentDoc.phone,
-        email: deliveryAgentDoc.email || `${cleanPhone}@camsik.in`,
+        email: deliveryAgentDoc.email || `${cleanPhone}@oursellers.in`,
         city: deliveryAgentDoc.city || 'Delhi NCR',
         vehicle: deliveryAgentDoc.vehicle || 'Bike',
         vehicleNumber: deliveryAgentDoc.vehicleNumber || '',
@@ -271,7 +271,7 @@ export async function POST(request: Request) {
 
     if (!user) {
       // Check if it's one of the seeded demo users
-      if (cleanPhone === '9876543210' || cleanEmail === 'user@camsik.com') {
+      if (cleanPhone === '9876543210' || cleanEmail === 'user@oursellers.com') {
         return NextResponse.json({
           success: true,
           role: 'customer',
@@ -307,9 +307,9 @@ export async function POST(request: Request) {
       message: 'Logged in successfully',
       user: {
         id: user.id,
-        name: user.name || 'Camsik Customer',
+        name: user.name || 'oursellers Customer',
         phone: user.phone || cleanPhone,
-        email: user.email || `${cleanPhone}@camsik.in`,
+        email: user.email || `${cleanPhone}@oursellers.in`,
         role: 'customer',
         createdAt: user.createdAt || new Date().toISOString(),
       },

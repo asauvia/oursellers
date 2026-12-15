@@ -82,6 +82,7 @@ class _PartnerRidersScreenState extends State<PartnerRidersScreen> {
   Future<void> _toggleRiderStatus(DeliveryAgentModel rider) async {
     final newStatus = rider.status == 'online' ? 'offline' : 'online';
     final success = await _ridersRepo.updateRiderStatus(rider.id, newStatus);
+    if (!mounted) return;
     if (success) {
       setState(() {
         final idx = _riders.indexWhere((r) => r.id == rider.id);

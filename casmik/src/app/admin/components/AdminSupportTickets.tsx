@@ -60,7 +60,7 @@ export default function AdminSupportTickets() {
           if (Array.isArray(list) && list.length > 0) return list;
         }
         localStorage.setItem('casmik_tickets_v1', JSON.stringify(initialTickets));
-      } catch {}
+      } catch { }
     }
     return initialTickets;
   });
@@ -85,7 +85,7 @@ export default function AdminSupportTickets() {
       try {
         localStorage.setItem('casmik_tickets_v1', JSON.stringify(updatedList));
         window.dispatchEvent(new CustomEvent('casmik_tickets_updated'));
-      } catch {}
+      } catch { }
     }
   };
 
@@ -125,7 +125,7 @@ export default function AdminSupportTickets() {
       priority: newPriority,
       userType: newRaisedBy,
       userName: newRaisedBy === 'user' ? 'Customer Support' : newRaisedBy === 'partner' ? 'Partner Hub' : 'Delivery Rider',
-      userEmail: 'support@camsik.com',
+      userEmail: 'support@oursellers.com',
       userPhone: '+91 9967853364',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -169,11 +169,10 @@ export default function AdminSupportTickets() {
             <button
               key={s.id}
               onClick={() => setFilterStatus(s.id)}
-              className={`bg-white rounded-2xl p-4 border transition-all flex items-center gap-3 text-left cursor-pointer group ${
-                isActive 
-                  ? `ring-2 ${s.ring} border-transparent shadow-md scale-[1.02]` 
+              className={`bg-white rounded-2xl p-4 border transition-all flex items-center gap-3 text-left cursor-pointer group ${isActive
+                  ? `ring-2 ${s.ring} border-transparent shadow-md scale-[1.02]`
                   : 'border-gray-100 hover:border-gray-300 shadow-sm hover:shadow'
-              }`}
+                }`}
               title={`Filter by ${s.label}`}
             >
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${s.color} group-hover:scale-105 transition-transform`}>

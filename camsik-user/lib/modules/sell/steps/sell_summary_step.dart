@@ -60,48 +60,56 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
 
   @override
   Widget build(BuildContext context) {
-    final modelName = widget.selectedModel?['name'] as String? ?? 'Selected Device';
-    final modelImage = widget.selectedModel?['image'] as String? ?? 'assets/images/categories/dslr.png';
+    final modelName =
+        widget.selectedModel?['name'] as String? ?? 'Selected Device';
+    final modelImage =
+        widget.selectedModel?['image'] as String? ??
+        'assets/images/categories/dslr.png';
     final priceDiff = widget.calculatedPrice - widget.basePrice;
-    final catId = (widget.categoryId ?? widget.selectedModel?['categoryId'] ?? '').toString().toLowerCase();
+    final catId =
+        (widget.categoryId ?? widget.selectedModel?['categoryId'] ?? '')
+            .toString()
+            .toLowerCase();
     final catName = (widget.categoryName ?? '').toString().toLowerCase();
     final modelNameLower = modelName.toLowerCase();
-    final isCamera = (catId == 'cat-dslr' ||
+    final isCamera =
+        (catId == 'cat-dslr' ||
             catId == 'cat-video-camera' ||
             catId == 'cat-action-camera' ||
             catId == 'cat-lens') ||
-        RegExp(r'camera|dslr|mirrorless|eos|alpha|lumix|nikon|fuji|camcorder|cinema|lens',
-                caseSensitive: false)
-            .hasMatch(modelName);
+        RegExp(
+          r'camera|dslr|mirrorless|eos|alpha|lumix|nikon|fuji|camcorder|cinema|lens',
+          caseSensitive: false,
+        ).hasMatch(modelName);
 
-    final isMobileOrSmartphone = !isCamera && (
-        catId == 'cat-smartphone' ||
-        catId == 'cat-mobile' ||
-        catId == 'cat-tablet' ||
-        catId == 'cat-tablets' ||
-        catId == 'cat-ipad' ||
-        catId.contains('phone') ||
-        catId.contains('mobile') ||
-        catId.contains('tablet') ||
-        catId.contains('ipad') ||
-        catName.contains('phone') ||
-        catName.contains('mobile') ||
-        catName.contains('tablet') ||
-        catName.contains('ipad') ||
-        modelNameLower.contains('iphone') ||
-        modelNameLower.contains('galaxy') ||
-        modelNameLower.contains('pixel') ||
-        modelNameLower.contains('ipad') ||
-        modelNameLower.contains('tab') ||
-        modelNameLower.contains('lenovo tab') ||
-        modelNameLower.contains('pro max') ||
-        modelNameLower.contains('redmi') ||
-        modelNameLower.contains('oneplus') ||
-        modelNameLower.contains('xiaomi') ||
-        modelNameLower.contains('vivo') ||
-        modelNameLower.contains('oppo') ||
-        modelNameLower.contains('realme')
-    );
+    final isMobileOrSmartphone =
+        !isCamera &&
+        (catId == 'cat-smartphone' ||
+            catId == 'cat-mobile' ||
+            catId == 'cat-tablet' ||
+            catId == 'cat-tablets' ||
+            catId == 'cat-ipad' ||
+            catId.contains('phone') ||
+            catId.contains('mobile') ||
+            catId.contains('tablet') ||
+            catId.contains('ipad') ||
+            catName.contains('phone') ||
+            catName.contains('mobile') ||
+            catName.contains('tablet') ||
+            catName.contains('ipad') ||
+            modelNameLower.contains('iphone') ||
+            modelNameLower.contains('galaxy') ||
+            modelNameLower.contains('pixel') ||
+            modelNameLower.contains('ipad') ||
+            modelNameLower.contains('tab') ||
+            modelNameLower.contains('lenovo tab') ||
+            modelNameLower.contains('pro max') ||
+            modelNameLower.contains('redmi') ||
+            modelNameLower.contains('oneplus') ||
+            modelNameLower.contains('xiaomi') ||
+            modelNameLower.contains('vivo') ||
+            modelNameLower.contains('oppo') ||
+            modelNameLower.contains('realme'));
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -114,12 +122,19 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
             width: double.infinity,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF0B132B), Color(0xFF1E293B), Color(0xFF0F172A)],
+                colors: [
+                  Color(0xFF0B132B),
+                  Color(0xFF1E293B),
+                  Color(0xFF0F172A),
+                ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.15), width: 1.2),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.15),
+                width: 1.2,
+              ),
               boxShadow: [
                 BoxShadow(
                   color: const Color(0xFF059669).withValues(alpha: 0.2),
@@ -144,16 +159,30 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF059669).withValues(alpha: 0.22),
+                              color: const Color(
+                                0xFF059669,
+                              ).withValues(alpha: 0.22),
                               borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: const Color(0xFF34D399).withValues(alpha: 0.4), width: 0.8),
+                              border: Border.all(
+                                color: const Color(
+                                  0xFF34D399,
+                                ).withValues(alpha: 0.4),
+                                width: 0.8,
+                              ),
                             ),
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.bolt_rounded, size: 12, color: Color(0xFF34D399)),
+                                Icon(
+                                  Icons.bolt_rounded,
+                                  size: 12,
+                                  color: Color(0xFF34D399),
+                                ),
                                 SizedBox(width: 3),
                                 Text(
                                   'GUARANTEED INSTANT PAYOUT',
@@ -168,16 +197,26 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                             ),
                           ),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 2.5,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(5),
-                              border: Border.all(color: Colors.white.withValues(alpha: 0.15), width: 0.8),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.15),
+                                width: 0.8,
+                              ),
                             ),
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.lock_clock_rounded, size: 11, color: Color(0xFF38BDF8)),
+                                Icon(
+                                  Icons.lock_clock_rounded,
+                                  size: 11,
+                                  color: Color(0xFF38BDF8),
+                                ),
                                 SizedBox(width: 3),
                                 Text(
                                   '7-Day Lock',
@@ -206,14 +245,20 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.check_circle_rounded, size: 13, color: Color(0xFF34D399)),
+                          const Icon(
+                            Icons.check_circle_rounded,
+                            size: 13,
+                            color: Color(0xFF34D399),
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             priceDiff >= 0
                                 ? 'Full Valuation (${priceDiff > 0 ? "+${formatCurrency(priceDiff)} Bonus" : "Zero Deductions"})'
                                 : 'Adjusted Payout (${formatCurrency(priceDiff)})',
                             style: TextStyle(
-                              color: priceDiff >= 0 ? const Color(0xFFCBD5E1) : const Color(0xFFFCA5A5),
+                              color: priceDiff >= 0
+                                  ? const Color(0xFFCBD5E1)
+                                  : const Color(0xFFFCA5A5),
                               fontSize: 11.5,
                               fontWeight: FontWeight.w600,
                             ),
@@ -227,11 +272,20 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                 // Connected Chosen Device Bar
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.25),
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
-                    border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.1))),
+                    borderRadius: const BorderRadius.vertical(
+                      bottom: Radius.circular(20),
+                    ),
+                    border: Border(
+                      top: BorderSide(
+                        color: Colors.white.withValues(alpha: 0.1),
+                      ),
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -251,7 +305,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                             ),
                           ],
                         ),
-                        child: CamsikSmartImage(
+                        child: oursellersSmartImage(
                           image: modelImage,
                           fit: BoxFit.contain,
                           iconSize: 26,
@@ -266,9 +320,14 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                             Row(
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 5,
+                                    vertical: 1.5,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF38BDF8).withValues(alpha: 0.2),
+                                    color: const Color(
+                                      0xFF38BDF8,
+                                    ).withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: const Text(
@@ -309,7 +368,10 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(6),
@@ -419,7 +481,6 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
             ),
           ],
           */
-
           const SizedBox(height: 16),
 
           // ── 3. VALUATION BREAKDOWN DIGITAL STATEMENT ──
@@ -428,7 +489,11 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.receipt_long_rounded, size: 16, color: Color(0xFF059669)),
+                  Icon(
+                    Icons.receipt_long_rounded,
+                    size: 16,
+                    color: Color(0xFF059669),
+                  ),
                   SizedBox(width: 6),
                   Text(
                     'Itemized Valuation Statement',
@@ -484,11 +549,19 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                     children: [
                       const Text(
                         'Base Market Value',
-                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0F172A),
+                        ),
                       ),
                       Text(
                         formatCurrency(widget.basePrice),
-                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFF0F172A),
+                        ),
                       ),
                     ],
                   ),
@@ -526,34 +599,36 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                           ],
                         ),
                         const SizedBox(height: 4),
-                        ...widget.selectedLenses.map((l) => Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 2),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      '• ${l['name']}',
-                                      style: const TextStyle(
-                                        fontSize: 11,
-                                        color: Color(0xFF64748B),
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  const Text(
-                                    '+ ₹ * * * *',
-                                    style: TextStyle(
+                        ...widget.selectedLenses.map(
+                          (l) => Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 2),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    '• ${l['name']}',
+                                    style: const TextStyle(
                                       fontSize: 11,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1,
-                                      color: Color(0xFF059669),
+                                      color: Color(0xFF64748B),
                                     ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                ],
-                              ),
-                            )),
+                                ),
+                                const Text(
+                                  '+ ₹ * * * *',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1,
+                                    color: Color(0xFF059669),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                         const SizedBox(height: 6),
                         const Row(
                           children: [
@@ -583,8 +658,10 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                   child: Column(
                     children: List.generate(widget.questions.length, (qIdx) {
                       final optIdx = widget.selectedAnswers[qIdx] ?? 0;
-                      final options = widget.questions[qIdx]['options'] as List?;
-                      if (options == null || optIdx >= options.length) return const SizedBox.shrink();
+                      final options =
+                          widget.questions[qIdx]['options'] as List?;
+                      if (options == null || optIdx >= options.length)
+                        return const SizedBox.shrink();
                       final opt = options[optIdx];
                       final label = opt['label'] as String? ?? '';
                       final adj = (opt['adj'] as num?)?.toInt() ?? 0;
@@ -598,13 +675,15 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                               child: Row(
                                 children: [
                                   Icon(
-                                    adj >= 0 ? Icons.check_circle_outline_rounded : Icons.remove_circle_outline_rounded,
+                                    adj >= 0
+                                        ? Icons.check_circle_outline_rounded
+                                        : Icons.remove_circle_outline_rounded,
                                     size: 13,
                                     color: adj > 0
                                         ? const Color(0xFF059669)
                                         : adj < 0
-                                            ? const Color(0xFFEF4444)
-                                            : const Color(0xFF94A3B8),
+                                        ? const Color(0xFFEF4444)
+                                        : const Color(0xFF94A3B8),
                                   ),
                                   const SizedBox(width: 6),
                                   Expanded(
@@ -612,7 +691,11 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                                       label,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(fontSize: 11.5, color: Color(0xFF475569), fontWeight: FontWeight.w500),
+                                      style: const TextStyle(
+                                        fontSize: 11.5,
+                                        color: Color(0xFF475569),
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -622,17 +705,32 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                             if (adj == 0)
                               const Text(
                                 '* * *',
-                                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF64748B), letterSpacing: 1.0),
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF64748B),
+                                  letterSpacing: 1.0,
+                                ),
                               )
                             else if (adj > 0)
                               const Text(
                                 '+ * * *',
-                                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: Color(0xFF059669), letterSpacing: 1.0),
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w900,
+                                  color: Color(0xFF059669),
+                                  letterSpacing: 1.0,
+                                ),
                               )
                             else
                               const Text(
                                 '- * * *',
-                                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: Color(0xFFDC2626), letterSpacing: 1.0),
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w900,
+                                  color: Color(0xFFDC2626),
+                                  letterSpacing: 1.0,
+                                ),
                               ),
                           ],
                         ),
@@ -646,8 +744,12 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: const Color(0xFFECFDF5),
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
-                    border: const Border(top: BorderSide(color: Color(0xFFA7F3D0), width: 0.8)),
+                    borderRadius: const BorderRadius.vertical(
+                      bottom: Radius.circular(18),
+                    ),
+                    border: const Border(
+                      top: BorderSide(color: Color(0xFFA7F3D0), width: 0.8),
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -665,7 +767,11 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                           ),
                           Text(
                             'Zero deduction guarantee at doorstep',
-                            style: TextStyle(fontSize: 10, color: Color(0xFF059669), fontWeight: FontWeight.w500),
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Color(0xFF059669),
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ],
                       ),
@@ -698,8 +804,14 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _TrustBadge(icon: Icons.shield_rounded, label: 'DoD Data Wipe'),
-                _TrustBadge(icon: Icons.electric_bolt_rounded, label: 'Instant Transfer'),
-                _TrustBadge(icon: Icons.local_shipping_rounded, label: 'Free Doorstep'),
+                _TrustBadge(
+                  icon: Icons.electric_bolt_rounded,
+                  label: 'Instant Transfer',
+                ),
+                _TrustBadge(
+                  icon: Icons.local_shipping_rounded,
+                  label: 'Free Doorstep',
+                ),
               ],
             ),
           ),
@@ -725,10 +837,11 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: (isMobileOrSmartphone && _verificationReport == null
-                          ? const Color(0xFFD97706)
-                          : const Color(0xFF059669))
-                      .withValues(alpha: 0.35),
+                  color:
+                      (isMobileOrSmartphone && _verificationReport == null
+                              ? const Color(0xFFD97706)
+                              : const Color(0xFF059669))
+                          .withValues(alpha: 0.35),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -792,7 +905,11 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                       ),
                     ),
                     SizedBox(width: 8),
-                    Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 17),
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      color: Colors.white,
+                      size: 17,
+                    ),
                   ],
                 ),
               ),

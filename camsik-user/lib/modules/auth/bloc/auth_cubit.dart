@@ -14,8 +14,8 @@ class AuthCubit extends Cubit<AuthState> {
   final AuthRepository _authRepository;
 
   AuthCubit({AuthRepository? authRepository})
-      : _authRepository = authRepository ?? AuthRepositoryImpl(),
-        super(const AuthState());
+    : _authRepository = authRepository ?? AuthRepositoryImpl(),
+      super(const AuthState());
 
   void switchMode(bool isRegister) {
     emit(state.copyWith(isRegister: isRegister, clearError: true));
@@ -38,38 +38,48 @@ class AuthCubit extends Cubit<AuthState> {
     if (loggedIn) {
       final saved = SessionService.getSavedProfile();
       if (saved != null) {
-        emit(state.copyWith(
-          status: AuthStatus.authenticated,
-          user: AuthUserData(
-            id: saved['phone']?.toString() ?? 'usr',
-            name: saved['name']?.toString() ?? 'Camsik Customer',
-            phone: saved['phone']?.toString() ?? '',
-            email: saved['email']?.toString() ?? '',
+        emit(
+          state.copyWith(
+            status: AuthStatus.authenticated,
+            user: AuthUserData(
+              id: saved['phone']?.toString() ?? 'usr',
+              name: saved['name']?.toString() ?? 'oursellers Customer',
+              phone: saved['phone']?.toString() ?? '',
+              email: saved['email']?.toString() ?? '',
+            ),
           ),
-        ));
+        );
         return;
       }
     }
     emit(state.copyWith(status: AuthStatus.unauthenticated));
   }
 
-  Future<void> login({required String identifier, required String password}) async {
+  Future<void> login({
+    required String identifier,
+    required String password,
+  }) async {
     final cleanId = identifier.trim();
     final cleanPass = password.trim();
 
     // Business validation in BLoC
     if (cleanId.isEmpty || cleanId.length < 3) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Please enter your 10-digit mobile number or email address',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage:
+              'Please enter your 10-digit mobile number or email address',
+        ),
+      );
       return;
     }
     if (cleanPass.isEmpty) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Please enter your account password',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Please enter your account password',
+        ),
+      );
       return;
     }
 
@@ -80,24 +90,35 @@ class AuthCubit extends Cubit<AuthState> {
       );
 
       if (response.data != null && response.data is Map) {
-        final authRes = AuthResponse.fromJson(Map<String, dynamic>.from(response.data as Map));
+        final authRes = AuthResponse.fromJson(
+          Map<String, dynamic>.from(response.data as Map),
+        );
         if (authRes.success && authRes.user != null) {
           await _saveSession(authRes);
-          emit(state.copyWith(
-            status: AuthStatus.authenticated,
-            user: authRes.user,
-            token: authRes.token,
-          ));
+          emit(
+            state.copyWith(
+              status: AuthStatus.authenticated,
+              user: authRes.user,
+              token: authRes.token,
+            ),
+          );
           return;
         } else if (authRes.message != null && authRes.message!.isNotEmpty) {
-          emit(state.copyWith(status: AuthStatus.failure, errorMessage: authRes.message!));
+          emit(
+            state.copyWith(
+              status: AuthStatus.failure,
+              errorMessage: authRes.message!,
+            ),
+          );
           return;
         }
       }
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Invalid credentials or account not found.',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Invalid credentials or account not found.',
+        ),
+      );
     } catch (e) {
       String message = 'Login failed. Please check your credentials.';
       if (e is DioException) {
@@ -123,14 +144,14 @@ class AuthCubit extends Cubit<AuthState> {
         ));
         return;
       }
-      if (cleanId == '9876543210' || cleanId.toLowerCase() == 'test@camsik.in') {
+      if (cleanId == '9876543210' || cleanId.toLowerCase() == 'test@oursellers.in') {
         emit(state.copyWith(
           status: AuthStatus.authenticated,
           user: const AuthUserData(
             id: 'usr-default',
             name: 'Rahul Sharma',
             phone: '9876543210',
-            email: 'rahul.s@camsik.in',
+            email: 'rahul.s@oursellers.in',
           ),
         ));
         return;
@@ -155,38 +176,50 @@ class AuthCubit extends Cubit<AuthState> {
 
     // Business validation in BLoC
     if (cleanName.isEmpty) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Please enter your full name',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Please enter your full name',
+        ),
+      );
       return;
     }
     if (cleanPhone.length != 10) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Please enter a valid 10-digit mobile number',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Please enter a valid 10-digit mobile number',
+        ),
+      );
       return;
     }
-    if (cleanEmail.isEmpty || !cleanEmail.contains('@') || !cleanEmail.contains('.')) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Please enter a valid email address',
-      ));
+    if (cleanEmail.isEmpty ||
+        !cleanEmail.contains('@') ||
+        !cleanEmail.contains('.')) {
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Please enter a valid email address',
+        ),
+      );
       return;
     }
     if (cleanPassword.length < 6) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Password must be at least 6 characters long',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Password must be at least 6 characters long',
+        ),
+      );
       return;
     }
     if (cleanPassword != cleanConfirm) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Passwords do not match',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Passwords do not match',
+        ),
+      );
       return;
     }
 
@@ -202,24 +235,35 @@ class AuthCubit extends Cubit<AuthState> {
       );
 
       if (response.data != null && response.data is Map) {
-        final authRes = AuthResponse.fromJson(Map<String, dynamic>.from(response.data as Map));
+        final authRes = AuthResponse.fromJson(
+          Map<String, dynamic>.from(response.data as Map),
+        );
         if (authRes.success && authRes.user != null) {
           await _saveSession(authRes);
-          emit(state.copyWith(
-            status: AuthStatus.authenticated,
-            user: authRes.user,
-            token: authRes.token,
-          ));
+          emit(
+            state.copyWith(
+              status: AuthStatus.authenticated,
+              user: authRes.user,
+              token: authRes.token,
+            ),
+          );
           return;
         } else if (authRes.message != null && authRes.message!.isNotEmpty) {
-          emit(state.copyWith(status: AuthStatus.failure, errorMessage: authRes.message!));
+          emit(
+            state.copyWith(
+              status: AuthStatus.failure,
+              errorMessage: authRes.message!,
+            ),
+          );
           return;
         }
       }
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Registration failed. Please try again.',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Registration failed. Please try again.',
+        ),
+      );
     } catch (e) {
       String message = 'Registration failed. Please try again.';
       if (e is DioException) {
@@ -254,10 +298,12 @@ class AuthCubit extends Cubit<AuthState> {
       await _authRepository.sendOtp(SendOtpRequest(phone: phone));
       emit(state.copyWith(status: AuthStatus.initial));
     } catch (e) {
-      emit(state.copyWith(
-        status: AuthStatus.failure,
-        errorMessage: 'Failed to send OTP. Please try again.',
-      ));
+      emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: 'Failed to send OTP. Please try again.',
+        ),
+      );
     }
   }
 
@@ -266,7 +312,13 @@ class AuthCubit extends Cubit<AuthState> {
     final prefs = await SharedPreferencesService.getInstance();
     await prefs.remove(AppKeys.accessToken);
     await prefs.remove(AppKeys.refreshToken);
-    emit(state.copyWith(status: AuthStatus.unauthenticated, user: null, token: null));
+    emit(
+      state.copyWith(
+        status: AuthStatus.unauthenticated,
+        user: null,
+        token: null,
+      ),
+    );
   }
 
   Future<void> _saveSession(AuthResponse authRes) async {
@@ -277,9 +329,14 @@ class AuthCubit extends Cubit<AuthState> {
         email: authRes.user!.email,
       );
     }
-    if (authRes.token != null) {
+    if (authRes.token != null || authRes.refreshToken != null) {
       final prefs = await SharedPreferencesService.getInstance();
-      await prefs.setString(AppKeys.accessToken, authRes.token!);
+      if (authRes.token != null) {
+        await prefs.setString(AppKeys.accessToken, authRes.token!);
+      }
+      if (authRes.refreshToken != null) {
+        await prefs.setString(AppKeys.refreshToken, authRes.refreshToken!);
+      }
     }
   }
 }

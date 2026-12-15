@@ -42,7 +42,7 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
   final Map<int, int> _selectedAnswers = {};
   int _oldBaseValue = 48000;
   int _calculatedOldValue = 45000;
-  final int _exchangeBonus = 5000; // Guaranteed Camsik exchange bonus
+  final int _exchangeBonus = 5000; // Guaranteed oursellers exchange bonus
 
   // Step 2: Browse Upgrade Catalog
   String _newCategoryFilter = 'all';
@@ -74,8 +74,9 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
     super.initState();
     _nameController = TextEditingController(text: widget.userProfile.name);
     _phoneController = TextEditingController(text: widget.userProfile.phone);
-    _addressController =
-        TextEditingController(text: widget.userProfile.address);
+    _addressController = TextEditingController(
+      text: widget.userProfile.address,
+    );
     _cityController = TextEditingController(text: 'Mumbai');
     _pincodeController = TextEditingController(text: '401107');
     _loadTradeInDevices();
@@ -122,8 +123,7 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
   }
 
   int _getAdjustedNewDevicePrice() {
-    final basePrice =
-        (_selectedNewDevice?['sellingPrice'] as int?) ?? 70000;
+    final basePrice = (_selectedNewDevice?['sellingPrice'] as int?) ?? 70000;
     if (_selectedCondition == 'Good') return (basePrice * 0.92).toInt();
     if (_selectedCondition == 'Fair') return (basePrice * 0.85).toInt();
     return basePrice;
@@ -131,14 +131,16 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
 
   void _applyCoupon(String code) {
     final c = code.trim().toUpperCase();
-    if (c == 'CAMSIK500') {
+    if (c == 'oursellers500') {
       setState(() {
         _appliedCouponCode = c;
         _couponDiscount = 500;
       });
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Coupon CAMSIK500 applied! \u20B9500 extra discount.'),
+          content: Text(
+            'Coupon oursellers500 applied! \u20B9500 extra discount.',
+          ),
           backgroundColor: Color(0xFF059669),
         ),
       );
@@ -149,8 +151,9 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content:
-              Text('Coupon UPGRADE1000 applied! \u20B91,000 extra discount.'),
+          content: Text(
+            'Coupon UPGRADE1000 applied! \u20B91,000 extra discount.',
+          ),
           backgroundColor: Color(0xFF059669),
         ),
       );
@@ -161,16 +164,16 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content:
-              Text('Coupon FESTIVE1500 applied! \u20B91,500 extra discount.'),
+          content: Text(
+            'Coupon FESTIVE1500 applied! \u20B91,500 extra discount.',
+          ),
           backgroundColor: Color(0xFF059669),
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-              'Invalid coupon code. Try CAMSIK500 or UPGRADE1000.'),
+          content: Text('Invalid coupon code. Try oursellers500 or UPGRADE1000.'),
           backgroundColor: Color(0xFFDC2626),
         ),
       );
@@ -206,12 +209,15 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
           : 'Doorstep Swap (Cash / UPI)',
     };
 
-    final pinRes = await ApiService.checkPincodeServiceability(_pincodeController.text.trim());
+    final pinRes = await ApiService.checkPincodeServiceability(
+      _pincodeController.text.trim(),
+    );
     if (pinRes['serviceable'] == false) {
       final unserviceableData = {
         ...orderData,
         'status': 'unserviceable',
-        'notes': 'Unserviceable Area Exchange Request. PIN: ${_pincodeController.text.trim()}',
+        'notes':
+            'Unserviceable Area Exchange Request. PIN: ${_pincodeController.text.trim()}',
       };
       await ApiService.createOrder(unserviceableData);
 
@@ -221,9 +227,18 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          icon: const Icon(Icons.location_off_rounded, color: Colors.orange, size: 48),
-          title: const Text('Coverage Notice', style: TextStyle(fontWeight: FontWeight.w900)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          icon: const Icon(
+            Icons.location_off_rounded,
+            color: Colors.orange,
+            size: 48,
+          ),
+          title: const Text(
+            'Coverage Notice',
+            style: TextStyle(fontWeight: FontWeight.w900),
+          ),
           content: const Text(
             'Thanks for your request, we will soon come and start servicing in your area.',
             textAlign: TextAlign.center,
@@ -235,7 +250,10 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
                 Navigator.pop(ctx);
                 setState(() => _step = 0);
               },
-              child: const Text('OK', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text(
+                'OK',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         ),
@@ -387,7 +405,7 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
       case 1:
         return 'Quick diagnostic questions for instant valuation';
       case 2:
-        return 'Pick certified refurbished gear from Camsik Store';
+        return 'Pick certified refurbished gear from oursellers Store';
       case 3:
         return 'Inspect specifications, condition & warranty';
       case 4:
@@ -395,7 +413,7 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
       case 5:
         return 'Order placed! Our technician will visit for doorstep swap';
       default:
-        return 'Camsik 1-Step Exchange';
+        return 'oursellers 1-Step Exchange';
     }
   }
 
@@ -412,7 +430,9 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
           onDeviceSelected: (d) async {
             final rawCat = (d['categoryId'] as String? ?? '').toLowerCase();
             String catId = 'cat-dslr';
-            if (rawCat.contains('phone') || rawCat.contains('mobile') || rawCat.contains('smart')) {
+            if (rawCat.contains('phone') ||
+                rawCat.contains('mobile') ||
+                rawCat.contains('smart')) {
               catId = 'cat-smartphone';
             } else if (rawCat.contains('laptop')) {
               catId = 'cat-laptop';
@@ -424,7 +444,9 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
 
             var questions = await ApiService.fetchQuestions(categoryId: catId);
             if (questions.isEmpty && catId != 'cat-dslr') {
-              questions = await ApiService.fetchQuestions(categoryId: 'cat-dslr');
+              questions = await ApiService.fetchQuestions(
+                categoryId: 'cat-dslr',
+              );
             }
 
             if (!mounted) return;

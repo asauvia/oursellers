@@ -31,7 +31,7 @@ export async function POST(request: Request) {
 
     // Check stored OTP or standard test OTPs (1234, 9967)
     const otpStore: Map<string, { otp: string; expiresAt: number }> =
-      (globalThis as any)._camsikOtpStore || new Map();
+      (globalThis as any)._oursellersOtpStore || new Map();
     const stored = otpStore.get(phone);
 
     const isTestOtp = otp === '1234' || otp === '9967' || otp === '0000';
@@ -54,9 +54,9 @@ export async function POST(request: Request) {
     if (!user) {
       const newUser: StoredUser = {
         id: `usr-${Date.now()}`,
-        name: `Camsik Customer`,
+        name: `oursellers Customer`,
         phone,
-        email: `${phone}@camsik.in`,
+        email: `${phone}@oursellers.in`,
         passwordHash: '',
         createdAt: new Date().toISOString(),
       };
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
       user = newUser;
     }
 
-    const token = `camsik-jwt-${Buffer.from(phone).toString('base64')}-${Date.now()}`;
+    const token = `oursellers-jwt-${Buffer.from(phone).toString('base64')}-${Date.now()}`;
 
     return NextResponse.json({
       success: true,

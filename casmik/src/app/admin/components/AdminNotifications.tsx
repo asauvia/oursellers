@@ -108,7 +108,7 @@ export default function AdminNotifications() {
         type: 'status_update',
         targetRole: 'all',
         title: `Order #CSM-2024-${randNum} Picked Up`,
-        shortDetails: `Partner Camsik Certified Hub picked up Sony Alpha A7 IV (Rahul Verma) and started diagnostic inspection.`,
+        shortDetails: `Partner oursellers Certified Hub picked up Sony Alpha A7 IV (Rahul Verma) and started diagnostic inspection.`,
         orderNumber: `CSM-2024-${randNum}`,
         deviceName: 'Sony Alpha A7 IV',
         customerName: 'Rahul Verma',
@@ -218,11 +218,10 @@ export default function AdminNotifications() {
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={handleTestSound}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
-                soundFeedback
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${soundFeedback
                   ? 'bg-emerald-500 text-white border-emerald-500 scale-105 shadow-md shadow-emerald-500/20'
                   : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-300'
-              }`}
+                }`}
               title="Play harmonic bell chime preview"
             >
               <Play size={13} className={soundFeedback ? 'animate-spin' : 'text-emerald-600 fill-emerald-600'} />
@@ -231,11 +230,10 @@ export default function AdminNotifications() {
 
             <button
               onClick={handleToggleMute}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
-                muted
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${muted
                   ? 'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100'
                   : 'bg-slate-100 text-slate-700 border-transparent hover:bg-slate-200'
-              }`}
+                }`}
               title={muted ? 'Unmute notification sound' : 'Mute notification sound'}
             >
               {muted ? <VolumeX size={15} /> : <Volume2 size={15} className="text-emerald-600" />}
@@ -351,11 +349,10 @@ export default function AdminNotifications() {
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id as any)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-                filter === tab.id
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${filter === tab.id
                   ? 'bg-white text-primary shadow-sm font-black'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <span>{tab.label}</span>
               {tab.highlight && filter !== tab.id && (
@@ -389,11 +386,10 @@ export default function AdminNotifications() {
           return (
             <div
               key={n.id}
-              className={`flex items-start gap-4 p-4 sm:p-5 rounded-2xl border transition-all ${
-                !n.read
+              className={`flex items-start gap-4 p-4 sm:p-5 rounded-2xl border transition-all ${!n.read
                   ? 'bg-gradient-to-r from-emerald-50/50 via-white to-white border-emerald-300 shadow-sm'
                   : 'bg-white border-slate-200/80 hover:border-slate-300'
-              }`}
+                }`}
             >
               <div
                 className={`w-11 h-11 rounded-2xl ${config.bg} ${config.border} border flex items-center justify-center flex-shrink-0 mt-0.5`}

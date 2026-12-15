@@ -14,7 +14,9 @@ class PartnerLoginScreen extends StatefulWidget {
 }
 
 class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
-  final _identifierController = TextEditingController(text: 'partner@camsik.com');
+  final _identifierController = TextEditingController(
+    text: 'partner@oursellers.com',
+  );
   final _passwordController = TextEditingController(text: 'partner123');
   bool _obscurePassword = true;
 
@@ -28,9 +30,9 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
   void _onLoginPressed(BuildContext context) {
     FocusScope.of(context).unfocus();
     context.read<AuthCubit>().login(
-          identifier: _identifierController.text,
-          password: _passwordController.text,
-        );
+      identifier: _identifierController.text,
+      password: _passwordController.text,
+    );
   }
 
   @override
@@ -86,7 +88,9 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                     child: BlocConsumer<AuthCubit, AuthState>(
                       listener: (context, state) {
                         if (state is AuthSuccess) {
-                          Navigator.of(context).pushReplacementNamed(AppRoutes.mainNav);
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.mainNav);
                         } else if (state is AuthPendingApproval) {
                           Navigator.of(context).pushNamed(
                             AppRoutes.pendingApproval,
@@ -126,7 +130,9 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                   borderRadius: BorderRadius.circular(22),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.primary.withValues(alpha: 0.45),
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.45,
+                                      ),
                                       blurRadius: 24,
                                       offset: const Offset(0, 8),
                                     ),
@@ -142,7 +148,7 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                             SizedBox(height: 2.h),
 
                             Text(
-                              'CAMSIK PARTNER',
+                              'oursellers PARTNER',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white,
@@ -188,16 +194,23 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                       margin: EdgeInsets.only(bottom: 2.h),
                                       padding: EdgeInsets.all(3.w),
                                       decoration: BoxDecoration(
-                                        color: AppColors.error.withValues(alpha: 0.12),
+                                        color: AppColors.error.withValues(
+                                          alpha: 0.12,
+                                        ),
                                         border: Border.all(
-                                          color: AppColors.error.withValues(alpha: 0.3),
+                                          color: AppColors.error.withValues(
+                                            alpha: 0.3,
+                                          ),
                                         ),
                                         borderRadius: BorderRadius.circular(14),
                                       ),
                                       child: Row(
                                         children: [
-                                          const Icon(Icons.error_outline_rounded,
-                                              color: Color(0xFFF87171), size: 20),
+                                          const Icon(
+                                            Icons.error_outline_rounded,
+                                            color: Color(0xFFF87171),
+                                            size: 20,
+                                          ),
                                           SizedBox(width: 2.5.w),
                                           Expanded(
                                             child: Text(
@@ -237,21 +250,28 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                         color: Color(0xFF64748B),
                                         size: 20,
                                       ),
-                                      hintText: 'e.g. partner@camsik.com or 9876543210',
+                                      hintText:
+                                          'e.g. partner@oursellers.com or 9876543210',
                                       hintStyle: TextStyle(
-                                        color: Colors.white.withValues(alpha: 0.25),
+                                        color: Colors.white.withValues(
+                                          alpha: 0.25,
+                                        ),
                                         fontSize: 14.sp,
                                       ),
                                       border: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
                                         borderSide: BorderSide(
-                                          color: Colors.white.withValues(alpha: 0.08),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.08,
+                                          ),
                                         ),
                                       ),
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
                                         borderSide: BorderSide(
-                                          color: Colors.white.withValues(alpha: 0.08),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.08,
+                                          ),
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
@@ -303,23 +323,31 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                           size: 20,
                                         ),
                                         onPressed: () => setState(
-                                            () => _obscurePassword = !_obscurePassword),
+                                          () => _obscurePassword =
+                                              !_obscurePassword,
+                                        ),
                                       ),
                                       hintText: 'Enter password',
                                       hintStyle: TextStyle(
-                                        color: Colors.white.withValues(alpha: 0.25),
+                                        color: Colors.white.withValues(
+                                          alpha: 0.25,
+                                        ),
                                         fontSize: 14.sp,
                                       ),
                                       border: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
                                         borderSide: BorderSide(
-                                          color: Colors.white.withValues(alpha: 0.08),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.08,
+                                          ),
                                         ),
                                       ),
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
                                         borderSide: BorderSide(
-                                          color: Colors.white.withValues(alpha: 0.08),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.08,
+                                          ),
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
@@ -346,7 +374,9 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                       borderRadius: BorderRadius.circular(14),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: AppColors.primary.withValues(alpha: 0.35),
+                                          color: AppColors.primary.withValues(
+                                            alpha: 0.35,
+                                          ),
                                           blurRadius: 16,
                                           offset: const Offset(0, 6),
                                         ),
@@ -357,7 +387,9 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                         backgroundColor: Colors.transparent,
                                         shadowColor: Colors.transparent,
                                         shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(14),
+                                          borderRadius: BorderRadius.circular(
+                                            14,
+                                          ),
                                         ),
                                       ),
                                       onPressed: isLoading
@@ -373,20 +405,26 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                               ),
                                             )
                                           : Row(
-                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                const Icon(Icons.login_rounded, size: 20),
+                                                const Icon(
+                                                  Icons.login_rounded,
+                                                  size: 20,
+                                                ),
                                                 SizedBox(width: 2.w),
                                                 Flexible(
                                                   child: Text(
                                                     'Sign In to Partner Hub',
                                                     style: TextStyle(
                                                       fontSize: 14.5.sp,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                     ),
                                                     maxLines: 1,
-                                                    overflow: TextOverflow.ellipsis,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
                                                   ),
                                                 ),
                                               ],
@@ -435,7 +473,7 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                   ),
                                   SizedBox(height: 0.8.h),
                                   Text(
-                                    'Email: partner@camsik.com  •  Pass: partner123',
+                                    'Email: partner@oursellers.com  •  Pass: partner123',
                                     style: TextStyle(
                                       color: const Color(0xFF94A3B8),
                                       fontSize: 14.sp,
@@ -444,12 +482,15 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                   SizedBox(height: 0.8.h),
                                   InkWell(
                                     onTap: () {
-                                      _identifierController.text = 'partner@camsik.com';
+                                      _identifierController.text =
+                                          'partner@oursellers.com';
                                       _passwordController.text = 'partner123';
                                     },
                                     borderRadius: BorderRadius.circular(8),
                                     child: Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 2),
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 2,
+                                      ),
                                       child: Text(
                                         '⚡ Tap to auto-fill credentials',
                                         style: TextStyle(
@@ -473,10 +514,14 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                 vertical: 1.8.h,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(alpha: 0.08),
+                                color: AppColors.primary.withValues(
+                                  alpha: 0.08,
+                                ),
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
-                                  color: AppColors.primary.withValues(alpha: 0.22),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.22,
+                                  ),
                                 ),
                               ),
                               child: Column(
@@ -486,7 +531,9 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                       Container(
                                         padding: const EdgeInsets.all(7),
                                         decoration: BoxDecoration(
-                                          color: AppColors.primary.withValues(alpha: 0.2),
+                                          color: AppColors.primary.withValues(
+                                            alpha: 0.2,
+                                          ),
                                           shape: BoxShape.circle,
                                         ),
                                         child: const Icon(
@@ -498,7 +545,8 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                       SizedBox(width: 3.w),
                                       Expanded(
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               'Want to become a Partner?',
@@ -523,16 +571,27 @@ class _PartnerLoginScreenState extends State<PartnerLoginScreen> {
                                   SizedBox(height: 1.5.h),
                                   OutlinedButton.icon(
                                     onPressed: () {
-                                      Navigator.of(context).pushNamed(AppRoutes.register);
+                                      Navigator.of(
+                                        context,
+                                      ).pushNamed(AppRoutes.register);
                                     },
-                                    icon: const Icon(Icons.app_registration_rounded, size: 18),
+                                    icon: const Icon(
+                                      Icons.app_registration_rounded,
+                                      size: 18,
+                                    ),
                                     label: Text(
                                       'Register as Partner Store',
-                                      style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold),
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                     style: OutlinedButton.styleFrom(
                                       foregroundColor: AppColors.primary,
-                                      side: const BorderSide(color: AppColors.primary, width: 1.2),
+                                      side: const BorderSide(
+                                        color: AppColors.primary,
+                                        width: 1.2,
+                                      ),
                                       minimumSize: const Size.fromHeight(44),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(14),

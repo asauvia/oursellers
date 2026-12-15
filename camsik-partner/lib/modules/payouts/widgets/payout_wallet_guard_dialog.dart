@@ -219,10 +219,14 @@ class _InsufficientBalanceSheetState extends State<_InsufficientBalanceSheet> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Order Payable Amount:',
-                      style: TextStyle(fontSize: 14.sp, color: const Color(0xFF64748B), fontWeight: FontWeight.w600),
+                    Flexible(
+                      child: Text(
+                        'Order Payable Amount:',
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF64748B), fontWeight: FontWeight.w600),
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Text(
                       CurrencyFormatter.format(widget.requiredAmount),
                       style: TextStyle(fontSize: 14.5.sp, fontWeight: FontWeight.w900, color: const Color(0xFF0F172A)),
@@ -233,10 +237,14 @@ class _InsufficientBalanceSheetState extends State<_InsufficientBalanceSheet> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Current Payout Wallet Float:',
-                      style: TextStyle(fontSize: 14.sp, color: const Color(0xFF64748B), fontWeight: FontWeight.w600),
+                    Flexible(
+                      child: Text(
+                        'Current Payout Wallet Float:',
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF64748B), fontWeight: FontWeight.w600),
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Text(
                       CurrencyFormatter.format(widget.currentBalance),
                       style: TextStyle(fontSize: 14.5.sp, fontWeight: FontWeight.w800, color: const Color(0xFFDC2626)),

@@ -1,27 +1,27 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  Lock, 
-  Truck, 
-  MapPin, 
-  Navigation, 
-  Camera, 
-  CreditCard, 
-  ChevronRight, 
-  Building2, 
-  Mail, 
-  Phone, 
-  Clock, 
-  CheckCircle2, 
-  AlertCircle 
+import {
+  ShieldCheck,
+  Lock,
+  Truck,
+  MapPin,
+  Navigation,
+  Camera,
+  CreditCard,
+  ChevronRight,
+  Building2,
+  Mail,
+  Phone,
+  Clock,
+  CheckCircle2,
+  AlertCircle
 } from 'lucide-react';
 import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
 
 export const metadata = {
-  title: 'Delivery Partner Privacy Policy & Location Disclosure | Camsik Logistics',
-  description: 'Official privacy policy for Camsik delivery partners and field inspection executives. Explicit disclosure on foreground and background location tracking, camera access, and DPDP Act 2023 compliance.',
+  title: 'Delivery Partner Privacy Policy & Location Disclosure | oursellers Logistics',
+  description: 'Official privacy policy for oursellers delivery partners and field inspection executives. Explicit disclosure on foreground and background location tracking, camera access, and DPDP Act 2023 compliance.',
 };
 
 export default function DeliveryPrivacyPolicyPage() {
@@ -46,13 +46,13 @@ export default function DeliveryPrivacyPolicyPage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-semibold mb-4">
                 <Truck size={14} className="text-purple-400" />
-                CAMSIK LOGISTICS &amp; FIELD TECHNICIAN PRIVACY DISCLOSURE
+                oursellers LOGISTICS &amp; FIELD TECHNICIAN PRIVACY DISCLOSURE
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
                 Delivery Privacy Policy
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Clear and transparent disclosure regarding personal information, foreground &amp; background location telemetry, camera permissions, and earnings security for Camsik delivery executives and doorstep inspection technicians.
+                Clear and transparent disclosure regarding personal information, foreground &amp; background location telemetry, camera permissions, and earnings security for oursellers delivery executives and doorstep inspection technicians.
               </p>
             </div>
 
@@ -116,7 +116,7 @@ export default function DeliveryPrivacyPolicyPage() {
                   1. Scope of the Application
                 </h2>
                 <p className="mb-3">
-                  This Privacy Policy applies to independent logistics partners, delivery executives, and doorstep camera inspection technicians utilizing the <strong>Camsik Delivery</strong> mobile application (package: <code className="text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded">in.camsik.delivery</code>).
+                  This Privacy Policy applies to independent logistics partners, delivery executives, and doorstep camera inspection technicians utilizing the <strong>oursellers Delivery</strong> mobile application (package: <code className="text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded">in.oursellers.delivery</code>).
                 </p>
                 <p>
                   By logging in as a Delivery Partner, you consent to the operational collection of data necessary to assign, route, verify, and complete gadget collections and customer deliveries.
@@ -133,11 +133,11 @@ export default function DeliveryPrivacyPolicyPage() {
                   2. Foreground &amp; Background Location Data Collection
                 </h2>
                 <p>
-                  <strong>Why Camsik Delivery requires Location permissions:</strong>
+                  <strong>Why oursellers Delivery requires Location permissions:</strong>
                 </p>
                 <div className="p-4 rounded-xl bg-slate-950/70 border border-purple-500/20 space-y-3 text-xs leading-relaxed">
                   <p className="text-slate-200">
-                    The Camsik Delivery app collects <strong>precise and approximate location data</strong> both in the <strong>foreground</strong> (while the app is open and visible on screen) and in the <strong>background</strong> (even when the app is minimized or the screen is turned off), subject to the following strict conditions:
+                    The oursellers Delivery app collects <strong>precise and approximate location data</strong> both in the <strong>foreground</strong> (while the app is open and visible on screen) and in the <strong>background</strong> (even when the app is minimized or the screen is turned off), subject to the following strict conditions:
                   </p>
                   <ul className="list-disc list-inside space-y-2 text-slate-300">
                     <li>
@@ -165,7 +165,7 @@ export default function DeliveryPrivacyPolicyPage() {
                   3. Camera &amp; Inspection Media Access
                 </h2>
                 <p>
-                  The Camsik Delivery app requests Camera access for legitimate on-field verification purposes:
+                  The oursellers Delivery app requests Camera access for legitimate on-field verification purposes:
                 </p>
                 <ul className="list-disc list-inside space-y-1.5 text-xs text-slate-300">
                   <li>Photographing gadget exterior condition, screen scratches, camera sensor glass, and lens barrels during the 45-point doorstep diagnostic inspection.</li>
@@ -219,14 +219,14 @@ export default function DeliveryPrivacyPolicyPage() {
                 </h2>
                 <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2.5">
                   <p className="font-bold text-white text-sm">Logistics &amp; Fleet Compliance Cell</p>
-                  <p className="text-slate-400">Camsik Electronics Pvt. Ltd.</p>
+                  <p className="text-slate-400">oursellers Electronics Pvt. Ltd.</p>
                   <div className="flex items-center gap-2 text-slate-300">
                     <MapPin size={14} className="text-purple-400 flex-shrink-0" />
                     <span>A-315, Shanti Shopping Center, Near Mira Road Station, Mumbai, Maharashtra - 401107, India</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Mail size={14} className="text-purple-400 flex-shrink-0" />
-                    <a href="mailto:sellatcamsik@gmail.com" className="text-purple-300 hover:underline">sellatcamsik@gmail.com</a>
+                    <a href="mailto:sellatoursellers@gmail.com" className="text-purple-300 hover:underline">sellatoursellers@gmail.com</a>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Phone size={14} className="text-purple-400 flex-shrink-0" />

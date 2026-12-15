@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const String kAppName = 'Camsik Admin';
+const String kAppName = 'oursellers Admin';
 const String kRupee = '₹';
 const String kBullet = '•';
 
@@ -12,11 +12,13 @@ class AppColors {
   static const Color primaryDark = Color(0xFF6D28D9);
   static const Color primaryLight = Color(0xFFEDE9FE);
 
-  static const Color secondary = Color(0xFF0F172A); // Dark Slate Command Center
+  static const Color secondary = Color(
+    0xFF0B1120,
+  ); // Deep Obsidian Command Center
   static const Color secondaryLight = Color(0xFF1E293B);
 
-  static const Color accent = Color(0xFF2563EB); // Cobalt Blue
-  static const Color accentLight = Color(0xFFDBEAFE);
+  static const Color accent = Color(0xFF4F46E5); // Electric Indigo
+  static const Color accentLight = Color(0xFFE0E7FF);
 
   // Status & Utility Colors
   static const Color success = Color(0xFF10B981);

@@ -3,11 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:sizer/sizer.dart';
 
 class NotificationService {
-  static const MethodChannel _channel = MethodChannel('in.camsik.user/notifications');
+  static const MethodChannel _channel = MethodChannel(
+    'in.oursellers.user/notifications',
+  );
 
   static final List<Map<String, dynamic>> _inAppNotifications = [];
 
-  static List<Map<String, dynamic>> get inAppNotifications => List.unmodifiable(_inAppNotifications);
+  static List<Map<String, dynamic>> get inAppNotifications =>
+      List.unmodifiable(_inAppNotifications);
 
   /// Trigger both Android Notification Drawer and In-App Banner
   static Future<void> triggerNotification({
@@ -25,7 +28,9 @@ class NotificationService {
         'orderId': orderId,
       });
     } catch (e) {
-      debugPrint('Native notification dispatch error (e.g. non-android or simulator): $e');
+      debugPrint(
+        'Native notification dispatch error (e.g. non-android or simulator): $e',
+      );
     }
 
     // 2. Add to local history
@@ -46,7 +51,9 @@ class NotificationService {
         SnackBar(
           elevation: 6,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           backgroundColor: const Color(0xFF0F172A),
           duration: const Duration(seconds: 4),
           content: Row(
@@ -57,7 +64,11 @@ class NotificationService {
                   color: const Color(0xFF059669).withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle, color: Color(0xFF34D399), size: 20),
+                child: const Icon(
+                  Icons.check_circle,
+                  color: Color(0xFF34D399),
+                  size: 20,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(

@@ -84,7 +84,7 @@ export default function UserWebHomePage() {
       {/* 7. 3-Step Process for Selling, Buying Refurbished & Doorstep Exchange */}
       <HowItWorks />
 
-      {/* 8. Why Camsik: 9 Value Propositions */}
+      {/* 8. Why oursellers: 9 Value Propositions */}
       <WhyCamsik />
 
       {/* 9. Customer Video Reviews & Stories */}

@@ -1,15 +1,15 @@
 'use client';
 import React from 'react';
-import { 
-  TrendingUp, 
-  Zap, 
-  Truck, 
-  ShieldCheck, 
-  FileCheck2, 
-  EyeOff, 
-  Smartphone, 
-  Sparkles, 
-  Scale, 
+import {
+  TrendingUp,
+  Zap,
+  Truck,
+  ShieldCheck,
+  FileCheck2,
+  EyeOff,
+  Smartphone,
+  Sparkles,
+  Scale,
   Clock,
   RefreshCw,
   Award
@@ -76,7 +76,7 @@ const reasons = [
     id: 'why-warranty',
     icon: Award,
     title: '6 to 12 Months Refurbished Warranty',
-    desc: 'Every pre-owned certified device sold through Camsik comes with comprehensive warranty coverage, genuine parts verification, and 7-day easy replacement.',
+    desc: 'Every pre-owned certified device sold through oursellers comes with comprehensive warranty coverage, genuine parts verification, and 7-day easy replacement.',
     badge: 'Certified Warranty',
     color: 'bg-cyan-50 text-cyan-600 border-cyan-200',
   },
@@ -90,7 +90,7 @@ const reasons = [
   },
 ];
 
-export default function WhyCamsik() {
+export default function Whyoursellers() {
   return (
     <section id="why-us" className="py-10 lg:py-16 bg-white relative overflow-hidden">
       {/* Subtle background decoration */}
@@ -101,10 +101,10 @@ export default function WhyCamsik() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase tracking-wider mb-2.5">
             <Sparkles size={13} className="text-purple-600" />
-            The Camsik Advantage
+            The oursellers Advantage
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Why Over 2.5 Lakh Customers Trust <span className="text-primary">Camsik</span>
+            Why Over 2.5 Lakh Customers Trust <span className="text-primary">oursellers</span>
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
             Experience the safest, fastest, and most transparent platform to buy, sell, and exchange smartphones, laptops, MacBooks, tablets, and DSLR cameras with zero hassle.

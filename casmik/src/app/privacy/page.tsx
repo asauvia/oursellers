@@ -1,16 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  Lock, 
-  HardDrive, 
-  FileText, 
-  EyeOff, 
-  UserCheck, 
-  ChevronRight, 
-  Building2, 
-  Mail, 
-  Phone, 
+import {
+  ShieldCheck,
+  Lock,
+  HardDrive,
+  FileText,
+  EyeOff,
+  UserCheck,
+  ChevronRight,
+  Building2,
+  Mail,
+  Phone,
   MapPin,
   Clock,
   CheckCircle2,
@@ -20,8 +20,8 @@ import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
 
 export const metadata = {
-  title: 'Privacy Policy & DoD Data Wipe Certification | Camsik ReCommerce',
-  description: 'Learn how Camsik protects your personal data, enforces DoD 5220.22-M and NIST 800-88 military-grade data sanitization on pre-owned devices, and complies with DPDP Act 2023.',
+  title: 'Privacy Policy & DoD Data Wipe Certification | oursellers ReCommerce',
+  description: 'Learn how oursellers protects your personal data, enforces DoD 5220.22-M and NIST 800-88 military-grade data sanitization on pre-owned devices, and complies with DPDP Act 2023.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                At Camsik Electronics Pvt. Ltd., data privacy is not an afterthought—it is the foundation of our ReCommerce ecosystem. We guarantee 100% data sanitization on every sold gadget and rigorous protection of your personal information.
+                At oursellers Electronics Pvt. Ltd., data privacy is not an afterthought—it is the foundation of our ReCommerce ecosystem. We guarantee 100% data sanitization on every sold gadget and rigorous protection of your personal information.
               </p>
             </div>
 
@@ -160,7 +160,7 @@ export default function PrivacyPolicyPage() {
                     <span>Zero Data Sale Pledge</span>
                   </div>
                   <p className="text-slate-400 leading-relaxed">
-                    Camsik never sells, rents, or monetizes customer personal information to advertisers, telemarketers, or external data brokers.
+                    oursellers never sells, rents, or monetizes customer personal information to advertisers, telemarketers, or external data brokers.
                   </p>
                 </div>
               </div>
@@ -175,10 +175,10 @@ export default function PrivacyPolicyPage() {
                   1. Introduction &amp; Corporate Identity
                 </h2>
                 <p className="mb-3">
-                  This Privacy Policy outlines how <strong>Camsik Electronics Pvt. Ltd.</strong> (&quot;Camsik&quot;, &quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), operating via our website <code className="text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded">casmik-one.vercel.app</code> and mobile applications, collects, stores, protects, and sanitizes personal and hardware data when you buy, sell, trade-in, or repair consumer electronics (smartphones, laptops, MacBooks, tablets, DSLR/mirrorless cameras, lenses, and gear).
+                  This Privacy Policy outlines how <strong>oursellers Electronics Pvt. Ltd.</strong> (&quot;oursellers&quot;, &quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), operating via our website <code className="text-purple-300 bg-purple-950/50 px-1.5 py-0.5 rounded">casmik-one.vercel.app</code> and mobile applications, collects, stores, protects, and sanitizes personal and hardware data when you buy, sell, trade-in, or repair consumer electronics (smartphones, laptops, MacBooks, tablets, DSLR/mirrorless cameras, lenses, and gear).
                 </p>
                 <p>
-                  By accessing or utilizing any part of the Camsik platform, you consent to the data practices described herein, compliant with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>, the <strong>Information Technology Act, 2000</strong>, and the <strong>Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011</strong>.
+                  By accessing or utilizing any part of the oursellers platform, you consent to the data practices described herein, compliant with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>, the <strong>Information Technology Act, 2000</strong>, and the <strong>Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011</strong>.
                 </p>
               </section>
 
@@ -240,7 +240,7 @@ export default function PrivacyPolicyPage() {
                   One of the biggest concerns when selling a pre-owned smartphone, laptop, or camera is personal data privacy (photos, messages, banking tokens, saved passwords, family media).
                 </p>
                 <div className="p-4 rounded-xl bg-slate-950/60 border border-emerald-500/20 space-y-2 text-xs">
-                  <p className="font-semibold text-emerald-400">Every device handled by Camsik undergoes certified sanitization:</p>
+                  <p className="font-semibold text-emerald-400">Every device handled by oursellers undergoes certified sanitization:</p>
                   <ul className="list-disc list-inside space-y-1.5 text-slate-300">
                     <li><strong>Factory Grade Multi-Pass Overwrite:</strong> Conforming to U.S. Department of Defense (DoD 5220.22-M) and NIST Special Publication 800-88 Rev. 1 guidelines for media sanitization.</li>
                     <li><strong>Internal Flash &amp; Storage Scrub:</strong> SSDs, eMMC drives, and device flash partitions are securely scrubbed, preventing forensically recoverable remnants.</li>
@@ -302,7 +302,7 @@ export default function PrivacyPolicyPage() {
                   6. Security Infrastructure &amp; Encryption
                 </h2>
                 <p>
-                  Camsik implements multi-tier enterprise defenses to ensure the confidentiality, integrity, and availability of all data:
+                  oursellers implements multi-tier enterprise defenses to ensure the confidentiality, integrity, and availability of all data:
                 </p>
                 <ul className="list-disc list-inside space-y-1.5 text-xs text-slate-300">
                   <li><strong>Data in Transit:</strong> 256-bit SSL/TLS 1.3 cryptographic protocols protect all data transmitted between your browser/app and our servers.</li>
@@ -349,14 +349,14 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2.5">
                   <p className="font-bold text-white text-sm">Grievance &amp; Compliance Cell</p>
-                  <p className="text-slate-400">Camsik Electronics Pvt. Ltd.</p>
+                  <p className="text-slate-400">oursellers Electronics Pvt. Ltd.</p>
                   <div className="flex items-center gap-2 text-slate-300">
                     <MapPin size={14} className="text-purple-400 flex-shrink-0" />
                     <span>A-315, Shanti Shopping Center, Near Mira Road Station, Mumbai, Maharashtra - 401107, India</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Mail size={14} className="text-purple-400 flex-shrink-0" />
-                    <a href="mailto:sellatcamsik@gmail.com" className="text-purple-300 hover:underline">sellatcamsik@gmail.com</a>
+                    <a href="mailto:sellatoursellers@gmail.com" className="text-purple-300 hover:underline">sellatoursellers@gmail.com</a>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Phone size={14} className="text-purple-400 flex-shrink-0" />

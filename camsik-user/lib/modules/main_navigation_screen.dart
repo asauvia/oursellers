@@ -69,8 +69,9 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
   Future<void> _refreshOrders() async {
     if (widget.userProfile.phone.isNotEmpty) {
       try {
-        final fetchedOrders =
-            await ApiService.fetchOrders(phone: widget.userProfile.phone);
+        final fetchedOrders = await ApiService.fetchOrders(
+          phone: widget.userProfile.phone,
+        );
         if (mounted && fetchedOrders.isNotEmpty) {
           setState(() {
             _orders.clear();
@@ -201,26 +202,27 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
                     height: 38,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [
-                          Color(0xFF059669),
-                          Color(0xFF10B981),
-                        ],
+                        colors: [Color(0xFF059669), Color(0xFF10B981)],
                         begin: Alignment.bottomLeft,
                         end: Alignment.topRight,
                       ),
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color:
-                              const Color(0xFF059669).withValues(alpha: 0.35),
+                          color: const Color(
+                            0xFF059669,
+                          ).withValues(alpha: 0.35),
                           blurRadius: 10,
                           offset: const Offset(0, 3),
                         ),
                       ],
                     ),
                     child: const Center(
-                      child:
-                          Icon(Icons.camera_alt_rounded, color: Colors.white, size: 20),
+                      child: Icon(
+                        Icons.camera_alt_rounded,
+                        color: Colors.white,
+                        size: 20,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -256,11 +258,21 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
                           ),
                           const SizedBox(width: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 5,
+                              vertical: 1.5,
+                            ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10B981).withValues(alpha: 0.2),
+                              color: const Color(
+                                0xFF10B981,
+                              ).withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(5),
-                              border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.4), width: 0.6),
+                              border: Border.all(
+                                color: const Color(
+                                  0xFF10B981,
+                                ).withValues(alpha: 0.4),
+                                width: 0.6,
+                              ),
                             ),
                             child: const Text(
                               'LIVE',
@@ -278,20 +290,31 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
                         onTap: _openLocationPicker,
                         borderRadius: BorderRadius.circular(12),
                         child: Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.place_rounded,
-                                color: Color(0xFF34D399), size: 12),
+                            const Icon(
+                              Icons.place_rounded,
+                              color: Color(0xFF34D399),
+                              size: 12,
+                            ),
                             const SizedBox(width: 3),
-                            Text(
-                              '$_selectedArea, $_selectedCity',
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
+                            Flexible(
+                              child: Text(
+                                '$_selectedArea, $_selectedCity',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
-                            const Icon(Icons.keyboard_arrow_down_rounded,
-                                color: Colors.white70, size: 16),
+                            const Icon(
+                              Icons.keyboard_arrow_down_rounded,
+                              color: Colors.white70,
+                              size: 16,
+                            ),
                           ],
                         ),
                       ),
@@ -302,8 +325,11 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
             ),
             actions: [
               IconButton(
-                icon: const Icon(Icons.location_on_outlined,
-                    color: Colors.white70, size: 22),
+                icon: const Icon(
+                  Icons.location_on_outlined,
+                  color: Colors.white70,
+                  size: 22,
+                ),
                 tooltip: 'Select Location',
                 onPressed: _openLocationPicker,
               ),
@@ -312,8 +338,11 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
                 clipBehavior: Clip.none,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.notifications_none_rounded,
-                        color: Colors.white70, size: 22),
+                    icon: const Icon(
+                      Icons.notifications_none_rounded,
+                      color: Colors.white70,
+                      size: 22,
+                    ),
                     tooltip: 'Notifications',
                     onPressed: _showNotificationsDialog,
                   ),
@@ -328,7 +357,10 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
                         right: 8,
                         child: IgnorePointer(
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1.5),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 1.5,
+                            ),
                             constraints: const BoxConstraints(
                               minWidth: 16,
                               minHeight: 16,
@@ -409,7 +441,7 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: CamsikBottomBar(
+      bottomNavigationBar: oursellersBottomBar(
         selectedIndex: _currentIndex,
         onItemSelected: (idx) {
           setState(() => _currentIndex = idx);

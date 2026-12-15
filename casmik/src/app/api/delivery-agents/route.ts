@@ -198,7 +198,7 @@ export async function POST(request: Request) {
       id: `agent-${Date.now().toString().slice(-6)}`,
       name,
       phone,
-      email: body.email || `${phone.replace(/\D/g, '').slice(-10)}@camsik.in`,
+      email: body.email || `${phone.replace(/\D/g, '').slice(-10)}@oursellers.in`,
       password,
       city: body.city || 'Delhi NCR',
       pinCodes: Array.isArray(body.pinCodes)

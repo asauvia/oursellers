@@ -2,12 +2,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../widgets/camsik_smart_image.dart';
 
-class CamsikFullWidthBannerCarousel extends StatefulWidget {
+class oursellersFullWidthBannerCarousel extends StatefulWidget {
   final List<Map<String, dynamic>> banners;
   final Function(String) onBannerTap;
   final VoidCallback? onBrowseDeals;
 
-  const CamsikFullWidthBannerCarousel({
+  const oursellersFullWidthBannerCarousel({
     super.key,
     required this.banners,
     required this.onBannerTap,
@@ -15,10 +15,12 @@ class CamsikFullWidthBannerCarousel extends StatefulWidget {
   });
 
   @override
-  State<CamsikFullWidthBannerCarousel> createState() => _CamsikFullWidthBannerCarouselState();
+  State<oursellersFullWidthBannerCarousel> createState() =>
+      _oursellersFullWidthBannerCarouselState();
 }
 
-class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCarousel> {
+class _oursellersFullWidthBannerCarouselState
+    extends State<oursellersFullWidthBannerCarousel> {
   late final PageController _pageController;
   int _virtualPage = 1000;
   Timer? _timer;
@@ -28,6 +30,14 @@ class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCar
     super.initState();
     _pageController = PageController(initialPage: _virtualPage);
     _startAutoScroll();
+  }
+
+  @override
+  void didUpdateWidget(covariant oursellersFullWidthBannerCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.banners.length != widget.banners.length) {
+      _startAutoScroll();
+    }
   }
 
   void _startAutoScroll() {
@@ -83,12 +93,17 @@ class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCar
         itemBuilder: (ctx, index) {
           final banner = widget.banners[index % actualCount];
           final catId = banner['categoryFilter'] as String? ?? 'cat-dslr';
-          final badge = banner['badge'] as String? ?? 'SELL • BUY • EXCHANGE • RENT';
-          final titlePrefix = banner['titlePrefix'] as String? ?? 'More Value\nfor ';
+          final badge =
+              banner['badge'] as String? ?? 'SELL • BUY • EXCHANGE • RENT';
+          final titlePrefix =
+              banner['titlePrefix'] as String? ?? 'More Value\nfor ';
           final titleHighlight = banner['titleHighlight'] as String? ?? 'Your';
           final titleSuffix = banner['titleSuffix'] as String? ?? ' Gear';
-          final desc = banner['description'] as String? ?? 'Trusted by 3,20,000+ sellers across India';
-          final image = banner['image'] as String? ?? 'assets/images/categories/dslr.png';
+          final desc =
+              banner['description'] as String? ??
+              'Trusted by 3,20,000+ sellers across India';
+          final image =
+              banner['image'] as String? ?? 'assets/images/categories/dslr.png';
 
           final cleanTagline = badge
               .replaceAll('📱', '')
@@ -100,7 +115,9 @@ class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCar
               .trim();
 
           return _buildHeroSlide(
-            tagline: cleanTagline.isNotEmpty ? cleanTagline : 'SELL • BUY • EXCHANGE • RENT',
+            tagline: cleanTagline.isNotEmpty
+                ? cleanTagline
+                : 'SELL • BUY • EXCHANGE • RENT',
             titlePrefix: titlePrefix,
             titleHighlight: titleHighlight,
             titleSuffix: titleSuffix,
@@ -246,7 +263,10 @@ class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCar
                           onTap: () => widget.onBannerTap(catId),
                           borderRadius: BorderRadius.circular(20),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7.5),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 7.5,
+                            ),
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
                                 colors: [Color(0xFF059669), Color(0xFF10B981)],
@@ -256,7 +276,9 @@ class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCar
                               borderRadius: BorderRadius.circular(20),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFF10B981).withValues(alpha: 0.35),
+                                  color: const Color(
+                                    0xFF10B981,
+                                  ).withValues(alpha: 0.35),
                                   blurRadius: 8,
                                   offset: const Offset(0, 3),
                                 ),
@@ -275,7 +297,11 @@ class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCar
                                   ),
                                 ),
                                 SizedBox(width: 4),
-                                Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 13),
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  color: Colors.white,
+                                  size: 13,
+                                ),
                               ],
                             ),
                           ),
@@ -283,14 +309,22 @@ class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCar
 
                         // Button 2: Browse Deals
                         InkWell(
-                          onTap: widget.onBrowseDeals ?? () => widget.onBannerTap(catId),
+                          onTap:
+                              widget.onBrowseDeals ??
+                              () => widget.onBannerTap(catId),
                           borderRadius: BorderRadius.circular(20),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7.5),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 13,
+                              vertical: 7.5,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFF0F172A),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: Colors.white.withValues(alpha: 0.2), width: 1),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.2),
+                                width: 1,
+                              ),
                             ),
                             child: const Text(
                               'Browse Deals',
@@ -316,7 +350,7 @@ class _CamsikFullWidthBannerCarouselState extends State<CamsikFullWidthBannerCar
                 child: SizedBox(
                   height: 140,
                   child: Center(
-                    child: CamsikSmartImage(
+                    child: oursellersSmartImage(
                       image: image,
                       fit: BoxFit.contain,
                       iconSize: 55,

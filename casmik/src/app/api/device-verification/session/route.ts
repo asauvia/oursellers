@@ -33,7 +33,7 @@ export async function POST(request: Request) {
 
     // App handoff link and web verification session URL
     const webVerificationUrl = `${origin}/verify-device/${session.sessionId}`;
-    const appDeepLink = `camsik://verify-device/session/${session.sessionId}?token=${session.token}`;
+    const appDeepLink = `oursellers://verify-device/session/${session.sessionId}?token=${session.token}`;
 
     return NextResponse.json({
       success: true,

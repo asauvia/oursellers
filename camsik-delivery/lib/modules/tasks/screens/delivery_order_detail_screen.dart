@@ -65,6 +65,7 @@ class _DeliveryOrderDetailScreenState extends State<DeliveryOrderDetailScreen> {
       status: 'pickup_scheduled',
       pickupDate: 'Today',
     );
+    if (!mounted) return;
     setState(() => _isEnRouteUpdating = false);
 
     if (success) {

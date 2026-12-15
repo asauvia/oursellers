@@ -34,7 +34,7 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed === 'object') return parsed;
         }
-      } catch {}
+      } catch { }
     }
     return null;
   };
@@ -81,7 +81,7 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
           if (Array.isArray(pList) && isMounted) {
             setPartnerOrderCount(pList.length);
           }
-        } catch {}
+        } catch { }
       }
 
       try {
@@ -93,7 +93,7 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
             setPartnerSupportCount(activeTickets.length);
           }
         }
-      } catch {}
+      } catch { }
     };
 
     updatePartnerMetrics();
@@ -145,11 +145,11 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
     <>
       <div className={`flex items-center h-16 border-b border-gray-100 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
         <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-black text-sm">C</span>
+          <span className="text-white font-black text-sm">R</span>
         </div>
         {!collapsed && (
           <div>
-            <p className="font-black text-gray-900 text-sm leading-none">CAMSIK</p>
+            <p className="font-black text-gray-900 text-sm leading-none">oursellers</p>
             <p className="text-xs text-gray-400 leading-none mt-0.5">Partner Portal</p>
           </div>
         )}
@@ -204,12 +204,12 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
   );
 
   return (
-    <div className="flex h-screen bg-[#f8f9fb] overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#F4F7FB] overflow-hidden font-sans">
       {/* Desktop sidebar */}
-      <aside className={`relative flex-shrink-0 bg-white border-r border-gray-100 flex flex-col transition-all duration-300 hidden md:flex ${collapsed ? 'w-16' : 'w-56'}`}>
+      <aside className={`relative flex-shrink-0 bg-white border-r border-slate-200/80 flex flex-col transition-all duration-300 hidden md:flex ${collapsed ? 'w-16' : 'w-56'}`}>
         <SidebarContent />
         <button onClick={() => setCollapsed(c => !c)}
-          className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-500 hover:text-gray-800 z-10">
+          className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-500 hover:text-slate-900 z-10">
           {collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}
         </button>
       </aside>
@@ -230,14 +230,14 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
           <div className="flex-1">
             <h2 className="text-base font-bold text-gray-900 capitalize">
               {activeSection === 'profile' ? 'My Store Profile' :
-               activeSection === 'dashboard' ? 'Store Dashboard' :
-               activeSection === 'orders' ? 'Orders Management' :
-               activeSection === 'inspection' ? 'Device Inspection Hub' :
-               activeSection === 'payouts' ? 'Wallet & Payouts' :
-               activeSection === 'customers' ? 'Store Customers' :
-               activeSection === 'reports' ? 'Performance Reports' :
-               activeSection === 'support' ? 'Support Tickets' :
-               activeSection === 'settings' ? 'Store Settings' : activeSection}
+                activeSection === 'dashboard' ? 'Store Dashboard' :
+                  activeSection === 'orders' ? 'Orders Management' :
+                    activeSection === 'inspection' ? 'Device Inspection Hub' :
+                      activeSection === 'payouts' ? 'Wallet & Payouts' :
+                        activeSection === 'customers' ? 'Store Customers' :
+                          activeSection === 'reports' ? 'Performance Reports' :
+                            activeSection === 'support' ? 'Support Tickets' :
+                              activeSection === 'settings' ? 'Store Settings' : activeSection}
             </h2>
           </div>
           <div className="flex items-center gap-3">
@@ -246,7 +246,7 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
               onNavigateSection={(section) => onSectionChange(section as PartnerSection)}
               onNavigateToOrder={() => onSectionChange('orders')}
             />
-            
+
             <div className="flex items-center gap-2 bg-gray-50 rounded-xl px-3 py-1.5 border border-gray-100">
               <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold">
                 {initialLetter}

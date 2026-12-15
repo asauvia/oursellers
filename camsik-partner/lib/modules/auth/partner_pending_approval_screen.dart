@@ -10,16 +10,15 @@ import '../../models/partner_models.dart';
 class PartnerPendingApprovalScreen extends StatefulWidget {
   final Map<String, dynamic> partnerData;
 
-  const PartnerPendingApprovalScreen({
-    super.key,
-    this.partnerData = const {},
-  });
+  const PartnerPendingApprovalScreen({super.key, this.partnerData = const {}});
 
   @override
-  State<PartnerPendingApprovalScreen> createState() => _PartnerPendingApprovalScreenState();
+  State<PartnerPendingApprovalScreen> createState() =>
+      _PartnerPendingApprovalScreenState();
 }
 
-class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScreen> {
+class _PartnerPendingApprovalScreenState
+    extends State<PartnerPendingApprovalScreen> {
   bool _isChecking = false;
 
   Future<void> _checkApprovalStatus() async {
@@ -50,7 +49,9 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
           );
 
           if (matched != null && matched['status'] == 'active') {
-            final partnerUser = PartnerUser.fromJson(Map<String, dynamic>.from(matched));
+            final partnerUser = PartnerUser.fromJson(
+              Map<String, dynamic>.from(matched),
+            );
             await SessionService.saveSession(partnerUser);
 
             if (!mounted) return;
@@ -62,14 +63,15 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                 ),
                 backgroundColor: AppColors.success,
                 behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             );
 
-            Navigator.of(context).pushNamedAndRemoveUntil(
-              AppRoutes.mainNav,
-              (route) => false,
-            );
+            Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(AppRoutes.mainNav, (route) => false);
             return;
           }
         }
@@ -84,7 +86,9 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
           ),
           backgroundColor: const Color(0xFFF59E0B),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     } catch (_) {
@@ -97,7 +101,9 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
           ),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     } finally {
@@ -108,7 +114,8 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
   @override
   Widget build(BuildContext context) {
     final id = widget.partnerData['id']?.toString() ?? 'partner-pending';
-    final storeName = widget.partnerData['storeName']?.toString() ?? 'Partner Store';
+    final storeName =
+        widget.partnerData['storeName']?.toString() ?? 'Partner Store';
     final name = widget.partnerData['name']?.toString() ?? 'Partner';
     final phone = widget.partnerData['phone']?.toString() ?? '';
     final email = widget.partnerData['email']?.toString() ?? '';
@@ -162,7 +169,10 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 480),
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 5.5.w, vertical: 3.5.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 5.5.w,
+                      vertical: 3.5.h,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF131A29),
                       borderRadius: BorderRadius.circular(28),
@@ -171,7 +181,9 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
+                          color: const Color(
+                            0xFFF59E0B,
+                          ).withValues(alpha: 0.12),
                           blurRadius: 30,
                           offset: const Offset(0, 10),
                         ),
@@ -185,10 +197,14 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                           width: 74,
                           height: 74,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                            color: const Color(
+                              0xFFF59E0B,
+                            ).withValues(alpha: 0.15),
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFF59E0B).withValues(alpha: 0.45),
+                              color: const Color(
+                                0xFFF59E0B,
+                              ).withValues(alpha: 0.45),
                             ),
                           ),
                           child: const Icon(
@@ -200,12 +216,19 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                         SizedBox(height: 2.h),
 
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 5,
+                          ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                            color: const Color(
+                              0xFFF59E0B,
+                            ).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: const Color(0xFFF59E0B).withValues(alpha: 0.35),
+                              color: const Color(
+                                0xFFF59E0B,
+                              ).withValues(alpha: 0.35),
                             ),
                           ),
                           child: Text(
@@ -231,7 +254,7 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                         SizedBox(height: 1.h),
 
                         Text(
-                          'Hello $name, your partner registration for "$storeName" has been submitted. Camsik Super Admin is currently reviewing your store documents.',
+                          'Hello $name, your partner registration for "$storeName" has been submitted. oursellers Super Admin is currently reviewing your store documents.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: const Color(0xFF94A3B8),
@@ -243,11 +266,16 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
 
                         // Partner details summary card
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.8.h),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 4.w,
+                            vertical: 1.8.h,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.03),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.06),
+                            ),
                           ),
                           child: Column(
                             children: [
@@ -257,11 +285,17 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                               const Divider(color: Colors.white12, height: 16),
                               if (phone.isNotEmpty) ...[
                                 _buildDetailRow('Phone', phone),
-                                const Divider(color: Colors.white12, height: 16),
+                                const Divider(
+                                  color: Colors.white12,
+                                  height: 16,
+                                ),
                               ],
                               if (email.isNotEmpty) ...[
                                 _buildDetailRow('Email', email),
-                                const Divider(color: Colors.white12, height: 16),
+                                const Divider(
+                                  color: Colors.white12,
+                                  height: 16,
+                                ),
                               ],
                               _buildDetailRow('Location', '$city, $state'),
                             ],
@@ -275,12 +309,18 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                           decoration: BoxDecoration(
                             color: Colors.blue.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: Colors.blue.withValues(alpha: 0.2)),
+                            border: Border.all(
+                              color: Colors.blue.withValues(alpha: 0.2),
+                            ),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(Icons.info_outline_rounded, color: Color(0xFF60A5FA), size: 18),
+                              const Icon(
+                                Icons.info_outline_rounded,
+                                color: Color(0xFF60A5FA),
+                                size: 18,
+                              ),
                               SizedBox(width: 2.5.w),
                               Expanded(
                                 child: Text(
@@ -306,12 +346,16 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                                   height: 18,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.white,
+                                    ),
                                   ),
                                 )
                               : const Icon(Icons.refresh_rounded, size: 20),
                           label: Text(
-                            _isChecking ? 'Checking Status...' : 'Refresh Status',
+                            _isChecking
+                                ? 'Checking Status...'
+                                : 'Refresh Status',
                             style: TextStyle(
                               fontSize: 15.sp,
                               fontWeight: FontWeight.bold,
@@ -338,7 +382,9 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
                           },
                           style: OutlinedButton.styleFrom(
                             foregroundColor: const Color(0xFF94A3B8),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+                            side: BorderSide(
+                              color: Colors.white.withValues(alpha: 0.12),
+                            ),
                             minimumSize: const Size.fromHeight(46),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14),
@@ -374,7 +420,11 @@ class _PartnerPendingApprovalScreenState extends State<PartnerPendingApprovalScr
         ),
         Text(
           value,
-          style: TextStyle(color: Colors.white, fontSize: 14.5.sp, fontWeight: FontWeight.w600),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 14.5.sp,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ],
     );

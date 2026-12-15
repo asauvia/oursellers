@@ -1,14 +1,14 @@
 'use client';
 import React, { useState, useMemo } from 'react';
-import { 
-  ChevronDown, 
-  HelpCircle, 
-  Sparkles, 
-  PhoneCall, 
-  Search, 
-  X, 
-  MessageCircle, 
-  Smartphone, 
+import {
+  ChevronDown,
+  HelpCircle,
+  Sparkles,
+  PhoneCall,
+  Search,
+  X,
+  MessageCircle,
+  Smartphone,
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
@@ -32,14 +32,14 @@ const faqs: FAQ[] = [
     id: 'faq-1',
     category: 'Selling & Valuation',
     badge: 'AI Valuation Engine',
-    question: 'How is the resale price of my phone, laptop, or camera calculated on Camsik?',
+    question: 'How is the resale price of my phone, laptop, or camera calculated on oursellers?',
     answer: 'Our proprietary pricing algorithm analyzes live secondary market demand across India, processor/sensor generation, physical cosmetics, battery cycle health, display condition (OLED burn-in, scratches), camera sensor health, and included original accessories to calculate the highest guaranteed payout.',
   },
   {
     id: 'faq-2',
     category: 'Selling & Valuation',
     badge: 'KYC & Paperwork',
-    question: 'Do I need the original box and bill to sell my device on Camsik?',
+    question: 'Do I need the original box and bill to sell my device on oursellers?',
     answer: 'No! An original bill and retail packaging are not mandatory. Having them adds a small value bonus, but you can sell your smartphone, MacBook, tablet, or camera with just a valid government photo ID (Aadhaar Card, Driving License, or Passport) for legal KYC compliance.',
   },
   {
@@ -54,7 +54,7 @@ const faqs: FAQ[] = [
     category: 'Buying Refurbished',
     badge: 'Warranty & Returns',
     question: 'What warranty and return policy do I get when buying refurbished tech?',
-    answer: 'All certified refurbished devices purchased from Camsik come with a 6 to 12 months comprehensive warranty covering manufacturing and hardware defects, along with a 7-day hassle-free replacement guarantee if the device fails to meet expectations.',
+    answer: 'All certified refurbished devices purchased from oursellers come with a 6 to 12 months comprehensive warranty covering manufacturing and hardware defects, along with a 7-day hassle-free replacement guarantee if the device fails to meet expectations.',
   },
   {
     id: 'faq-5',
@@ -68,7 +68,7 @@ const faqs: FAQ[] = [
     category: 'Exchange & Upgrade',
     badge: 'Cashback Balance',
     question: 'What happens if my old gadget is worth more than the device I want to buy?',
-    answer: 'If your trade-in valuation exceeds the cost of your selected upgrade, Camsik pays YOU the remaining balance! The technician immediately transfers the surplus cash to your UPI or bank account right at your doorstep.',
+    answer: 'If your trade-in valuation exceeds the cost of your selected upgrade, oursellers pays YOU the remaining balance! The technician immediately transfers the surplus cash to your UPI or bank account right at your doorstep.',
   },
   {
     id: 'faq-7',
@@ -89,7 +89,7 @@ const faqs: FAQ[] = [
     category: 'Selling & Valuation',
     badge: '7-Day Price Lock',
     question: 'How long is my online price quote valid?',
-    answer: 'Once you generate a quote on Camsik, your price is locked for 7 days. You have complete flexibility to schedule your free doorstep pickup at any convenient slot within that period without worrying about market price fluctuations.',
+    answer: 'Once you generate a quote on oursellers, your price is locked for 7 days. You have complete flexibility to schedule your free doorstep pickup at any convenient slot within that period without worrying about market price fluctuations.',
   },
   {
     id: 'faq-10',
@@ -110,7 +110,7 @@ const categories = [
 
 type CategoryTab = typeof categories[number];
 
-export default function CamsikFaqSection() {
+export default function oursellersFaqSection() {
   const [openIds, setOpenIds] = useState<Set<string>>(new Set(['faq-1', 'faq-3', 'faq-5']));
   const [activeCategory, setActiveCategory] = useState<CategoryTab>('All Questions');
   const [searchQuery, setSearchQuery] = useState('');
@@ -143,7 +143,7 @@ export default function CamsikFaqSection() {
   return (
     <section id="faq" className="py-10 lg:py-16 bg-slate-50 border-t border-slate-200/80 w-full overflow-hidden">
       <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-200/80 text-slate-800 text-xs font-bold uppercase tracking-wider mb-2.5">
@@ -154,7 +154,7 @@ export default function CamsikFaqSection() {
             Frequently Asked Questions
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
-            Everything you need to know about selling, buying refurbished tech, or exchanging devices safely on Camsik.
+            Everything you need to know about selling, buying refurbished tech, or exchanging devices safely on oursellers.
           </p>
         </div>
 
@@ -168,11 +168,10 @@ export default function CamsikFaqSection() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all duration-200 ${
-                    isActive
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all duration-200 ${isActive
                       ? 'bg-slate-900 text-white shadow-md'
                       : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-sm'
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -210,11 +209,10 @@ export default function CamsikFaqSection() {
               return (
                 <div
                   key={faq.id}
-                  className={`w-full rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isOpen
+                  className={`w-full rounded-2xl border transition-all duration-200 overflow-hidden ${isOpen
                       ? 'bg-white border-purple-200 shadow-md'
                       : 'bg-white/80 hover:bg-white border-slate-200/80 shadow-sm'
-                  }`}
+                    }`}
                 >
                   <button
                     onClick={() => toggleAccordion(faq.id)}

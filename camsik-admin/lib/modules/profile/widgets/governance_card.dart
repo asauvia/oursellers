@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/constants/api_constants.dart';
 import '../../../core/constants/app_colors.dart';
 
 class GovernanceCard extends StatelessWidget {
@@ -50,7 +51,7 @@ class GovernanceCard extends StatelessWidget {
           InkWell(
             borderRadius: BorderRadius.circular(12),
             onTap: () async {
-              final url = Uri.parse('https://casmik-one.vercel.app/admin/privacy');
+              final url = Uri.parse('${ApiConstants.serverUrl}/admin/privacy');
               try {
                 await launchUrl(url, mode: LaunchMode.externalApplication);
               } catch (_) {}

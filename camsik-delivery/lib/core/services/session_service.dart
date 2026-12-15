@@ -4,7 +4,7 @@ import '../../models/delivery_models.dart';
 import '../constants/app_keys.dart';
 
 class SessionService {
-  static const String _keyDeliverySession = 'camsik_delivery_session';
+  static const String _keyDeliverySession = 'oursellers_delivery_session';
   static DeliveryAgentUser? _currentUser;
 
   static DeliveryAgentUser? get currentUser => _currentUser;
@@ -21,7 +21,11 @@ class SessionService {
     }
   }
 
-  static Future<void> saveSession(DeliveryAgentUser user, {String? token, String? refreshToken}) async {
+  static Future<void> saveSession(
+    DeliveryAgentUser user, {
+    String? token,
+    String? refreshToken,
+  }) async {
     _currentUser = user;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyDeliverySession, jsonEncode(user.toJson()));

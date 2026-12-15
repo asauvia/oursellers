@@ -6,8 +6,8 @@ import CustomerFooter from '@/components/CustomerFooter';
 import CamsikFaqSection from '@/app/components/CamsikFaqSection';
 
 export const metadata = {
-  title: 'Frequently Asked Questions (FAQ) — Camsik Device ReCommerce & Warranty',
-  description: 'Find answers to common questions about selling your smartphone, MacBook, laptop, tablet, or DSLR camera, 45-point inspection, refurbished warranty, and doorstep payouts on Camsik.',
+  title: 'Frequently Asked Questions (FAQ) — oursellers Device ReCommerce & Warranty',
+  description: 'Find answers to common questions about selling your smartphone, MacBook, laptop, tablet, or DSLR camera, 45-point inspection, refurbished warranty, and doorstep payouts on oursellers.',
 };
 
 export default function FaqPage() {
@@ -68,7 +68,7 @@ export default function FaqPage() {
               </a>
 
               <a
-                href="https://wa.me/918976000010?text=Hi%20Camsik%20team,%20I%20have%20a%20question%20about%20my%20device"
+                href="https://wa.me/918976000010?text=Hi%20oursellers%20team,%20I%20have%20a%20question%20about%20my%20device"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/25 transition-all btn-press"

@@ -78,16 +78,28 @@ class _SellBrandStepState extends State<SellBrandStep> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFF059669).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.4), width: 0.8),
+                          border: Border.all(
+                            color: const Color(
+                              0xFF059669,
+                            ).withValues(alpha: 0.4),
+                            width: 0.8,
+                          ),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.verified_outlined, size: 12, color: Color(0xFF34D399)),
+                            Icon(
+                              Icons.verified_outlined,
+                              size: 12,
+                              color: Color(0xFF34D399),
+                            ),
                             SizedBox(width: 4),
                             Text(
                               'AUTHENTIC BRAND VALUATION',
@@ -129,9 +141,15 @@ class _SellBrandStepState extends State<SellBrandStep> {
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.08),
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.15),
+                    ),
                   ),
-                  child: const Icon(Icons.stars_rounded, color: Color(0xFF34D399), size: 24),
+                  child: const Icon(
+                    Icons.stars_rounded,
+                    color: Color(0xFF34D399),
+                    size: 24,
+                  ),
                 ),
               ],
             ),
@@ -156,14 +174,29 @@ class _SellBrandStepState extends State<SellBrandStep> {
             child: TextField(
               controller: _searchController,
               onChanged: (val) => setState(() => _searchQuery = val),
-              style: const TextStyle(fontSize: 13, color: Color(0xFF0F172A), fontWeight: FontWeight.w600),
+              style: const TextStyle(
+                fontSize: 13,
+                color: Color(0xFF0F172A),
+                fontWeight: FontWeight.w600,
+              ),
               decoration: InputDecoration(
                 hintText: 'Search brand (e.g. Apple, Sony, Canon, Samsung)...',
-                hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
-                prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF64748B)),
+                hintStyle: const TextStyle(
+                  color: Color(0xFF94A3B8),
+                  fontSize: 12,
+                ),
+                prefixIcon: const Icon(
+                  Icons.search_rounded,
+                  size: 20,
+                  color: Color(0xFF64748B),
+                ),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(Icons.close_rounded, size: 16, color: Color(0xFF94A3B8)),
+                        icon: const Icon(
+                          Icons.close_rounded,
+                          size: 16,
+                          color: Color(0xFF94A3B8),
+                        ),
                         onPressed: () {
                           _searchController.clear();
                           setState(() => _searchQuery = '');
@@ -171,7 +204,10 @@ class _SellBrandStepState extends State<SellBrandStep> {
                       )
                     : null,
                 border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
               ),
             ),
           ),
@@ -193,7 +229,11 @@ class _SellBrandStepState extends State<SellBrandStep> {
               if (_searchQuery.isNotEmpty)
                 Text(
                   'Filtered by "$_searchQuery"',
-                  style: const TextStyle(fontSize: 11, color: Color(0xFF059669), fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF059669),
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
             ],
           ),
@@ -219,11 +259,19 @@ class _SellBrandStepState extends State<SellBrandStep> {
               ),
               child: Column(
                 children: [
-                  const Icon(Icons.search_off_rounded, size: 40, color: Color(0xFF94A3B8)),
+                  const Icon(
+                    Icons.search_off_rounded,
+                    size: 40,
+                    color: Color(0xFF94A3B8),
+                  ),
                   const SizedBox(height: 10),
                   Text(
                     'No brands found for "$_searchQuery"',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF1E293B)),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                      color: Color(0xFF1E293B),
+                    ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
@@ -261,7 +309,10 @@ class _SellBrandStepState extends State<SellBrandStep> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
+                        border: Border.all(
+                          color: const Color(0xFFE2E8F0),
+                          width: 1.2,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.025),
@@ -281,10 +332,12 @@ class _SellBrandStepState extends State<SellBrandStep> {
                             decoration: BoxDecoration(
                               color: const Color(0xFFF8FAFC),
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: const Color(0xFFF1F5F9)),
+                              border: Border.all(
+                                color: const Color(0xFFF1F5F9),
+                              ),
                             ),
                             child: logo.isNotEmpty
-                                ? CamsikSmartImage(
+                                ? oursellersSmartImage(
                                     image: logo,
                                     fit: BoxFit.contain,
                                     iconSize: 26,
@@ -292,7 +345,9 @@ class _SellBrandStepState extends State<SellBrandStep> {
                                   )
                                 : Center(
                                     child: Text(
-                                      name.isNotEmpty ? name[0].toUpperCase() : 'B',
+                                      name.isNotEmpty
+                                          ? name[0].toUpperCase()
+                                          : 'B',
                                       style: const TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.w900,
@@ -318,11 +373,17 @@ class _SellBrandStepState extends State<SellBrandStep> {
 
                           // Model count tag
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFECFDF5),
                               borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: const Color(0xFFA7F3D0), width: 0.8),
+                              border: Border.all(
+                                color: const Color(0xFFA7F3D0),
+                                width: 0.8,
+                              ),
                             ),
                             child: Text(
                               modelCount != null && modelCount > 0

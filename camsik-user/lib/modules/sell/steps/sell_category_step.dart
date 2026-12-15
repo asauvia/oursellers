@@ -88,16 +88,28 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFF059669).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.4), width: 0.8),
+                          border: Border.all(
+                            color: const Color(
+                              0xFF059669,
+                            ).withValues(alpha: 0.4),
+                            width: 0.8,
+                          ),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.bolt_rounded, size: 12, color: Color(0xFF34D399)),
+                            Icon(
+                              Icons.bolt_rounded,
+                              size: 12,
+                              color: Color(0xFF34D399),
+                            ),
                             SizedBox(width: 3),
                             Text(
                               'AI INSTANT QUOTE',
@@ -139,9 +151,15 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.08),
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.15),
+                    ),
                   ),
-                  child: const Icon(Icons.currency_rupee_rounded, color: Color(0xFF34D399), size: 24),
+                  child: const Icon(
+                    Icons.currency_rupee_rounded,
+                    color: Color(0xFF34D399),
+                    size: 24,
+                  ),
                 ),
               ],
             ),
@@ -156,24 +174,44 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
               color: const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: _searchQuery.isNotEmpty ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+                color: _searchQuery.isNotEmpty
+                    ? const Color(0xFF059669)
+                    : const Color(0xFFE2E8F0),
                 width: 1,
               ),
             ),
             child: TextField(
               controller: _searchController,
               onChanged: (val) => setState(() => _searchQuery = val),
-              style: const TextStyle(fontSize: 12.5, color: Color(0xFF0F172A), fontWeight: FontWeight.w500),
+              style: const TextStyle(
+                fontSize: 12.5,
+                color: Color(0xFF0F172A),
+                fontWeight: FontWeight.w500,
+              ),
               decoration: InputDecoration(
                 isDense: true,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 11,
+                ),
                 border: InputBorder.none,
                 hintText: 'Search category (e.g. DSLR, Smartphone, Laptop)...',
-                hintStyle: const TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8)),
-                prefixIcon: const Icon(Icons.search_rounded, size: 18, color: Color(0xFF64748B)),
+                hintStyle: const TextStyle(
+                  fontSize: 11.5,
+                  color: Color(0xFF94A3B8),
+                ),
+                prefixIcon: const Icon(
+                  Icons.search_rounded,
+                  size: 18,
+                  color: Color(0xFF64748B),
+                ),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(Icons.cancel_rounded, size: 16, color: Color(0xFF94A3B8)),
+                        icon: const Icon(
+                          Icons.cancel_rounded,
+                          size: 16,
+                          color: Color(0xFF94A3B8),
+                        ),
                         onPressed: () {
                           _searchController.clear();
                           setState(() => _searchQuery = '');
@@ -231,21 +269,38 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
               ),
               child: Column(
                 children: [
-                  const Icon(Icons.search_off_rounded, size: 36, color: Color(0xFF94A3B8)),
+                  const Icon(
+                    Icons.search_off_rounded,
+                    size: 36,
+                    color: Color(0xFF94A3B8),
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     'No category matching "$_searchQuery"',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF0F172A)),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                      color: Color(0xFF0F172A),
+                    ),
                   ),
                   const SizedBox(height: 4),
-                  const Text('Please try searching another term', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                  const Text(
+                    'Please try searching another term',
+                    style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                  ),
                   const SizedBox(height: 10),
                   TextButton(
                     onPressed: () {
                       _searchController.clear();
                       setState(() => _searchQuery = '');
                     },
-                    child: const Text('View All Categories', style: TextStyle(color: Color(0xFF059669), fontWeight: FontWeight.bold)),
+                    child: const Text(
+                      'View All Categories',
+                      style: TextStyle(
+                        color: Color(0xFF059669),
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -278,7 +333,10 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
+                        border: Border.all(
+                          color: const Color(0xFFE2E8F0),
+                          width: 1.2,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.03),
@@ -295,11 +353,17 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFECFDF5),
                                   borderRadius: BorderRadius.circular(5),
-                                  border: Border.all(color: const Color(0xFFA7F3D0), width: 0.8),
+                                  border: Border.all(
+                                    color: const Color(0xFFA7F3D0),
+                                    width: 0.8,
+                                  ),
                                 ),
                                 child: Text(
                                   tag,
@@ -338,7 +402,7 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                                 color: const Color(0xFFF8FAFC),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: CamsikSmartImage(
+                              child: oursellersSmartImage(
                                 image: image,
                                 fit: BoxFit.contain,
                                 iconSize: 36,
@@ -373,7 +437,11 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                                 ),
                               ),
                               SizedBox(width: 2),
-                              Icon(Icons.chevron_right_rounded, size: 12, color: Color(0xFF059669)),
+                              Icon(
+                                Icons.chevron_right_rounded,
+                                size: 12,
+                                color: Color(0xFF059669),
+                              ),
                             ],
                           ),
                         ],
@@ -386,7 +454,7 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
 
           const SizedBox(height: 20),
 
-          // ── 5. CAMSIK BUYBACK GUARANTEE STRIP ──
+          // ── 5. oursellers BUYBACK GUARANTEE STRIP ──
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
@@ -398,8 +466,14 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _TrustPill(icon: Icons.security_rounded, label: 'Data Wipe'),
-                _TrustPill(icon: Icons.electric_bolt_rounded, label: 'Instant UPI'),
-                _TrustPill(icon: Icons.local_shipping_rounded, label: 'Free Pickup'),
+                _TrustPill(
+                  icon: Icons.electric_bolt_rounded,
+                  label: 'Instant UPI',
+                ),
+                _TrustPill(
+                  icon: Icons.local_shipping_rounded,
+                  label: 'Free Pickup',
+                ),
               ],
             ),
           ),

@@ -53,7 +53,7 @@ export default function PartnerPage() {
             setLoading(false);
             return;
           }
-        } catch {}
+        } catch { }
         setSession(null);
         setLoading(false);
         return;
@@ -73,7 +73,7 @@ export default function PartnerPage() {
             return;
           }
         }
-      } catch {}
+      } catch { }
 
       // Fallback check against localStorage partners
       const savedPartners = localStorage.getItem('casmik_partners_v1');
@@ -254,7 +254,7 @@ export default function PartnerPage() {
           </span>
           <h2 className="text-2xl font-black text-gray-900 mb-2">Application Under Review</h2>
           <p className="text-gray-500 text-sm mb-6">
-            Hello <strong>{session.name}</strong>, your partner application for <strong>{session.storeName}</strong> has been submitted. Camsik Super Admin is currently verifying your details and store documents.
+            Hello <strong>{session.name}</strong>, your partner application for <strong>{session.storeName}</strong> has been submitted. oursellers Super Admin is currently verifying your details and store documents.
           </p>
 
           <div className="bg-gray-50 rounded-2xl p-4 text-left mb-6 space-y-2.5 text-xs text-gray-600">

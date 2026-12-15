@@ -103,7 +103,7 @@ export default function CustomerAuthModal({
         onClose();
         return;
       }
-    } catch {}
+    } catch { }
 
     // Fallback to local auth
     try {
@@ -153,11 +153,10 @@ export default function CustomerAuthModal({
               setAuthMode('quick');
               setError('');
             }}
-            className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
-              authMode === 'quick'
-                ? 'border-emerald-600 text-emerald-700'
-                : 'border-transparent text-slate-400 hover:text-slate-700'
-            }`}
+            className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${authMode === 'quick'
+              ? 'border-emerald-600 text-emerald-700'
+              : 'border-transparent text-slate-400 hover:text-slate-700'
+              }`}
           >
             <Sparkles size={13} /> Quick Mobile Verification
           </button>
@@ -167,11 +166,10 @@ export default function CustomerAuthModal({
               setAuthMode('password');
               setError('');
             }}
-            className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
-              authMode === 'password'
-                ? 'border-emerald-600 text-emerald-700'
-                : 'border-transparent text-slate-400 hover:text-slate-700'
-            }`}
+            className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${authMode === 'password'
+              ? 'border-emerald-600 text-emerald-700'
+              : 'border-transparent text-slate-400 hover:text-slate-700'
+              }`}
           >
             <KeyRound size={13} /> Account Password
           </button>
@@ -231,7 +229,7 @@ export default function CustomerAuthModal({
 
               <div className="pt-2 text-center">
                 <p className="text-[11px] text-slate-400">
-                  By continuing, you agree to Camsik Terms of Service &amp; Privacy Policy.
+                  By continuing, you agree to oursellers Terms of Service &amp; Privacy Policy.
                 </p>
               </div>
             </form>

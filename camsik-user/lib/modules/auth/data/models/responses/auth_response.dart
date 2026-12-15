@@ -2,12 +2,14 @@ class AuthResponse {
   final bool success;
   final String? message;
   final String? token;
+  final String? refreshToken;
   final AuthUserData? user;
 
   const AuthResponse({
     required this.success,
     this.message,
     this.token,
+    this.refreshToken,
     this.user,
   });
 
@@ -16,6 +18,7 @@ class AuthResponse {
       success: json['success'] == true,
       message: json['message']?.toString(),
       token: json['token']?.toString(),
+      refreshToken: json['refreshToken']?.toString(),
       user: json['user'] is Map<String, dynamic>
           ? AuthUserData.fromJson(json['user'] as Map<String, dynamic>)
           : json['user'] is Map
@@ -29,6 +32,7 @@ class AuthResponse {
       'success': success,
       if (message != null) 'message': message,
       if (token != null) 'token': token,
+      if (refreshToken != null) 'refreshToken': refreshToken,
       if (user != null) 'user': user!.toJson(),
     };
   }

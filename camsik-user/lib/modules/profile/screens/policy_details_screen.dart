@@ -26,7 +26,7 @@ class PolicyDetailsScreen extends StatelessWidget {
         {
           'title': 'DoD 5220.22-M Data Sanitization Standard',
           'body':
-              'Every device sold, traded, or exchanged through Camsik undergoes certified 3-pass hardware sanitization in compliance with US Department of Defense DoD 5220.22-M specifications. All user partitions, NAND flash blocks, and cache sectors are permanently overwritten, making personal data 100% forensically unrecoverable.',
+              'Every device sold, traded, or exchanged through oursellers undergoes certified 3-pass hardware sanitization in compliance with US Department of Defense DoD 5220.22-M specifications. All user partitions, NAND flash blocks, and cache sectors are permanently overwritten, making personal data 100% forensically unrecoverable.',
         },
         {
           'title': '45-Point Hardware Quality Assurance',
@@ -41,7 +41,7 @@ class PolicyDetailsScreen extends StatelessWidget {
         {
           'title': '7-Day Replacement Guarantee',
           'body':
-              'If your refurbished camera or device fails to meet specifications or develops any functional glitch within 7 days of delivery, Camsik offers an immediate free replacement or full refund.',
+              'If your refurbished camera or device fails to meet specifications or develops any functional glitch within 7 days of delivery, oursellers offers an immediate free replacement or full refund.',
         },
       ],
     );
@@ -57,12 +57,12 @@ class PolicyDetailsScreen extends StatelessWidget {
         {
           'title': 'Zero Data Retention Pledge',
           'body':
-              'Camsik does not sell, license, or store sensitive customer credentials. Identification documents collected for doorstep device ownership verification are securely encrypted using SHA-256 and purged in accordance with Indian IT Act provisions.',
+              'oursellers does not sell, license, or store sensitive customer credentials. Identification documents collected for doorstep device ownership verification are securely encrypted using SHA-256 and purged in accordance with Indian IT Act provisions.',
         },
         {
           'title': 'Accurate Device Ownership & Declaration',
           'body':
-              'By booking a sell or exchange order, the customer affirms lawful sole ownership of the camera/device. Camsik cross-references serial and IMEI numbers with national equipment registers to ensure zero stolen or disputed inventory.',
+              'By booking a sell or exchange order, the customer affirms lawful sole ownership of the camera/device. oursellers cross-references serial and IMEI numbers with national equipment registers to ensure zero stolen or disputed inventory.',
         },
         {
           'title': 'Fair Doorstep Valuation Guarantee',
@@ -85,7 +85,11 @@ class PolicyDetailsScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           title,
-          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Color(0xFF0F172A)),
+          style: const TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 16,
+            color: Color(0xFF0F172A),
+          ),
         ),
         backgroundColor: Colors.white,
         foregroundColor: const Color(0xFF0F172A),
@@ -237,7 +241,10 @@ class PolicyDetailsScreen extends StatelessWidget {
             // Security note
             Center(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF1F5F9),
                   borderRadius: BorderRadius.circular(8),
@@ -245,11 +252,19 @@ class PolicyDetailsScreen extends StatelessWidget {
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.verified_rounded, size: 14, color: Color(0xFF059669)),
+                    Icon(
+                      Icons.verified_rounded,
+                      size: 14,
+                      color: Color(0xFF059669),
+                    ),
                     SizedBox(width: 6),
                     Text(
-                      'Official Camsik ReCommerce Compliance Standard',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF64748B)),
+                      'Official oursellers ReCommerce Compliance Standard',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF64748B),
+                      ),
                     ),
                   ],
                 ),

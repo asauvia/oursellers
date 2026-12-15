@@ -1433,27 +1433,33 @@ class _PartnerOrderDetailScreenState extends State<PartnerOrderDetailScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Quoted Customer Offer',
-                              style: TextStyle(fontSize: 13.sp, color: const Color(0xFF64748B)),
-                            ),
-                            SizedBox(height: 0.3.h),
-                            Text(
-                              CurrencyFormatter.format(_order.quotedPrice),
-                              style: TextStyle(
-                                fontSize: 15.sp,
-                                fontWeight: FontWeight.bold,
-                                color: const Color(0xFF334155),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Quoted Customer Offer',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 13.sp, color: const Color(0xFF64748B)),
                               ),
-                            ),
-                          ],
+                              SizedBox(height: 0.3.h),
+                              Text(
+                                CurrencyFormatter.format(_order.quotedPrice),
+                                style: TextStyle(
+                                  fontSize: 15.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: const Color(0xFF334155),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
                             Text(
                               'Final Payout Amount',
                               style: TextStyle(
@@ -1463,15 +1469,16 @@ class _PartnerOrderDetailScreenState extends State<PartnerOrderDetailScreen> {
                               ),
                             ),
                             SizedBox(height: 0.3.h),
-                            Text(
-                              CurrencyFormatter.format(_order.finalPrice),
-                              style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.w900,
-                                color: const Color(0xFF059669),
+                              Text(
+                                CurrencyFormatter.format(_order.finalPrice),
+                                style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.w900,
+                                  color: const Color(0xFF059669),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     ),

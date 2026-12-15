@@ -74,7 +74,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
         } else {
           setUnreadNotifCount(0);
         }
-      } catch {}
+      } catch { }
     };
 
     updateCounts();
@@ -100,42 +100,56 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
 
   const navGroups: NavGroup[] = [
     { group: 'Overview', items: [{ id: 'overview', icon: LayoutDashboard, label: 'Dashboard' }] },
-    { group: 'Orders', items: [
-      { id: 'orders', icon: ShoppingBag, label: 'All Orders', badge: orderCount, badgeColor: 'bg-red-500' },
-      { id: 'rental_orders', icon: Camera, label: 'Rental Bookings', badge: rentalOrderCount > 0 ? rentalOrderCount : undefined, badgeColor: 'bg-rose-500' },
-    ]},
-    { group: 'Catalog', items: [
-      { id: 'categories', icon: Tag, label: 'Categories' },
-      { id: 'brands', icon: Globe, label: 'Brands' },
-      { id: 'models', icon: Package, label: 'Models' },
-      { id: 'lenses', icon: Aperture, label: 'Camera Lenses', badge: 'Live', badgeColor: 'bg-emerald-600' },
-      { id: 'refurbished', icon: RefreshCw, label: 'Refurbished Devices' },
-      { id: 'rental_cameras', icon: Camera, label: 'Rental Cameras (Fleet)', badge: 'Pro', badgeColor: 'bg-rose-600' },
-      { id: 'repair_issues', icon: Wrench, label: 'Repair Issues' },
-      { id: 'pricing', icon: Calculator, label: 'Pricing Engine' },
-    ]},
-    { group: 'Inventory', items: [
-      { id: 'inventory', icon: Warehouse, label: 'Inventory' },
-    ]},
-    { group: 'People', items: [
-      { id: 'customers', icon: Users, label: 'Customers' },
-      { id: 'partners', icon: Handshake, label: 'Partners', badge: partnerCount, badgeColor: 'bg-yellow-500' },
-      { id: 'delivery', icon: Truck, label: 'Delivery Agents' },
-    ]},
-    { group: 'Finance', items: [
-      { id: 'payouts', icon: CreditCard, label: 'Wallet & Payouts', badge: '₹2.4L', badgeColor: 'bg-orange-500' },
-      { id: 'coupons', icon: Percent, label: 'Coupons & Offers' },
-    ]},
-    { group: 'Support', items: [
-      { id: 'support_tickets', icon: MessageSquare, label: 'Support Tickets', badge: supportCount > 0 ? supportCount : undefined, badgeColor: 'bg-red-500' },
-    ]},
-    { group: 'Content & Tools', items: [
-      { id: 'cms', icon: FileText, label: 'CMS' },
-      { id: 'reports', icon: BarChart3, label: 'Reports' },
-      { id: 'notifications', icon: Bell, label: 'Notifications', badge: unreadNotifCount > 0 ? unreadNotifCount : undefined, badgeColor: 'bg-red-500' },
-      { id: 'push_notifications', icon: Send, label: 'Push Notifications' },
-      { id: 'settings', icon: Settings, label: 'Settings' },
-    ]},
+    {
+      group: 'Orders', items: [
+        { id: 'orders', icon: ShoppingBag, label: 'All Orders', badge: orderCount, badgeColor: 'bg-red-500' },
+        { id: 'rental_orders', icon: Camera, label: 'Rental Bookings', badge: rentalOrderCount > 0 ? rentalOrderCount : undefined, badgeColor: 'bg-rose-500' },
+      ]
+    },
+    {
+      group: 'Catalog', items: [
+        { id: 'categories', icon: Tag, label: 'Categories' },
+        { id: 'brands', icon: Globe, label: 'Brands' },
+        { id: 'models', icon: Package, label: 'Models' },
+        { id: 'lenses', icon: Aperture, label: 'Camera Lenses', badge: 'Live', badgeColor: 'bg-emerald-600' },
+        { id: 'refurbished', icon: RefreshCw, label: 'Refurbished Devices' },
+        { id: 'rental_cameras', icon: Camera, label: 'Rental Cameras (Fleet)', badge: 'Pro', badgeColor: 'bg-rose-600' },
+        { id: 'repair_issues', icon: Wrench, label: 'Repair Issues' },
+        { id: 'pricing', icon: Calculator, label: 'Pricing Engine' },
+      ]
+    },
+    {
+      group: 'Inventory', items: [
+        { id: 'inventory', icon: Warehouse, label: 'Inventory' },
+      ]
+    },
+    {
+      group: 'People', items: [
+        { id: 'customers', icon: Users, label: 'Customers' },
+        { id: 'partners', icon: Handshake, label: 'Partners', badge: partnerCount, badgeColor: 'bg-yellow-500' },
+        { id: 'delivery', icon: Truck, label: 'Delivery Agents' },
+      ]
+    },
+    {
+      group: 'Finance', items: [
+        { id: 'payouts', icon: CreditCard, label: 'Wallet & Payouts', badge: '₹2.4L', badgeColor: 'bg-orange-500' },
+        { id: 'coupons', icon: Percent, label: 'Coupons & Offers' },
+      ]
+    },
+    {
+      group: 'Support', items: [
+        { id: 'support_tickets', icon: MessageSquare, label: 'Support Tickets', badge: supportCount > 0 ? supportCount : undefined, badgeColor: 'bg-red-500' },
+      ]
+    },
+    {
+      group: 'Content & Tools', items: [
+        { id: 'cms', icon: FileText, label: 'CMS' },
+        { id: 'reports', icon: BarChart3, label: 'Reports' },
+        { id: 'notifications', icon: Bell, label: 'Notifications', badge: unreadNotifCount > 0 ? unreadNotifCount : undefined, badgeColor: 'bg-red-500' },
+        { id: 'push_notifications', icon: Send, label: 'Push Notifications' },
+        { id: 'settings', icon: Settings, label: 'Settings' },
+      ]
+    },
   ];
 
   const handleLogout = () => {
@@ -162,11 +176,11 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     <>
       <div className={`flex items-center h-16 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
         <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-black text-sm">C</span>
+          <span className="text-white font-black text-sm">R</span>
         </div>
         {!collapsed && (
           <div>
-            <p className="font-black text-white text-sm leading-none">CAMSIK</p>
+            <p className="font-black text-white text-sm leading-none">oursellers</p>
             <p className="text-xs text-white/40 leading-none mt-0.5">Super Admin</p>
           </div>
         )}
@@ -217,12 +231,12 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
   );
 
   return (
-    <div className="flex h-screen bg-[#f8f9fb] overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#F4F7FB] overflow-hidden font-sans">
       {/* Desktop sidebar */}
-      <aside className={`relative flex-shrink-0 bg-[#0f1117] text-white flex flex-col transition-all duration-300 hidden md:flex ${collapsed ? 'w-16' : 'w-60'}`}>
+      <aside className={`relative flex-shrink-0 bg-[#0B1120] text-white flex flex-col transition-all duration-300 hidden md:flex border-r border-white/10 ${collapsed ? 'w-16' : 'w-60'}`}>
         <SidebarContent />
         <button onClick={() => setCollapsed(c => !c)}
-          className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-500 hover:text-gray-800 z-10">
+          className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-500 hover:text-slate-900 z-10">
           {collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}
         </button>
       </aside>
@@ -230,8 +244,8 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
       {/* Mobile sidebar overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute left-0 top-0 bottom-0 w-64 bg-[#0f1117] text-white flex flex-col">
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <aside className="absolute left-0 top-0 bottom-0 w-64 bg-[#0B1120] text-white flex flex-col">
             <SidebarContent />
           </aside>
         </div>

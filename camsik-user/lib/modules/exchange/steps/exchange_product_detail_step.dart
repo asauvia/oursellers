@@ -25,8 +25,7 @@ class ExchangeProductDetailStep extends StatelessWidget {
   });
 
   int _getAdjustedNewDevicePrice() {
-    final basePrice =
-        (selectedNewDevice?['sellingPrice'] as int?) ?? 70000;
+    final basePrice = (selectedNewDevice?['sellingPrice'] as int?) ?? 70000;
     if (selectedCondition == 'Good') return (basePrice * 0.92).toInt();
     if (selectedCondition == 'Fair') return (basePrice * 0.85).toInt();
     return basePrice;
@@ -56,15 +55,26 @@ class ExchangeProductDetailStep extends StatelessWidget {
     final name = p['model'] as String? ?? 'Device';
     final brand = p['brand'] as String? ?? 'Brand';
     final image = p['image'] as String? ?? 'assets/images/categories/dslr.png';
-    final specs = p['specs'] as String? ??
+    final specs =
+        p['specs'] as String? ??
         'Certified 45-point hardware tested with comprehensive warranty.';
     final originalPrice = (p['originalPrice'] as num?)?.toInt() ?? 0;
     final discount = (p['discount'] as num?)?.toInt() ?? 0;
 
-    final units = (p['availableUnits'] as List?) ?? [
-      {'serial': 'CSM-8821', 'batteryHealth': '98%', 'warranty': '12 Months'},
-      {'serial': 'CSM-8822', 'batteryHealth': '95%', 'warranty': '12 Months'},
-    ];
+    final units =
+        (p['availableUnits'] as List?) ??
+        [
+          {
+            'serial': 'CSM-8821',
+            'batteryHealth': '98%',
+            'warranty': '12 Months',
+          },
+          {
+            'serial': 'CSM-8822',
+            'batteryHealth': '95%',
+            'warranty': '12 Months',
+          },
+        ];
 
     final adjustedPrice = _getAdjustedNewDevicePrice();
     final totalTradeIn = calculatedOldValue + exchangeBonus;
@@ -99,7 +109,10 @@ class ExchangeProductDetailStep extends StatelessWidget {
                   child: Stack(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 24,
+                        ),
                         child: Column(
                           children: [
                             // Product Image Container
@@ -111,7 +124,7 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                 color: const Color(0xFFF8FAFC),
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              child: CamsikSmartImage(
+                              child: oursellersSmartImage(
                                 image: image,
                                 fit: BoxFit.contain,
                                 iconSize: 72,
@@ -127,7 +140,8 @@ class ExchangeProductDetailStep extends StatelessWidget {
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         name,
@@ -142,10 +156,14 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                       Row(
                                         children: [
                                           Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 2,
+                                            ),
                                             decoration: BoxDecoration(
                                               color: const Color(0xFFF1F5F9),
-                                              borderRadius: BorderRadius.circular(6),
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
                                             ),
                                             child: Text(
                                               brand,
@@ -187,7 +205,8 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                         style: const TextStyle(
                                           fontSize: 11.5,
                                           color: Color(0xFF94A3B8),
-                                          decoration: TextDecoration.lineThrough,
+                                          decoration:
+                                              TextDecoration.lineThrough,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
@@ -205,16 +224,27 @@ class ExchangeProductDetailStep extends StatelessWidget {
                         top: 14,
                         right: 14,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFECFDF5),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
+                            border: Border.all(
+                              color: const Color(
+                                0xFF10B981,
+                              ).withValues(alpha: 0.3),
+                            ),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.verified_rounded, size: 14, color: Color(0xFF059669)),
+                              Icon(
+                                Icons.verified_rounded,
+                                size: 14,
+                                color: Color(0xFF059669),
+                              ),
                               SizedBox(width: 4),
                               Text(
                                 'Quality Verified',
@@ -235,7 +265,10 @@ class ExchangeProductDetailStep extends StatelessWidget {
                           top: 14,
                           left: 14,
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
                                 colors: [Color(0xFFEF4444), Color(0xFFF43F5E)],
@@ -243,7 +276,9 @@ class ExchangeProductDetailStep extends StatelessWidget {
                               borderRadius: BorderRadius.circular(20),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFFEF4444).withValues(alpha: 0.25),
+                                  color: const Color(
+                                    0xFFEF4444,
+                                  ).withValues(alpha: 0.25),
                                   blurRadius: 6,
                                   offset: const Offset(0, 2),
                                 ),
@@ -282,8 +317,8 @@ class ExchangeProductDetailStep extends StatelessWidget {
                       selectedCondition == 'Superb'
                           ? 'Like-New Condition'
                           : selectedCondition == 'Good'
-                              ? 'Minor daily wear'
-                              : 'Visible signs of use',
+                          ? 'Minor daily wear'
+                          : 'Visible signs of use',
                       style: const TextStyle(
                         fontSize: 11,
                         color: Color(0xFF64748B),
@@ -350,8 +385,10 @@ class ExchangeProductDetailStep extends StatelessWidget {
                   children: List.generate(units.length, (uIdx) {
                     final u = units[uIdx] as Map<String, dynamic>;
                     final isSel = selectedUnitIndex == uIdx;
-                    final serial = u['serial']?.toString() ?? 'Unit ${uIdx + 1}';
-                    final rawMetric = u['batteryHealth']?.toString() ??
+                    final serial =
+                        u['serial']?.toString() ?? 'Unit ${uIdx + 1}';
+                    final rawMetric =
+                        u['batteryHealth']?.toString() ??
                         u['shutterCount']?.toString() ??
                         '96%';
                     final metricLabel = _formatMetricLabel(rawMetric);
@@ -375,7 +412,9 @@ class ExchangeProductDetailStep extends StatelessWidget {
                           boxShadow: isSel
                               ? [
                                   BoxShadow(
-                                    color: const Color(0xFF7C3AED).withValues(alpha: 0.1),
+                                    color: const Color(
+                                      0xFF7C3AED,
+                                    ).withValues(alpha: 0.1),
                                     blurRadius: 10,
                                     offset: const Offset(0, 3),
                                   ),
@@ -396,7 +435,9 @@ class ExchangeProductDetailStep extends StatelessWidget {
                               height: 22,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: isSel ? const Color(0xFF7C3AED) : Colors.transparent,
+                                color: isSel
+                                    ? const Color(0xFF7C3AED)
+                                    : Colors.transparent,
                                 border: Border.all(
                                   color: isSel
                                       ? const Color(0xFF7C3AED)
@@ -433,10 +474,15 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                       ),
                                       const SizedBox(width: 6),
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 5,
+                                          vertical: 1.5,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFECFDF5),
-                                          borderRadius: BorderRadius.circular(4),
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
                                         ),
                                         child: const Text(
                                           'Ready to Ship',
@@ -466,7 +512,10 @@ class ExchangeProductDetailStep extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFDCFCE7),
                                     borderRadius: BorderRadius.circular(6),
@@ -475,9 +524,12 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(
-                                        metricLabel.toLowerCase().contains('shutter')
+                                        metricLabel.toLowerCase().contains(
+                                              'shutter',
+                                            )
                                             ? Icons.camera_alt_rounded
-                                            : Icons.battery_charging_full_rounded,
+                                            : Icons
+                                                  .battery_charging_full_rounded,
                                         size: 11,
                                         color: const Color(0xFF059669),
                                       ),
@@ -495,7 +547,10 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2.5,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFEDE9FE),
                                     borderRadius: BorderRadius.circular(6),
@@ -543,11 +598,14 @@ class ExchangeProductDetailStep extends StatelessWidget {
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.shield_outlined,
-                              color: Color(0xFF059669), size: 20),
+                          Icon(
+                            Icons.shield_outlined,
+                            color: Color(0xFF059669),
+                            size: 20,
+                          ),
                           SizedBox(width: 8),
                           Text(
-                            '45-Point Camsik Certified Inspection',
+                            '45-Point oursellers Certified Inspection',
                             style: TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 13,
@@ -637,7 +695,10 @@ class ExchangeProductDetailStep extends StatelessWidget {
                     backgroundColor: const Color(0xFF4F46E5),
                     foregroundColor: Colors.white,
                     elevation: 2,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 14,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -703,7 +764,9 @@ class ExchangeProductDetailStep extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isSel
                       ? Colors.white.withValues(alpha: 0.2)
-                      : (isPopular ? const Color(0xFFFEF3C7) : const Color(0xFFF1F5F9)),
+                      : (isPopular
+                            ? const Color(0xFFFEF3C7)
+                            : const Color(0xFFF1F5F9)),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -713,7 +776,9 @@ class ExchangeProductDetailStep extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                     color: isSel
                         ? Colors.white
-                        : (isPopular ? const Color(0xFFB45309) : const Color(0xFF475569)),
+                        : (isPopular
+                              ? const Color(0xFFB45309)
+                              : const Color(0xFF475569)),
                   ),
                 ),
               ),
@@ -735,7 +800,9 @@ class ExchangeProductDetailStep extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 9.5,
                   fontWeight: FontWeight.w500,
-                  color: isSel ? Colors.white.withValues(alpha: 0.85) : const Color(0xFF94A3B8),
+                  color: isSel
+                      ? Colors.white.withValues(alpha: 0.85)
+                      : const Color(0xFF94A3B8),
                 ),
               ),
             ],
@@ -755,7 +822,11 @@ class _InspectionCheckItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.check_circle_rounded, size: 14, color: Color(0xFF059669)),
+        const Icon(
+          Icons.check_circle_rounded,
+          size: 14,
+          color: Color(0xFF059669),
+        ),
         const SizedBox(width: 4),
         Text(
           label,

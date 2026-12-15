@@ -20,10 +20,13 @@ class DeviceVerificationReportModel {
     required this.blacklisted,
     required this.warrantyStatus,
     this.estimatedValuation,
-    this.provider = 'Camsik Diagnostics',
+    this.provider = 'oursellers Diagnostics',
   });
 
-  factory DeviceVerificationReportModel.fromJson(Map<String, dynamic> json, {String provider = 'Camsik Diagnostics'}) {
+  factory DeviceVerificationReportModel.fromJson(
+    Map<String, dynamic> json, {
+    String provider = 'oursellers Diagnostics',
+  }) {
     final report = (json['report'] is Map<String, dynamic>)
         ? json['report'] as Map<String, dynamic>
         : json;
@@ -34,10 +37,13 @@ class DeviceVerificationReportModel {
       modelMatch: report['modelMatch'] != false,
       brand: report['brand']?.toString() ?? '',
       model: report['model']?.toString() ?? '',
-      status: report['status']?.toString() ?? (report['blacklisted'] == true ? 'FLAGGED' : 'CLEAN'),
+      status:
+          report['status']?.toString() ??
+          (report['blacklisted'] == true ? 'FLAGGED' : 'CLEAN'),
       blacklisted: report['blacklisted'] == true,
       warrantyStatus: report['warrantyStatus']?.toString() ?? 'Active',
-      estimatedValuation: report['estimatedValuation'] as num? ?? report['valuation'] as num?,
+      estimatedValuation:
+          report['estimatedValuation'] as num? ?? report['valuation'] as num?,
       provider: json['provider']?.toString() ?? provider,
     );
   }

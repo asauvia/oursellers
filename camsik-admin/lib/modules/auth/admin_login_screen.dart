@@ -14,8 +14,8 @@ class AdminLoginScreen extends StatefulWidget {
 }
 
 class _AdminLoginScreenState extends State<AdminLoginScreen> {
-  final _emailController = TextEditingController(text: 'admin@camsik.com');
-  final _passwordController = TextEditingController(text: 'Casmik@9967');
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
   bool _obscurePassword = true;
 
   @override
@@ -27,9 +27,9 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
 
   void _onLoginPressed(BuildContext context) {
     context.read<AuthCubit>().login(
-          identifier: _emailController.text.trim(),
-          password: _passwordController.text.trim(),
-        );
+      identifier: _emailController.text.trim(),
+      password: _passwordController.text.trim(),
+    );
   }
 
   @override
@@ -52,14 +52,19 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                         'Welcome, ${state.user.name}!',
                         isError: false,
                       );
-                      Navigator.pushReplacementNamed(context, AppRoutes.mainNav);
+                      Navigator.pushReplacementNamed(
+                        context,
+                        AppRoutes.mainNav,
+                      );
                     } else if (state is AuthFailure) {
                       showCustomSnackBar(context, state.error, isError: true);
                     }
                   },
                   builder: (context, state) {
                     final isLoading = state is AuthLoading;
-                    final errorMessage = state is AuthFailure ? state.error : null;
+                    final errorMessage = state is AuthFailure
+                        ? state.error
+                        : null;
 
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -83,7 +88,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                         ),
                         const SizedBox(height: 20),
                         const Text(
-                          'CAMSIK ADMIN',
+                          'oursellers ADMIN',
                           style: TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.w900,
@@ -94,7 +99,10 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                         const SizedBox(height: 6),
                         const Text(
                           'Central Command & Control Center',
-                          style: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Color(0xFF94A3B8),
+                          ),
                         ),
                         const SizedBox(height: 36),
 
@@ -162,10 +170,15 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                               TextField(
                                 controller: _emailController,
                                 keyboardType: TextInputType.emailAddress,
-                                style: const TextStyle(color: Colors.white, fontSize: 14),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
                                 decoration: InputDecoration(
-                                  hintText: 'admin@camsik.com',
-                                  hintStyle: const TextStyle(color: Color(0xFF64748B)),
+                                  hintText: 'admin@oursellers.com',
+                                  hintStyle: const TextStyle(
+                                    color: Color(0xFF64748B),
+                                  ),
                                   prefixIcon: const Icon(
                                     Icons.email_outlined,
                                     color: Color(0xFF94A3B8),
@@ -179,11 +192,15 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
-                                    borderSide: const BorderSide(color: Color(0xFF334155)),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFF334155),
+                                    ),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
-                                    borderSide: const BorderSide(color: Color(0xFF334155)),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFF334155),
+                                    ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -209,10 +226,15 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                               TextField(
                                 controller: _passwordController,
                                 obscureText: _obscurePassword,
-                                style: const TextStyle(color: Colors.white, fontSize: 14),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
                                 decoration: InputDecoration(
                                   hintText: '••••••••',
-                                  hintStyle: const TextStyle(color: Color(0xFF64748B)),
+                                  hintStyle: const TextStyle(
+                                    color: Color(0xFF64748B),
+                                  ),
                                   prefixIcon: const Icon(
                                     Icons.lock_outline_rounded,
                                     color: Color(0xFF94A3B8),
@@ -227,7 +249,8 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                       size: 20,
                                     ),
                                     onPressed: () => setState(
-                                      () => _obscurePassword = !_obscurePassword,
+                                      () =>
+                                          _obscurePassword = !_obscurePassword,
                                     ),
                                   ),
                                   filled: true,
@@ -238,11 +261,15 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                                   ),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
-                                    borderSide: const BorderSide(color: Color(0xFF334155)),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFF334155),
+                                    ),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
-                                    borderSide: const BorderSide(color: Color(0xFF334155)),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFF334155),
+                                    ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -257,11 +284,15 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
 
                               // Login Button
                               ElevatedButton(
-                                onPressed: isLoading ? null : () => _onLoginPressed(context),
+                                onPressed: isLoading
+                                    ? null
+                                    : () => _onLoginPressed(context),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.primary,
                                   foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(vertical: 15),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 15,
+                                  ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -289,8 +320,11 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                         ),
                         const SizedBox(height: 24),
                         const Text(
-                          'Camsik Central Platform v1.0.0 (Secure)',
-                          style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                          'oursellers Central Platform v1.0.0 (Secure)',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF64748B),
+                          ),
                         ),
                       ],
                     );

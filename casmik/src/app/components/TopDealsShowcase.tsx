@@ -58,7 +58,7 @@ const curatedExchangeDeals: ExchangeDeal[] = [
     name: 'Sony Alpha 7 IV (Body)',
     category: 'DSLR & Mirrorless',
     categoryId: 'cat-dslr',
-    image: 'https://camsik.com/img/product/c6e39542-a7d0-4ddf-9d3a-2303e3a479ff.png',
+    image: 'https://oursellers.com/img/product/c6e39542-a7d0-4ddf-9d3a-2303e3a479ff.png',
     tradeInFrom: 'Sony A7 III / Canon 80D',
     upgradeTo: 'Sony Alpha 7 IV 33MP',
     tradeInValue: 85000,
@@ -72,7 +72,7 @@ const curatedExchangeDeals: ExchangeDeal[] = [
     name: 'MacBook Pro 14" M3 (512GB)',
     category: 'Laptops',
     categoryId: 'cat-laptop',
-    image: '/assets/images/refurbished/macbook-pro-m3.png',
+    image: '/assets/images/refurbished/macbook-pro-14.png',
     tradeInFrom: 'MacBook Air M1 / Dell XPS',
     upgradeTo: 'MacBook Pro M3 Pro',
     tradeInValue: 52000,
@@ -86,7 +86,7 @@ const curatedExchangeDeals: ExchangeDeal[] = [
     name: 'Canon EOS R6 Mark II',
     category: 'DSLR & Mirrorless',
     categoryId: 'cat-dslr',
-    image: 'https://camsik.com/img/product/bdf13589-9e8c-4731-bf5c-15a454d6f8fc.png',
+    image: 'https://oursellers.com/img/product/bdf13589-9e8c-4731-bf5c-15a454d6f8fc.png',
     tradeInFrom: 'Canon 5D Mark IV / 6D II',
     upgradeTo: 'EOS R6 II Full-Frame',
     tradeInValue: 92000,
@@ -100,7 +100,7 @@ const curatedExchangeDeals: ExchangeDeal[] = [
     name: 'Samsung Galaxy S24 Ultra',
     category: 'Smartphones',
     categoryId: 'cat-smartphone',
-    image: '/assets/images/refurbished/samsung-s24-ultra.png',
+    image: '/assets/images/refurbished/galaxy-s24-ultra.png',
     tradeInFrom: 'Galaxy S22 / S21 Ultra',
     upgradeTo: 'S24 Ultra Galaxy AI',
     tradeInValue: 42000,
@@ -114,7 +114,7 @@ const curatedExchangeDeals: ExchangeDeal[] = [
     name: 'iPad Pro 11" M4 (256GB)',
     category: 'Tablets & iPads',
     categoryId: 'cat-tablet',
-    image: '/assets/images/refurbished/ipad-pro-m4.png',
+    image: '/assets/images/refurbished/ipad-pro-m2.jpg',
     tradeInFrom: 'iPad Air 4 / iPad Pro 2020',
     upgradeTo: 'iPad Pro OLED M4',
     tradeInValue: 28000,
@@ -128,7 +128,7 @@ const curatedExchangeDeals: ExchangeDeal[] = [
     name: 'Sony FE 24-70mm f/2.8 GM II',
     category: 'Camera Lenses',
     categoryId: 'cat-lens',
-    image: 'https://camsik.com/img/product/f47aeaf5-b1a1-432d-947f-8be7815b3c3b.png',
+    image: 'https://oursellers.com/img/product/f47aeaf5-b1a1-432d-947f-8be7815b3c3b.png',
     tradeInFrom: 'Sigma 24-70 / GM Gen 1',
     upgradeTo: 'Sony 24-70 GM II',
     tradeInValue: 68000,
@@ -142,7 +142,7 @@ const curatedExchangeDeals: ExchangeDeal[] = [
     name: 'DJI Osmo Action 4 Adventure Combo',
     category: 'Action Cameras',
     categoryId: 'cat-action-camera',
-    image: 'https://camsik.com/img/product/6e8121dd-49f6-4df5-b458-7990f5d11eae.png',
+    image: 'https://oursellers.com/img/product/6e8121dd-49f6-4df5-b458-7990f5d11eae.png',
     tradeInFrom: 'GoPro Hero 9 / 10',
     upgradeTo: 'DJI Action 4 1/1.3" Sensor',
     tradeInValue: 14000,
@@ -277,11 +277,10 @@ export default function TopDealsShowcase() {
                   setDealMode('sell');
                   setActiveCategory('all');
                 }}
-                className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                  dealMode === 'sell'
+                className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${dealMode === 'sell'
                     ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
                     : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/50'
-                }`}
+                  }`}
               >
                 <Zap size={14} className={dealMode === 'sell' ? 'fill-white' : 'text-emerald-600'} />
                 <span>Top Selling</span>
@@ -296,11 +295,10 @@ export default function TopDealsShowcase() {
                   setDealMode('buy');
                   setActiveCategory('all');
                 }}
-                className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                  dealMode === 'buy'
+                className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${dealMode === 'buy'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25'
                     : 'text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/50'
-                }`}
+                  }`}
               >
                 <Sparkles size={14} className={dealMode === 'buy' ? 'fill-white' : 'text-indigo-600'} />
                 <span>Top Buying</span>
@@ -315,11 +313,10 @@ export default function TopDealsShowcase() {
                   setDealMode('exchange');
                   setActiveCategory('all');
                 }}
-                className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                  dealMode === 'exchange'
+                className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${dealMode === 'exchange'
                     ? 'bg-purple-600 text-white shadow-md shadow-purple-600/25'
                     : 'text-slate-600 hover:text-purple-700 hover:bg-purple-50/50'
-                }`}
+                  }`}
               >
                 <ArrowLeftRight size={14} className={dealMode === 'exchange' ? 'text-white' : 'text-purple-600'} />
                 <span>Exchange Deals</span>
@@ -354,15 +351,14 @@ export default function TopDealsShowcase() {
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${
-              activeCategory === 'all'
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${activeCategory === 'all'
                 ? dealMode === 'sell'
                   ? 'bg-emerald-700 text-white shadow-md shadow-emerald-600/20'
                   : dealMode === 'buy'
-                  ? 'bg-indigo-700 text-white shadow-md shadow-indigo-600/20'
-                  : 'bg-purple-700 text-white shadow-md shadow-purple-600/20'
+                    ? 'bg-indigo-700 text-white shadow-md shadow-indigo-600/20'
+                    : 'bg-purple-700 text-white shadow-md shadow-purple-600/20'
                 : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900'
-            }`}
+              }`}
           >
             All Categories
           </button>
@@ -371,15 +367,14 @@ export default function TopDealsShowcase() {
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 ${
-                activeCategory === cat.id
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 ${activeCategory === cat.id
                   ? dealMode === 'sell'
                     ? 'bg-emerald-700 text-white shadow-md shadow-emerald-600/20'
                     : dealMode === 'buy'
-                    ? 'bg-indigo-700 text-white shadow-md shadow-indigo-600/20'
-                    : 'bg-purple-700 text-white shadow-md shadow-purple-600/20'
+                      ? 'bg-indigo-700 text-white shadow-md shadow-indigo-600/20'
+                      : 'bg-purple-700 text-white shadow-md shadow-purple-600/20'
                   : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900'
-              }`}
+                }`}
             >
               <span>{cat.icon}</span>
               <span>{cat.name}</span>
@@ -404,12 +399,12 @@ export default function TopDealsShowcase() {
                       {prod.categoryId === 'cat-smartphone'
                         ? 'Smartphone'
                         : prod.categoryId === 'cat-laptop'
-                        ? 'Laptop'
-                        : prod.categoryId === 'cat-tablet'
-                        ? 'Tablet'
-                        : prod.id.startsWith('lens-')
-                        ? 'Lens'
-                        : 'Camera'}
+                          ? 'Laptop'
+                          : prod.categoryId === 'cat-tablet'
+                            ? 'Tablet'
+                            : prod.id.startsWith('lens-')
+                              ? 'Lens'
+                              : 'Camera'}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
                       <Zap size={11} className="fill-emerald-500 text-emerald-500" />

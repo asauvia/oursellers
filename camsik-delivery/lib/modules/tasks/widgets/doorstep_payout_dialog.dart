@@ -76,6 +76,7 @@ class _DoorstepPayoutDialogState extends State<DoorstepPayoutDialog> {
       notes: 'Paid ₹${amount.toInt()} via ${_selectedMethod.toUpperCase()} (Ref: $ref)',
     );
 
+    if (!mounted) return;
     setState(() => _isSubmitting = false);
 
     if (success) {

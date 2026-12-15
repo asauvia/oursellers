@@ -79,12 +79,14 @@ class _DeliveryMainNavigationViewState extends State<_DeliveryMainNavigationView
         context: context,
         task: task,
         onAccept: () async {
-          final success = await context.read<TasksCubit>().updateTaskStatus(
-            orderId: task.id,
-            status: 'accepted',
-          );
-          _isPopupShowing = false;
-          return success;
+          try {
+            return await context.read<TasksCubit>().updateTaskStatus(
+              orderId: task.id,
+              status: 'accepted',
+            );
+          } finally {
+            _isPopupShowing = false;
+          }
         },
         onDismiss: () {
           _isPopupShowing = false;

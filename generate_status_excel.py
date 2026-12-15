@@ -162,7 +162,7 @@ tasks = [
 
     # Panel 6: Flutter Mobile Applications & Deployment
     (37, "Panel 6: Mobile Apps (Flutter)", "Flutter Apps Suite (4 Apps)", 
-     "Partner App (camsik-partner - 80%), Rider App (camsik-delivery - 75%), Customer App (camsik-user - 70%), Admin App (camsik-admin - 65%).", 
+     "Partner App (rsellers-partner - 80%), Rider App (rsellers-delivery - 75%), Customer App (rsellers-user - 70%), Admin App (rsellers-admin - 65%).", 
      "In Progress", "75%", "High", "Core workflows built; API integration testing."),
     (38, "Panel 6: Mobile Apps (Flutter)", "Play Store & App Store Release", 
      "Production AAB / IPA build generation, store listing assets, Google Play Console & Apple Developer submission.", 
@@ -259,7 +259,7 @@ ws_summary.column_dimensions['D'].width = 20
 ws_summary.column_dimensions['E'].width = 20
 ws_summary.column_dimensions['F'].width = 20
 
-ws_summary.cell(row=2, column=2, value="CAMSIK ECOSYSTEM — PANEL-WISE PROJECT REPORT").font = font_title
+ws_summary.cell(row=2, column=2, value="rsellers ECOSYSTEM — PANEL-WISE PROJECT REPORT").font = font_title
 ws_summary.cell(row=3, column=2, value=f"Generated on: {datetime.now().strftime('%d %B %Y')} | Codebase Reference: casmik").font = font_subtitle
 
 # KPI Cards
@@ -341,6 +341,6 @@ for c in range(2, 7):
 ws_summary.row_dimensions[current_row].height = 24
 
 # Save workbook
-output_path = "/Users/amankumar/Downloads/avadar_projects/cashify/camsik/Camsik_Project_Status_Report.xlsx"
+output_path = "/Users/amankumar/Downloads/avadar_projects/cashify/rsellers/rsellers_Project_Status_Report.xlsx"
 wb.save(output_path)
 print(f"Successfully generated: {output_path}")

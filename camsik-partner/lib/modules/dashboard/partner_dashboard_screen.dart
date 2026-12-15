@@ -73,12 +73,14 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
     final commissionRate =
         _stats?.commissionRate ?? (activeUser?.commission ?? 4.5);
 
-    final calculatedVolume =
-        widget.orders.fold<double>(0.0, (sum, o) => sum + o.finalPrice);
+    final calculatedVolume = widget.orders.fold<double>(
+      0.0,
+      (sum, o) => sum + o.finalPrice,
+    );
     final totalVolume =
         (_stats?.storeTradeVolume != null && _stats!.storeTradeVolume > 0)
-            ? _stats!.storeTradeVolume
-            : calculatedVolume;
+        ? _stats!.storeTradeVolume
+        : calculatedVolume;
 
     final completedOrders = widget.orders.filterCompleted();
     final completedCount =
@@ -90,9 +92,9 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
 
     final commissionEarned =
         (_stats?.totalCommissionEarned != null &&
-                _stats!.totalCommissionEarned > 0)
-            ? _stats!.totalCommissionEarned
-            : ((totalVolume * commissionRate) / 100);
+            _stats!.totalCommissionEarned > 0)
+        ? _stats!.totalCommissionEarned
+        : ((totalVolume * commissionRate) / 100);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -116,7 +118,11 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
                 totalVolume: totalVolume,
                 completedCount: completedCount,
                 totalUnitsCount: totalUnitsCount,
-                growthText: _stats?.momGrowth ?? (completedCount > 0 ? '+${((completedCount / (totalUnitsCount > 0 ? totalUnitsCount : 1)) * 100).toStringAsFixed(1)}% MoM' : '+0.0% MoM'),
+                growthText:
+                    _stats?.momGrowth ??
+                    (completedCount > 0
+                        ? '+${((completedCount / (totalUnitsCount > 0 ? totalUnitsCount : 1)) * 100).toStringAsFixed(1)}% MoM'
+                        : '+0.0% MoM'),
               ),
               SizedBox(height: 1.8.h),
 
@@ -146,14 +152,15 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
     );
   }
 
-  // 1. Top Bar: Store Icon + CAMSIK PARTNER / Store Dashboard + Bell + Avatar 'S'
+  // 1. Top Bar: Store Icon + oursellers PARTNER / Store Dashboard + Bell + Avatar 'S'
   Widget _buildTopBar(PartnerUser? user) {
-    final avatarLetter = (user?.name.isNotEmpty == true
-            ? user!.name[0]
-            : (user?.storeName.isNotEmpty == true
-                ? user!.storeName[0]
-                : 'S'))
-        .toUpperCase();
+    final avatarLetter =
+        (user?.name.isNotEmpty == true
+                ? user!.name[0]
+                : (user?.storeName.isNotEmpty == true
+                      ? user!.storeName[0]
+                      : 'S'))
+            .toUpperCase();
 
     return Row(
       children: [
@@ -193,7 +200,7 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'CAMSIK PARTNER',
+                'oursellers PARTNER',
                 style: TextStyle(
                   fontWeight: FontWeight.w900,
                   fontSize: 16.sp,
@@ -280,11 +287,7 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
     return Container(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF1E5BF8),
-            Color(0xFF2563EB),
-            Color(0xFF3B82F6),
-          ],
+          colors: [Color(0xFF1E5BF8), Color(0xFF2563EB), Color(0xFF3B82F6)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -437,7 +440,10 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
     );
   }
 
-  Widget _buildBarSilhouette({required double height, required double opacity}) {
+  Widget _buildBarSilhouette({
+    required double height,
+    required double opacity,
+  }) {
     return Container(
       width: 10,
       height: height,
@@ -1053,7 +1059,9 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
                                   ),
                                   TextSpan(
                                     text: CurrencyFormatter.format(
-                                      activeOrder.finalPrice > 0 ? activeOrder.finalPrice : activeOrder.quotedPrice,
+                                      activeOrder.finalPrice > 0
+                                          ? activeOrder.finalPrice
+                                          : activeOrder.quotedPrice,
                                     ),
                                     style: TextStyle(
                                       color: const Color(0xFF1E5BF8),
@@ -1129,7 +1137,9 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
                 badgeColor: const Color(0xFF059669),
                 onTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const PartnerRidersScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const PartnerRidersScreen(),
+                  ),
                 ),
               ),
             ),
@@ -1148,7 +1158,8 @@ class _PartnerDashboardScreenState extends State<PartnerDashboardScreen> {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => PartnerCustomersScreen(orders: widget.orders),
+                    builder: (_) =>
+                        PartnerCustomersScreen(orders: widget.orders),
                   ),
                 ),
               ),
@@ -1293,10 +1304,7 @@ class _MiniWavePainter extends CustomPainter {
   final Color lineColor;
   final Color fillColor;
 
-  const _MiniWavePainter({
-    required this.lineColor,
-    required this.fillColor,
-  });
+  const _MiniWavePainter({required this.lineColor, required this.fillColor});
 
   @override
   void paint(Canvas canvas, Size size) {

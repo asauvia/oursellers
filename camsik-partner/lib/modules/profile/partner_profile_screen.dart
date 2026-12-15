@@ -47,11 +47,8 @@ class _ProfileView extends StatelessWidget {
           ],
         ),
         content: Text(
-          'Are you sure you want to log out of your Camsik Partner portal session?',
-          style: TextStyle(
-            fontSize: 15.sp,
-            color: const Color(0xFF64748B),
-          ),
+          'Are you sure you want to log out of your oursellers Partner portal session?',
+          style: TextStyle(fontSize: 15.sp, color: const Color(0xFF64748B)),
         ),
         actions: [
           TextButton(
@@ -77,18 +74,14 @@ class _ProfileView extends StatelessWidget {
               Navigator.pop(ctx);
               await context.read<ProfileCubit>().logout();
               if (context.mounted) {
-                Navigator.of(context).pushNamedAndRemoveUntil(
-                  AppRoutes.login,
-                  (route) => false,
-                );
+                Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
               }
             },
             child: Text(
               'Confirm Log Out',
-              style: TextStyle(
-                fontSize: 14.5.sp,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 14.5.sp, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -187,7 +180,7 @@ class _ProfileView extends StatelessWidget {
                         ),
                         SizedBox(width: 1.5.w),
                         Text(
-                          'Verified Camsik Partner Hub',
+                          'Verified oursellers Partner Hub',
                           style: TextStyle(
                             color: const Color(0xFF059669),
                             fontSize: 14.sp,
@@ -218,7 +211,7 @@ class _ProfileView extends StatelessWidget {
                   'Email',
                   activeUser?.email.isNotEmpty == true
                       ? activeUser!.email
-                      : 'partner@camsik.com',
+                      : 'partner@oursellers.com',
                 ),
                 _buildInfoRow(
                   'City & State',
@@ -230,26 +223,22 @@ class _ProfileView extends StatelessWidget {
             SizedBox(height: 1.5.h),
 
             // Operating Parameters
-            _buildInfoCard(
-              'Operating Parameters',
-              Icons.tune_rounded,
-              [
-                _buildInfoRow(
-                  'Commission Rate',
-                  '${activeUser?.commission ?? 5.0}% per unit liquidated',
-                ),
-                _buildInfoRow(
-                  'Store Rating',
-                  '★ ${activeUser?.rating ?? 4.9} / 5.0 (Top Merchant)',
-                ),
-                _buildInfoRow(
-                  'Operating Pin Codes',
-                  activeUser?.pinCodes.isNotEmpty == true
-                      ? activeUser!.pinCodes.join(', ')
-                      : 'All Serviced Hubs',
-                ),
-              ],
-            ),
+            _buildInfoCard('Operating Parameters', Icons.tune_rounded, [
+              _buildInfoRow(
+                'Commission Rate',
+                '${activeUser?.commission ?? 5.0}% per unit liquidated',
+              ),
+              _buildInfoRow(
+                'Store Rating',
+                '★ ${activeUser?.rating ?? 4.9} / 5.0 (Top Merchant)',
+              ),
+              _buildInfoRow(
+                'Operating Pin Codes',
+                activeUser?.pinCodes.isNotEmpty == true
+                    ? activeUser!.pinCodes.join(', ')
+                    : 'All Serviced Hubs',
+              ),
+            ]),
 
             SizedBox(height: 1.5.h),
 
@@ -464,10 +453,7 @@ class _ProfileView extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: const Color(0xFF64748B),
-            ),
+            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF64748B)),
           ),
           Text(
             value,

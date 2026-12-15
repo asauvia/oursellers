@@ -4,8 +4,8 @@ export const dynamic = 'force-dynamic';
 
 // In-memory OTP storage for phone verification
 export const otpStore: Map<string, { otp: string; expiresAt: number }> =
-  (globalThis as any)._camsikOtpStore || new Map();
-(globalThis as any)._camsikOtpStore = otpStore;
+  (globalThis as any)._oursellersOtpStore || new Map();
+(globalThis as any)._oursellersOtpStore = otpStore;
 
 export async function POST(request: Request) {
   try {

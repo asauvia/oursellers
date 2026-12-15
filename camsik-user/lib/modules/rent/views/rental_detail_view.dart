@@ -67,14 +67,18 @@ class _RentalDetailViewState extends State<RentalDetailView> {
     final reviews = (c['reviewsCount'] as num?)?.toInt() ?? 80;
     final sensor = c['sensor'] as String? ?? '';
     final mount = c['mount'] as String? ?? '';
-    final gallery = (c['gallery'] as List?)?.map((e) => e.toString()).toList() ?? [c['image']?.toString() ?? 'assets/images/categories/dslr.png'];
-    final includedKit = (c['includedKit'] as List?)?.map((e) => e.toString()).toList() ?? [
-      'Camera Body with Sensor Cap',
-      '2x High Capacity Batteries',
-      'Dual-Bay Rapid Charger',
-      'High Speed Memory Card',
-      'Weatherproof Padded Hard Case',
-    ];
+    final gallery =
+        (c['gallery'] as List?)?.map((e) => e.toString()).toList() ??
+        [c['image']?.toString() ?? 'assets/images/categories/dslr.png'];
+    final includedKit =
+        (c['includedKit'] as List?)?.map((e) => e.toString()).toList() ??
+        [
+          'Camera Body with Sensor Cap',
+          '2x High Capacity Batteries',
+          'Dual-Bay Rapid Charger',
+          'High Speed Memory Card',
+          'Weatherproof Padded Hard Case',
+        ];
 
     final calc = _calculatePrice(dailyPrice, _rentalDays, deposit);
 
@@ -84,7 +88,10 @@ class _RentalDetailViewState extends State<RentalDetailView> {
         backgroundColor: Colors.white,
         foregroundColor: const Color(0xFF0F172A),
         elevation: 1,
-        title: Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+        title: Text(
+          name,
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: widget.onBack,
@@ -101,7 +108,7 @@ class _RentalDetailViewState extends State<RentalDetailView> {
               child: PageView.builder(
                 itemCount: gallery.length,
                 itemBuilder: (ctx, idx) => Center(
-                  child: CamsikSmartImage(
+                  child: oursellersSmartImage(
                     image: gallery[idx],
                     fit: BoxFit.contain,
                     iconSize: 64,
@@ -117,22 +124,41 @@ class _RentalDetailViewState extends State<RentalDetailView> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFE4E6),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     category.toUpperCase(),
-                    style: const TextStyle(color: Color(0xFFE11D48), fontSize: 10, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      color: Color(0xFFE11D48),
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 Row(
                   children: [
                     const Icon(Icons.star, color: Color(0xFFF59E0B), size: 16),
                     const SizedBox(width: 4),
-                    Text('$rating', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
-                    Text(' ($reviews reviews)', style: const TextStyle(color: Color(0xFF64748B), fontSize: 11)),
+                    Text(
+                      '$rating',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    ),
+                    Text(
+                      ' ($reviews reviews)',
+                      style: const TextStyle(
+                        color: Color(0xFF64748B),
+                        fontSize: 11,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -142,7 +168,11 @@ class _RentalDetailViewState extends State<RentalDetailView> {
             // Camera Title
             Text(
               name,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFF0F172A),
+              ),
             ),
             const SizedBox(height: 4),
             Text(
@@ -156,22 +186,37 @@ class _RentalDetailViewState extends State<RentalDetailView> {
               children: [
                 Text(
                   formatCurrency(dailyPrice),
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Color(0xFFE11D48)),
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFFE11D48),
+                  ),
                 ),
                 const Text(
                   ' / day',
-                  style: TextStyle(color: Color(0xFF64748B), fontSize: 14, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    color: Color(0xFF64748B),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     'Deposit: ${formatCurrency(deposit)}',
-                    style: const TextStyle(color: Color(0xFF475569), fontSize: 11, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      color: Color(0xFF475569),
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],
@@ -195,17 +240,28 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                     children: [
                       const Text(
                         'Select Rental Duration',
-                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFF0F172A),
+                        ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFE11D48),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
                           '$_rentalDays ${_rentalDays == 1 ? "Day" : "Days"} Selected',
-                          style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],
@@ -221,13 +277,19 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                           side: const BorderSide(color: Color(0xFFE2E8F0)),
                         ),
                         icon: const Icon(Icons.remove, size: 18),
-                        onPressed: _rentalDays > 1 ? () => setState(() => _rentalDays--) : null,
+                        onPressed: _rentalDays > 1
+                            ? () => setState(() => _rentalDays--)
+                            : null,
                       ),
                       Expanded(
                         child: Center(
                           child: Text(
                             '$_rentalDays ${_rentalDays == 1 ? "Day" : "Days"}',
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF0F172A),
+                            ),
                           ),
                         ),
                       ),
@@ -262,15 +324,40 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                   const SizedBox(height: 14),
 
                   // Live Multiplication Breakdown
-                  const Text('Price Calculation Breakdown:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF475569))),
+                  const Text(
+                    'Price Calculation Breakdown:',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                      color: Color(0xFF475569),
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   _buildCalcRow('Per Day Price', formatCurrency(dailyPrice)),
-                  _buildCalcRow('Rental Duration', '$_rentalDays ${_rentalDays == 1 ? "Day" : "Days"}'),
-                  _buildCalcRow('Multiplication (${formatCurrency(dailyPrice)} × $_rentalDays)', formatCurrency(calc['basePrice']), isHighlight: true),
+                  _buildCalcRow(
+                    'Rental Duration',
+                    '$_rentalDays ${_rentalDays == 1 ? "Day" : "Days"}',
+                  ),
+                  _buildCalcRow(
+                    'Multiplication (${formatCurrency(dailyPrice)} × $_rentalDays)',
+                    formatCurrency(calc['basePrice']),
+                    isHighlight: true,
+                  ),
                   if (calc['discountPercent'] > 0)
-                    _buildCalcRow('Multi-Day Discount (${calc['discountPercent']}%)', '-${formatCurrency(calc['discountAmount'])}', isDiscount: true),
-                  _buildCalcRow('Equipment Rental Subtotal', formatCurrency(calc['subtotal'])),
-                  _buildCalcRow('Refundable Security Deposit', '+${formatCurrency(deposit)}', isDeposit: true),
+                    _buildCalcRow(
+                      'Multi-Day Discount (${calc['discountPercent']}%)',
+                      '-${formatCurrency(calc['discountAmount'])}',
+                      isDiscount: true,
+                    ),
+                  _buildCalcRow(
+                    'Equipment Rental Subtotal',
+                    formatCurrency(calc['subtotal']),
+                  ),
+                  _buildCalcRow(
+                    'Refundable Security Deposit',
+                    '+${formatCurrency(deposit)}',
+                    isDeposit: true,
+                  ),
                   const SizedBox(height: 8),
                   const Divider(color: Color(0xFFFECDD3), height: 1),
                   const SizedBox(height: 10),
@@ -280,13 +367,31 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                       const Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Total Price Payable', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF0F172A))),
-                          Text('(Deposit refunded on return)', style: TextStyle(fontSize: 10, color: Color(0xFF059669), fontWeight: FontWeight.bold)),
+                          Text(
+                            'Total Price Payable',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w900,
+                              fontSize: 13,
+                              color: Color(0xFF0F172A),
+                            ),
+                          ),
+                          Text(
+                            '(Deposit refunded on return)',
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Color(0xFF059669),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ],
                       ),
                       Text(
                         formatCurrency(calc['grandTotal']),
-                        style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: Color(0xFFE11D48)),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 20,
+                          color: Color(0xFFE11D48),
+                        ),
                       ),
                     ],
                   ),
@@ -309,25 +414,47 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.inventory_2_outlined, color: Color(0xFF0F172A), size: 16),
+                      Icon(
+                        Icons.inventory_2_outlined,
+                        color: Color(0xFF0F172A),
+                        size: 16,
+                      ),
                       SizedBox(width: 8),
-                      Text('Complete Pro Production Kit Included:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                      Text(
+                        'Complete Pro Production Kit Included:',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 10),
-                  ...includedKit.map((item) => Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(Icons.check_circle, color: Color(0xFF059669), size: 15),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(item, style: const TextStyle(fontSize: 12, color: Color(0xFF334155))),
-                        ),
-                      ],
+                  ...includedKit.map(
+                    (item) => Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.check_circle,
+                            color: Color(0xFF059669),
+                            size: 15,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              item,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF334155),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  )),
+                  ),
                 ],
               ),
             ),
@@ -347,14 +474,30 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.verified_user_outlined, color: Color(0xFF059669), size: 16),
+                      Icon(
+                        Icons.verified_user_outlined,
+                        color: Color(0xFF059669),
+                        size: 16,
+                      ),
                       SizedBox(width: 8),
-                      Text('Camsik Rental Assurance', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF065F46))),
+                      Text(
+                        'oursellers Rental Assurance',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                          color: Color(0xFF065F46),
+                        ),
+                      ),
                     ],
                   ),
                   SizedBox(height: 6),
-                  Text('✓ Free doorstep delivery & return pickup\n✓ Sensor cleaned & optical bench calibrated before handover\n✓ 100% Refundable security deposit returned via UPI on return\n✓ 24/7 on-call technical shoot support',
-                    style: TextStyle(fontSize: 11, color: Color(0xFF166534), height: 1.4),
+                  Text(
+                    '✓ Free doorstep delivery & return pickup\n✓ Sensor cleaned & optical bench calibrated before handover\n✓ 100% Refundable security deposit returned via UPI on return\n✓ 24/7 on-call technical shoot support',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: Color(0xFF166534),
+                      height: 1.4,
+                    ),
                   ),
                 ],
               ),
@@ -370,11 +513,19 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFE11D48),
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   elevation: 4,
                 ),
                 onPressed: () => widget.onProceedToCheckout(_rentalDays, calc),
-                child: Text('Proceed to Checkout · ${formatCurrency(calc["grandTotal"])}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                child: Text(
+                  'Proceed to Checkout · ${formatCurrency(calc["grandTotal"])}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
               ),
             ),
           ],
@@ -401,19 +552,38 @@ class _RentalDetailViewState extends State<RentalDetailView> {
     );
   }
 
-  Widget _buildCalcRow(String label, String value, {bool isHighlight = false, bool isDiscount = false, bool isDeposit = false}) {
+  Widget _buildCalcRow(
+    String label,
+    String value, {
+    bool isHighlight = false,
+    bool isDiscount = false,
+    bool isDeposit = false,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2.5),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(fontSize: 11, color: isHighlight ? const Color(0xFF0F172A) : const Color(0xFF64748B), fontWeight: isHighlight ? FontWeight.bold : FontWeight.normal)),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              color: isHighlight
+                  ? const Color(0xFF0F172A)
+                  : const Color(0xFF64748B),
+              fontWeight: isHighlight ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
           Text(
             value,
             style: TextStyle(
               fontSize: 12,
               fontWeight: isHighlight ? FontWeight.w900 : FontWeight.bold,
-              color: isDiscount ? const Color(0xFF059669) : isDeposit ? const Color(0xFF4F46E5) : const Color(0xFF0F172A),
+              color: isDiscount
+                  ? const Color(0xFF059669)
+                  : isDeposit
+                  ? const Color(0xFF4F46E5)
+                  : const Color(0xFF0F172A),
             ),
           ),
         ],

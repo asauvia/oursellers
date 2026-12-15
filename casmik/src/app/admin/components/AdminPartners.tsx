@@ -25,7 +25,7 @@ const getInitialPartners = (): Partner[] => {
           return clean;
         }
       }
-    } catch {}
+    } catch { }
   }
   return [];
 };
@@ -41,7 +41,7 @@ export default function AdminPartners() {
           setPartnerList(data.partners);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
   const [query, setQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -266,8 +266,8 @@ export default function AdminPartners() {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: editingPartner.id, ...updated.find(p => p.id === editingPartner.id) }),
-        }).catch(() => {});
-      } catch {}
+        }).catch(() => { });
+      } catch { }
     } else {
       // Create new partner
       const newPartner: Partner = {
@@ -300,8 +300,8 @@ export default function AdminPartners() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(newPartner),
-        }).catch(() => {});
-      } catch {}
+        }).catch(() => { });
+      } catch { }
     }
 
     setIsFormOpen(false);
@@ -339,14 +339,14 @@ export default function AdminPartners() {
           { label: 'Active Partners', value: partnerList.filter(p => p.status === 'active').length, color: 'text-green-600', bg: 'bg-green-50' },
           { label: 'Pending Approval', value: partnerList.filter(p => p.status === 'pending').length, color: 'text-yellow-600', bg: 'bg-yellow-50' },
           { label: 'Total Orders', value: partnerList.reduce((s, p) => s + (p.totalOrders || 0), 0), color: 'text-blue-600', bg: 'bg-blue-50' },
-          { 
-            label: 'Total Payouts', 
+          {
+            label: 'Total Payouts',
             value: (() => {
               const val = partnerList.reduce((s, p) => s + (p.totalEarnings || 0), 0);
               return val >= 100000 ? `₹${(val / 100000).toFixed(1)}L` : `₹${val.toLocaleString('en-IN')}`;
-            })(), 
-            color: 'text-purple-600', 
-            bg: 'bg-purple-50' 
+            })(),
+            color: 'text-purple-600',
+            bg: 'bg-purple-50'
           },
         ].map(s => (
           <div key={s.label} className={`${s.bg} rounded-2xl p-4 border border-white`}>
@@ -402,11 +402,10 @@ export default function AdminPartners() {
                   <p className="text-xs text-gray-500">{partner.name} · {partner.phone}</p>
                   <p className="text-xs text-gray-400">{partner.city}, {partner.state}</p>
                 </div>
-                <span className={`text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${
-                  partner.status === 'active' ? 'bg-green-100 text-green-700' :
-                  partner.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
-                  partner.status === 'suspended' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600'
-                }`}>{partner.status}</span>
+                <span className={`text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${partner.status === 'active' ? 'bg-green-100 text-green-700' :
+                    partner.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                      partner.status === 'suspended' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600'
+                  }`}>{partner.status}</span>
               </div>
 
               {/* Commission Badge & Login Info */}
@@ -517,7 +516,7 @@ export default function AdminPartners() {
                     required
                     value={formStoreName}
                     onChange={e => setFormStoreName(e.target.value)}
-                    placeholder="e.g. Camsik Certified Hub Connaught Place"
+                    placeholder="e.g. oursellers Certified Hub Connaught Place"
                     className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
                   />
                 </div>
@@ -569,7 +568,7 @@ export default function AdminPartners() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setFormPassword(`Camsik@${Math.floor(1000 + Math.random() * 9000)}`)}
+                    onClick={() => setFormPassword(`oursellers@${Math.floor(1000 + Math.random() * 9000)}`)}
                     className="text-[11px] font-bold text-primary hover:underline"
                   >
                     Generate Random
@@ -811,11 +810,10 @@ export default function AdminPartners() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-xl font-black text-gray-900">{selected.storeName}</h3>
-                    <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                      selected.status === 'active' ? 'bg-green-100 text-green-700 border border-green-200' :
-                      selected.status === 'pending' ? 'bg-amber-100 text-amber-700 border border-amber-200 animate-pulse' :
-                      'bg-red-100 text-red-700 border border-red-200'
-                    }`}>
+                    <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${selected.status === 'active' ? 'bg-green-100 text-green-700 border border-green-200' :
+                        selected.status === 'pending' ? 'bg-amber-100 text-amber-700 border border-amber-200 animate-pulse' :
+                          'bg-red-100 text-red-700 border border-red-200'
+                      }`}>
                       {selected.status === 'pending' ? '⏳ Pending Approval' : selected.status.toUpperCase()}
                     </span>
                   </div>
@@ -917,9 +915,8 @@ export default function AdminPartners() {
                   <div className="bg-white p-3 rounded-xl border border-gray-200/70">
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-[11px] font-bold text-gray-500">📋 Business PAN Number</span>
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                        selected.documents?.panNumber ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
-                      }`}>
+                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${selected.documents?.panNumber ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
+                        }`}>
                         {selected.documents?.panNumber ? 'Provided' : 'Pending'}
                       </span>
                     </div>
@@ -944,9 +941,8 @@ export default function AdminPartners() {
                   <div className="bg-white p-3 rounded-xl border border-gray-200/70">
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-[11px] font-bold text-gray-500">📄 GST Number (GSTIN)</span>
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                        selected.documents?.gstNumber ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400'
-                      }`}>
+                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${selected.documents?.gstNumber ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400'
+                        }`}>
                         {selected.documents?.gstNumber ? 'Provided' : 'Optional'}
                       </span>
                     </div>

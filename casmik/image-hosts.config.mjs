@@ -5,7 +5,7 @@
 export const imageHosts = [
     {
         protocol: 'https',
-        hostname: 'camsik.com',
+        hostname: 'rsellers.com',
     },
     {
         protocol: 'https',

@@ -11,8 +11,8 @@ void main() {
     await SessionService.init();
   });
 
-  testWidgets('CamsikPartnerApp smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const CamsikPartnerApp());
-    expect(find.byType(CamsikPartnerApp), findsOneWidget);
+  testWidgets('oursellersPartnerApp smoke test', (WidgetTester tester) async {
+    await tester.pumpWidget(const oursellersPartnerApp());
+    expect(find.byType(oursellersPartnerApp), findsOneWidget);
   });
 }

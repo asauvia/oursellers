@@ -12,14 +12,19 @@ class HowItWorksSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'How Camsik ReCommerce Works',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF0F172A)),
+            'How oursellers ReCommerce Works',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+              color: Color(0xFF0F172A),
+            ),
           ),
           const SizedBox(height: 12),
           _buildStepCard(
             step: '01',
             title: 'Instant 60-Sec AI Valuation',
-            desc: 'Select your device model, answer category-specific condition questions and get a guaranteed quote.',
+            desc:
+                'Select your device model, answer category-specific condition questions and get a guaranteed quote.',
             icon: Icons.speed,
             color: const Color(0xFF059669),
           ),
@@ -27,7 +32,8 @@ class HowItWorksSection extends StatelessWidget {
           _buildStepCard(
             step: '02',
             title: 'Free Doorstep Verification',
-            desc: 'A verified Camsik camera technician visits your doorstep at your scheduled slot in 200+ cities.',
+            desc:
+                'A verified oursellers camera technician visits your doorstep at your scheduled slot in 200+ cities.',
             icon: Icons.doorbell_outlined,
             color: const Color(0xFF4F46E5),
           ),
@@ -35,7 +41,8 @@ class HowItWorksSection extends StatelessWidget {
           _buildStepCard(
             step: '03',
             title: 'Instant Spot UPI Transfer',
-            desc: 'Full payout credited directly to your bank account or UPI ID before the device leaves your hands.',
+            desc:
+                'Full payout credited directly to your bank account or UPI ID before the device leaves your hands.',
             icon: Icons.account_balance_wallet_outlined,
             color: const Color(0xFF7C3AED),
           ),
@@ -80,17 +87,31 @@ class HowItWorksSection extends StatelessWidget {
                     children: [
                       TextSpan(
                         text: 'STEP $step $kBullet ',
-                        style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          color: color,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       TextSpan(
                         text: title,
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0F172A),
+                        ),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(desc, style: const TextStyle(color: Color(0xFF64748B), fontSize: 11)),
+                Text(
+                  desc,
+                  style: const TextStyle(
+                    color: Color(0xFF64748B),
+                    fontSize: 11,
+                  ),
+                ),
               ],
             ),
           ),

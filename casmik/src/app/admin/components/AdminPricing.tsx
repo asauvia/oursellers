@@ -415,22 +415,20 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
       <div className="flex gap-2 p-1.5 bg-gray-100 rounded-2xl w-fit">
         <button
           onClick={() => setActiveTab('lenses')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${
-            activeTab === 'lenses'
+          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${activeTab === 'lenses'
               ? 'bg-white text-gray-900 shadow-sm'
               : 'text-gray-500 hover:text-gray-800'
-          }`}
+            }`}
         >
           <Camera size={16} className={activeTab === 'lenses' ? 'text-primary' : ''} />
           Camera Lenses ({lenses.length})
         </button>
         <button
           onClick={() => setActiveTab('questions')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${
-            activeTab === 'questions'
+          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${activeTab === 'questions'
               ? 'bg-white text-gray-900 shadow-sm'
               : 'text-gray-500 hover:text-gray-800'
-          }`}
+            }`}
         >
           <span>❓</span> Questions & Deductions ({questions.length})
         </button>
@@ -461,9 +459,8 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
               {lenses.map(lens => (
                 <div
                   key={lens.id}
-                  className={`bg-white rounded-2xl border p-5 shadow-sm transition-all hover:shadow-md ${
-                    lens.active ? 'border-gray-200' : 'border-gray-200/50 opacity-60'
-                  }`}
+                  className={`bg-white rounded-2xl border p-5 shadow-sm transition-all hover:shadow-md ${lens.active ? 'border-gray-200' : 'border-gray-200/50 opacity-60'
+                    }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="w-12 h-12 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center text-2xl flex-shrink-0">
@@ -475,11 +472,10 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                           {lens.type}
                         </span>
                         <span
-                          className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
-                            lens.active
+                          className={`text-[10px] font-black px-2 py-0.5 rounded-full ${lens.active
                               ? 'bg-green-100 text-green-700'
                               : 'bg-gray-100 text-gray-500'
-                          }`}
+                            }`}
                         >
                           {lens.active ? 'ACTIVE' : 'INACTIVE'}
                         </span>
@@ -501,11 +497,10 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => handleToggleLensActive(lens)}
-                        className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                          lens.active
+                        className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all ${lens.active
                             ? 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                             : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                        }`}
+                          }`}
                         title="Toggle Active"
                       >
                         {lens.active ? 'Disable' : 'Enable'}
@@ -575,11 +570,10 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                     setSelectedCategory(c.id);
                     fetchQuestions(c.id);
                   }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
-                    selectedCategory === c.id
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${selectedCategory === c.id
                       ? 'bg-primary text-white shadow-md shadow-primary/20 scale-[1.02]'
                       : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
-                  }`}
+                    }`}
                 >
                   <span>{c.icon}</span>
                   <span>{c.name}</span>
@@ -590,7 +584,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={async () => {
-                  if (confirm('Re-seed all 8 categories with the official Camsik diagnostic questions template?')) {
+                  if (confirm('Re-seed all 8 categories with the official oursellers diagnostic questions template?')) {
                     setLoadingQuestions(true);
                     try {
                       await fetch('/api/questions?reset=true');
@@ -653,147 +647,145 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
           {/* Questions List */}
           {!loadingQuestions && questions.length > 0 && (
             <div className="space-y-3">
-            {questions.map((q, qi) => (
-              <div key={q.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-                <div className="flex items-center">
-                  <button
-                    onClick={() => setExpandedQ(expandedQ === q.id ? null : q.id)}
-                    className="flex-1 flex items-center justify-between p-4 hover:bg-gray-50 transition-colors text-left"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-7 h-7 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xs font-black">
-                        {qi + 1}
-                      </div>
-                      <div>
-                        <p className="font-bold text-gray-900 text-sm">{q.question}</p>
-                        <p className="text-xs text-gray-500">
-                          {q.options.length} answer options · {q.active ? 'Active' : 'Inactive'}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                          q.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
-                        }`}
-                      >
-                        {q.active ? 'Active' : 'Inactive'}
-                      </span>
-                      {expandedQ === q.id ? (
-                        <ChevronUp size={16} className="text-gray-400" />
-                      ) : (
-                        <ChevronDown size={16} className="text-gray-400" />
-                      )}
-                    </div>
-                  </button>
-                  <div className="flex items-center gap-1 pr-3">
+              {questions.map((q, qi) => (
+                <div key={q.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                  <div className="flex items-center">
                     <button
-                      onClick={() => handleToggleActive(q.id)}
-                      className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-700 text-xs font-bold transition-colors"
-                      title="Toggle Active"
+                      onClick={() => setExpandedQ(expandedQ === q.id ? null : q.id)}
+                      className="flex-1 flex items-center justify-between p-4 hover:bg-gray-50 transition-colors text-left"
                     >
-                      {q.active ? '⏸' : '▶'}
+                      <div className="flex items-center gap-3">
+                        <div className="w-7 h-7 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xs font-black">
+                          {qi + 1}
+                        </div>
+                        <div>
+                          <p className="font-bold text-gray-900 text-sm">{q.question}</p>
+                          <p className="text-xs text-gray-500">
+                            {q.options.length} answer options · {q.active ? 'Active' : 'Inactive'}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`text-xs font-bold px-2 py-0.5 rounded-full ${q.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
+                            }`}
+                        >
+                          {q.active ? 'Active' : 'Inactive'}
+                        </span>
+                        {expandedQ === q.id ? (
+                          <ChevronUp size={16} className="text-gray-400" />
+                        ) : (
+                          <ChevronDown size={16} className="text-gray-400" />
+                        )}
+                      </div>
                     </button>
-                    <button
-                      onClick={() => handleDeleteQuestion(q.id)}
-                      className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors"
-                      title="Delete Question"
-                    >
-                      <Trash2 size={13} />
-                    </button>
-                  </div>
-                </div>
-
-                {expandedQ === q.id && (
-                  <div className="p-4 pt-0 border-t border-gray-100 space-y-2 mt-2">
-                    <div className="flex items-center justify-between py-2">
-                      <span className="text-xs font-bold text-gray-500 uppercase">Answer Options</span>
+                    <div className="flex items-center gap-1 pr-3">
                       <button
-                        onClick={() => setShowAddOption(q.id)}
-                        className="text-xs text-primary font-bold hover:underline flex items-center gap-1"
+                        onClick={() => handleToggleActive(q.id)}
+                        className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-700 text-xs font-bold transition-colors"
+                        title="Toggle Active"
                       >
-                        <Plus size={12} /> Add Option
+                        {q.active ? '⏸' : '▶'}
+                      </button>
+                      <button
+                        onClick={() => handleDeleteQuestion(q.id)}
+                        className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors"
+                        title="Delete Question"
+                      >
+                        <Trash2 size={13} />
                       </button>
                     </div>
+                  </div>
 
-                    <div className="space-y-2">
-                      {q.options.map(opt => (
-                        <div
-                          key={opt.id}
-                          className="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-gray-100/70 transition-colors"
+                  {expandedQ === q.id && (
+                    <div className="p-4 pt-0 border-t border-gray-100 space-y-2 mt-2">
+                      <div className="flex items-center justify-between py-2">
+                        <span className="text-xs font-bold text-gray-500 uppercase">Answer Options</span>
+                        <button
+                          onClick={() => setShowAddOption(q.id)}
+                          className="text-xs text-primary font-bold hover:underline flex items-center gap-1"
                         >
-                          <div className="flex items-center gap-2.5">
-                            <span className="text-lg">{opt.icon}</span>
-                            <div>
-                              <p className="text-xs font-bold text-gray-800">{opt.label}</p>
-                              {opt.description && (
-                                <p className="text-[11px] text-gray-500">{opt.description}</p>
+                          <Plus size={12} /> Add Option
+                        </button>
+                      </div>
+
+                      <div className="space-y-2">
+                        {q.options.map(opt => (
+                          <div
+                            key={opt.id}
+                            className="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-gray-100/70 transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span className="text-lg">{opt.icon}</span>
+                              <div>
+                                <p className="text-xs font-bold text-gray-800">{opt.label}</p>
+                                {opt.description && (
+                                  <p className="text-[11px] text-gray-500">{opt.description}</p>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              {editingOption?.optId === opt.id ? (
+                                <div className="flex items-center gap-1.5">
+                                  <input
+                                    type="number"
+                                    value={editingOption.adjustment}
+                                    onChange={e =>
+                                      setEditingOption(p =>
+                                        p ? { ...p, adjustment: Number(e.target.value) } : null
+                                      )
+                                    }
+                                    className="w-20 px-2 py-1 text-xs font-bold rounded-lg border border-primary focus:outline-none"
+                                  />
+                                  <button
+                                    onClick={handleAdjustmentSave}
+                                    className="p-1 rounded-lg bg-emerald-600 text-white"
+                                  >
+                                    <Save size={12} />
+                                  </button>
+                                  <button
+                                    onClick={() => setEditingOption(null)}
+                                    className="p-1 rounded-lg bg-gray-200 text-gray-600"
+                                  >
+                                    <X size={12} />
+                                  </button>
+                                </div>
+                              ) : (
+                                <button
+                                  onClick={() =>
+                                    setEditingOption({
+                                      qId: q.id,
+                                      optId: opt.id,
+                                      adjustment: opt.priceAdjustment,
+                                    })
+                                  }
+                                  className={`text-xs font-black px-2.5 py-1 rounded-lg ${opt.priceAdjustment === 0
+                                      ? 'bg-gray-200 text-gray-700'
+                                      : opt.priceAdjustment > 0
+                                        ? 'bg-green-100 text-green-700'
+                                        : 'bg-red-100 text-red-700'
+                                    }`}
+                                >
+                                  {opt.priceAdjustment > 0 ? '+' : ''}₹{opt.priceAdjustment.toLocaleString('en-IN')}
+                                </button>
                               )}
+
+                              <button
+                                onClick={() => handleDeleteOption(q.id, opt.id)}
+                                className="p-1 text-gray-400 hover:text-red-500"
+                              >
+                                <X size={12} />
+                              </button>
                             </div>
                           </div>
-
-                          <div className="flex items-center gap-2">
-                            {editingOption?.optId === opt.id ? (
-                              <div className="flex items-center gap-1.5">
-                                <input
-                                  type="number"
-                                  value={editingOption.adjustment}
-                                  onChange={e =>
-                                    setEditingOption(p =>
-                                      p ? { ...p, adjustment: Number(e.target.value) } : null
-                                    )
-                                  }
-                                  className="w-20 px-2 py-1 text-xs font-bold rounded-lg border border-primary focus:outline-none"
-                                />
-                                <button
-                                  onClick={handleAdjustmentSave}
-                                  className="p-1 rounded-lg bg-emerald-600 text-white"
-                                >
-                                  <Save size={12} />
-                                </button>
-                                <button
-                                  onClick={() => setEditingOption(null)}
-                                  className="p-1 rounded-lg bg-gray-200 text-gray-600"
-                                >
-                                  <X size={12} />
-                                </button>
-                              </div>
-                            ) : (
-                              <button
-                                onClick={() =>
-                                  setEditingOption({
-                                    qId: q.id,
-                                    optId: opt.id,
-                                    adjustment: opt.priceAdjustment,
-                                  })
-                                }
-                                className={`text-xs font-black px-2.5 py-1 rounded-lg ${
-                                  opt.priceAdjustment === 0
-                                    ? 'bg-gray-200 text-gray-700'
-                                    : opt.priceAdjustment > 0
-                                    ? 'bg-green-100 text-green-700'
-                                    : 'bg-red-100 text-red-700'
-                                }`}
-                              >
-                                {opt.priceAdjustment > 0 ? '+' : ''}₹{opt.priceAdjustment.toLocaleString('en-IN')}
-                              </button>
-                            )}
-
-                            <button
-                              onClick={() => handleDeleteOption(q.id, opt.id)}
-                              className="p-1 text-gray-400 hover:text-red-500"
-                            >
-                              <X size={12} />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+                  )}
+                </div>
+              ))}
+            </div>
           )}
         </div>
       )}

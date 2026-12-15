@@ -1,5 +1,5 @@
-# camsik_user
-Camsik User Official Mobile Application
+# oursellers_user
+oursellers User Official Mobile Application
 
 
 ## Getting Started

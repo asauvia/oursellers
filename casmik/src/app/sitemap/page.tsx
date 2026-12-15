@@ -1,18 +1,18 @@
 'use client';
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { 
-  Compass, 
-  Search, 
-  Smartphone, 
-  Laptop, 
-  Camera, 
-  Tablet, 
-  RefreshCw, 
-  Truck, 
-  ShieldCheck, 
-  FileText, 
-  ExternalLink, 
+import {
+  Compass,
+  Search,
+  Smartphone,
+  Laptop,
+  Camera,
+  Tablet,
+  RefreshCw,
+  Truck,
+  ShieldCheck,
+  FileText,
+  ExternalLink,
   ChevronRight,
   UserCheck,
   Building2,
@@ -39,12 +39,12 @@ interface SitemapCategory {
 
 const sitemapData: SitemapCategory[] = [
   {
-    title: 'Core & About Camsik',
+    title: 'Core & About oursellers',
     icon: <Building2 className="w-5 h-5 text-purple-400" />,
     description: 'Main landing pages, company philosophy, and operating models',
     links: [
       { label: 'Home Page', path: '/', desc: 'Live recommerce marketplace, instant quote engine, and certified refurbished deals' },
-      { label: 'Why Camsik', path: '/why-camsik', desc: 'Trust pillars, 45-point testing, DoD data wiping, and comparison chart', badge: 'Core' },
+      { label: 'Why oursellers', path: '/why-oursellers', desc: 'Trust pillars, 45-point testing, DoD data wiping, and comparison chart', badge: 'Core' },
       { label: 'How It Works', path: '/how-it-works', desc: 'Step-by-step walkthrough for selling, buying, and free doorstep pickup' },
       { label: 'FAQ', path: '/faq', desc: 'Answers to frequently asked questions on payouts, grading, and warranty' },
       { label: 'Contact Us', path: '/contact-us', desc: 'Mumbai headquarters address, WhatsApp support, phone, and inquiry forms' },
@@ -155,13 +155,13 @@ export default function SitemapPage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-semibold mb-4">
                 <Compass size={14} className="text-purple-400" />
-                EXPLORE ALL CAMSIK PLATFORM ROUTES
+                EXPLORE ALL oursellers PLATFORM ROUTES
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
                 Platform Sitemap
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Complete structured directory of all pages, selling categories, refurbished collections, portals, and legal disclosures on the Camsik ReCommerce platform.
+                Complete structured directory of all pages, selling categories, refurbished collections, portals, and legal disclosures on the oursellers ReCommerce platform.
               </p>
             </div>
 

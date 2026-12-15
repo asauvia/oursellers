@@ -37,7 +37,7 @@ const stats = [
   },
 ];
 
-export default function CamsikTrustScore() {
+export default function oursellersTrustScore() {
   return (
     <section className="py-10 lg:py-14 bg-slate-900 text-white relative overflow-hidden border-b border-slate-800">
       {/* Background glow accents */}

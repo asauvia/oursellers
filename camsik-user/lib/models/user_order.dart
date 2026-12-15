@@ -40,14 +40,18 @@ class UserOrder {
   });
 
   factory UserOrder.fromJson(Map<String, dynamic> json) {
-    final type = (json['type'] ?? json['order_type'] ?? 'sell').toString().toLowerCase();
+    final type = (json['type'] ?? json['order_type'] ?? 'sell')
+        .toString()
+        .toLowerCase();
     final rawStatus = (json['status'] ?? 'Order Placed').toString();
     final normalized = rawStatus.toLowerCase().trim().replaceAll(' ', '_');
 
     String displayStatus = rawStatus;
     int calculatedStep = 0;
 
-    if (normalized == 'created' || normalized == 'new' || normalized == 'order_placed') {
+    if (normalized == 'created' ||
+        normalized == 'new' ||
+        normalized == 'order_placed') {
       displayStatus = 'Order Placed';
       calculatedStep = 0;
     } else if (normalized == 'assigned' || normalized == 'partner_assigned') {
@@ -89,7 +93,7 @@ class UserOrder {
           ]
         : [
             'Order Placed & Confirmed',
-            'Camsik Partner Assigned',
+            'oursellers Partner Assigned',
             'Pickup Scheduled / Executive Dispatched',
             'Device Inspected & Handover',
             'Payout Disbursed / Order Completed',
@@ -97,26 +101,45 @@ class UserOrder {
 
     final int finalStep = calculatedStep.clamp(0, timelineSteps.length - 1);
 
-    final amountNum = json['amount'] ?? json['final_price'] ?? json['quoted_price'] ?? 0;
+    final amountNum =
+        json['amount'] ?? json['final_price'] ?? json['quoted_price'] ?? 0;
     final int amount = (amountNum is num) ? amountNum.toInt() : 0;
 
     return UserOrder(
       id: json['id'] ?? 'ord-${DateTime.now().millisecondsSinceEpoch}',
-      orderNumber: json['orderNumber'] ?? json['order_number'] ?? 'CSM-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
+      orderNumber:
+          json['orderNumber'] ??
+          json['order_number'] ??
+          'CSM-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
       type: type,
-      device: json['deviceName'] ?? json['device'] ?? json['device_name'] ?? 'Tech Device',
+      device:
+          json['deviceName'] ??
+          json['device'] ??
+          json['device_name'] ??
+          'Tech Device',
       amount: amount,
       status: displayStatus,
       rawStatus: rawStatus,
       otp: json['otp']?.toString() ?? '1234',
-      date: json['pickupDate'] ?? json['pickup_date'] ?? json['createdAt'] ?? 'Today',
+      date:
+          json['pickupDate'] ??
+          json['pickup_date'] ??
+          json['createdAt'] ??
+          'Today',
       pickupDate: json['pickupDate'] ?? json['pickup_date'],
       pickupSlot: json['pickupSlot'] ?? json['pickup_slot'],
-      address: json['customerAddress'] ?? json['customer_address'] ?? json['address'] ?? 'Registered Address',
-      paymentMethod: json['paymentMethod'] ?? json['payment_status'] ?? 'Instant UPI',
+      address:
+          json['customerAddress'] ??
+          json['customer_address'] ??
+          json['address'] ??
+          'Registered Address',
+      paymentMethod:
+          json['paymentMethod'] ?? json['payment_status'] ?? 'Instant UPI',
       partnerName: json['partnerName'] ?? json['partner_name'],
-      deliveryAgentName: json['deliveryAgentName'] ?? json['delivery_agent_name'],
-      deliveryAgentPhone: json['deliveryAgentPhone'] ?? json['delivery_agent_phone'],
+      deliveryAgentName:
+          json['deliveryAgentName'] ?? json['delivery_agent_name'],
+      deliveryAgentPhone:
+          json['deliveryAgentPhone'] ?? json['delivery_agent_phone'],
       timelineSteps: timelineSteps,
       currentStep: finalStep,
     );

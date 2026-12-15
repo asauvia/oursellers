@@ -142,7 +142,7 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> with SingleTick
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                initialValue: selectedCat,
+                initialValue: _categories.any((c) => c.id == selectedCat) ? selectedCat : null,
                 decoration: const InputDecoration(labelText: 'Parent Category', border: OutlineInputBorder()),
                 items: _categories.map((c) => DropdownMenuItem(value: c.id, child: Text(c.name))).toList(),
                 onChanged: (v) => setModalState(() => selectedCat = v ?? selectedCat),
@@ -168,6 +168,7 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> with SingleTick
                 };
                 setState(() => _brands.add(AdminBrand.fromJson(newBrand)));
                 await _catalogRepository.addBrand(newBrand);
+                if (!mounted) return;
                 Helpers.showSuccessSnackbar('Success', 'Brand $name added!');
               },
               child: const Text('Add Brand'),
@@ -200,14 +201,14 @@ class _AdminCatalogScreenState extends State<AdminCatalogScreen> with SingleTick
                 ),
                 const SizedBox(height: 10),
                 DropdownButtonFormField<String>(
-                  initialValue: selectedBrand,
+                  initialValue: _brands.any((b) => b.id == selectedBrand) ? selectedBrand : null,
                   decoration: const InputDecoration(labelText: 'Brand', border: OutlineInputBorder()),
                   items: _brands.map((b) => DropdownMenuItem(value: b.id, child: Text(b.name))).toList(),
                   onChanged: (v) => setModalState(() => selectedBrand = v ?? selectedBrand),
                 ),
                 const SizedBox(height: 10),
                 DropdownButtonFormField<String>(
-                  initialValue: selectedCat,
+                  initialValue: _categories.any((c) => c.id == selectedCat) ? selectedCat : null,
                   decoration: const InputDecoration(labelText: 'Category', border: OutlineInputBorder()),
                   items: _categories.map((c) => DropdownMenuItem(value: c.id, child: Text(c.name))).toList(),
                   onChanged: (v) => setModalState(() => selectedCat = v ?? selectedCat),

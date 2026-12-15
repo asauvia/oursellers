@@ -73,7 +73,7 @@ export async function GET(request: Request) {
       dashboard: {
         partnerId: partner?.id || partnerId,
         partnerName: partner?.name || 'Partner',
-        storeName: partner?.storeName || 'Camsik Store Hub',
+        storeName: partner?.storeName || 'oursellers Store Hub',
         rating: partner?.rating ?? 4.9,
         storeTradeVolume,
         momGrowth,

@@ -12,7 +12,7 @@ const LOCAL_BLACKLIST_PATTERNS = [
 ];
 
 export class LocalVerificationProvider implements DeviceVerificationProvider {
-  name = 'Camsik Local Validation Engine';
+  name = 'oursellers Local Validation Engine';
 
   isAvailable(): boolean {
     return true; // Always available without third-party API key
@@ -117,7 +117,7 @@ export class LocalVerificationProvider implements DeviceVerificationProvider {
         osVersion: input.deviceDetailsFromApp.osVersion,
         deviceType: 'Smartphone',
       };
-      notes.push('Device information retrieved via Camsik Mobile Diagnostics.');
+      notes.push('Device information retrieved via oursellers Mobile Diagnostics.');
     } else if (tacInfo) {
       detectedDevice = {
         brand: tacInfo.brand,
@@ -163,7 +163,7 @@ export class LocalVerificationProvider implements DeviceVerificationProvider {
     if (isBlacklisted) {
       blacklistStatus = 'blacklisted';
       blacklistRecord = {
-        source: 'Camsik Anti-Fraud Registry / Local Database',
+        source: 'oursellers Anti-Fraud Registry / Local Database',
         date: new Date().toISOString(),
         reason: 'Reported lost, stolen, or flagged in device history registry.',
       };

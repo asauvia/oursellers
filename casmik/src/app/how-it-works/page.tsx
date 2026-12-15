@@ -8,8 +8,8 @@ import SafeAndReliableSection from '@/app/components/SafeAndReliableSection';
 import CamsikTrustScore from '@/app/components/CamsikTrustScore';
 
 export const metadata = {
-  title: 'How It Works — Camsik Device Buyback, Refurbished Sales & Exchange Process',
-  description: 'Learn how to sell, trade-in, or buy certified smartphones, laptops, MacBooks, tablets, and DSLR cameras on Camsik with instant online quote, free doorstep pickup, and instant bank transfer.',
+  title: 'How It Works — oursellers Device Buyback, Refurbished Sales & Exchange Process',
+  description: 'Learn how to sell, trade-in, or buy certified smartphones, laptops, MacBooks, tablets, and DSLR cameras on oursellers with instant online quote, free doorstep pickup, and instant bank transfer.',
 };
 
 export default function HowItWorksPage() {
@@ -35,10 +35,10 @@ export default function HowItWorksPage() {
               FAST, FAIR &amp; TRANSPARENT
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
-              How Camsik Works
+              How oursellers Works
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Selling, exchanging, or buying pre-owned gadgets in India used to mean haggling with local shops or dealing with unverified online buyers. Camsik makes it effortless, transparent, and completely risk-free across smartphones, laptops, tablets, and cameras.
+              Selling, exchanging, or buying pre-owned gadgets in India used to mean haggling with local shops or dealing with unverified online buyers. oursellers makes it effortless, transparent, and completely risk-free across smartphones, laptops, tablets, and cameras.
             </p>
           </div>
         </div>

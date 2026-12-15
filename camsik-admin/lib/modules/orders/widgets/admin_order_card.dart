@@ -26,42 +26,49 @@ class AdminOrderCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Text(
-                        order.orderNumber.isNotEmpty ? order.orderNumber : order.id,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 14,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: order.type == 'rent'
-                              ? const Color(0xFFF43F5E).withValues(alpha: 0.12)
-                              : order.type == 'repair'
-                                  ? const Color(0xFFF59E0B).withValues(alpha: 0.12)
-                                  : AppColors.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          order.type.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            color: order.type == 'rent'
-                                ? const Color(0xFFF43F5E)
-                                : order.type == 'repair'
-                                    ? const Color(0xFFF59E0B)
-                                    : AppColors.primary,
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            order.orderNumber.isNotEmpty ? order.orderNumber : order.id,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: order.type == 'rent'
+                                ? const Color(0xFFF43F5E).withValues(alpha: 0.12)
+                                : order.type == 'repair'
+                                    ? const Color(0xFFF59E0B).withValues(alpha: 0.12)
+                                    : AppColors.primary.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            order.type.toUpperCase(),
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: order.type == 'rent'
+                                  ? const Color(0xFFF43F5E)
+                                  : order.type == 'repair'
+                                      ? const Color(0xFFF59E0B)
+                                      : AppColors.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     CurrencyFormatter.format(order.finalPrice),
                     style: const TextStyle(

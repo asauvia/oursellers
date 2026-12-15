@@ -47,7 +47,9 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
     super.initState();
     _nameController = TextEditingController(text: widget.userProfile.name);
     _phoneController = TextEditingController(text: widget.userProfile.phone);
-    _addressController = TextEditingController(text: widget.userProfile.address);
+    _addressController = TextEditingController(
+      text: widget.userProfile.address,
+    );
     _cityController = TextEditingController(text: 'Mumbai');
     _pincodeController = TextEditingController(text: '401107');
   }
@@ -62,19 +64,35 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
     super.dispose();
   }
 
-  Widget _buildCalcRow(String label, String value, {bool isHighlight = false, bool isDeposit = false}) {
+  Widget _buildCalcRow(
+    String label,
+    String value, {
+    bool isHighlight = false,
+    bool isDeposit = false,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2.5),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(fontSize: 11, color: isHighlight ? const Color(0xFF0F172A) : const Color(0xFF64748B), fontWeight: isHighlight ? FontWeight.bold : FontWeight.normal)),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              color: isHighlight
+                  ? const Color(0xFF0F172A)
+                  : const Color(0xFF64748B),
+              fontWeight: isHighlight ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
           Text(
             value,
             style: TextStyle(
               fontSize: 12,
               fontWeight: isHighlight ? FontWeight.w900 : FontWeight.bold,
-              color: isDeposit ? const Color(0xFF4F46E5) : const Color(0xFF0F172A),
+              color: isDeposit
+                  ? const Color(0xFF4F46E5)
+                  : const Color(0xFF0F172A),
             ),
           ),
         ],
@@ -89,7 +107,9 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
 
     if (name.isEmpty || phone.isEmpty || address.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please fill Name, Phone and Delivery Address.')),
+        const SnackBar(
+          content: Text('Please fill Name, Phone and Delivery Address.'),
+        ),
       );
       return;
     }
@@ -124,15 +144,19 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
       'shootPurpose': _shootPurpose,
       'pickupDate': _shootDate,
       'pickupSlot': '10:00 AM – 1:00 PM',
-      'notes': 'Rental booking for ${widget.rentalDays} days. Deposit: ${formatCurrency(deposit)}. Shoot: $_shootPurpose.',
+      'notes':
+          'Rental booking for ${widget.rentalDays} days. Deposit: ${formatCurrency(deposit)}. Shoot: $_shootPurpose.',
     };
 
-    final pinRes = await ApiService.checkPincodeServiceability(_pincodeController.text.trim());
+    final pinRes = await ApiService.checkPincodeServiceability(
+      _pincodeController.text.trim(),
+    );
     if (pinRes['serviceable'] == false) {
       final unserviceableData = {
         ...orderData,
         'status': 'unserviceable',
-        'notes': 'Unserviceable Area Rental Request. PIN: ${_pincodeController.text.trim()}',
+        'notes':
+            'Unserviceable Area Rental Request. PIN: ${_pincodeController.text.trim()}',
       };
       await ApiService.createOrder(unserviceableData);
 
@@ -142,9 +166,18 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          icon: const Icon(Icons.location_off_rounded, color: Colors.orange, size: 48),
-          title: const Text('Coverage Notice', style: TextStyle(fontWeight: FontWeight.w900)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          icon: const Icon(
+            Icons.location_off_rounded,
+            color: Colors.orange,
+            size: 48,
+          ),
+          title: const Text(
+            'Coverage Notice',
+            style: TextStyle(fontWeight: FontWeight.w900),
+          ),
           content: const Text(
             'Thanks for your request, we will soon come and start servicing in your area.',
             textAlign: TextAlign.center,
@@ -156,7 +189,10 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
                 Navigator.pop(ctx);
                 Navigator.pop(context);
               },
-              child: const Text('OK', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text(
+                'OK',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         ),
@@ -176,7 +212,9 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
         context: context,
         barrierDismissible: false,
         builder: (dialogCtx) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -186,10 +224,17 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
                   color: Color(0xFFFFE4E6),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle, color: Color(0xFFE11D48), size: 40),
+                child: const Icon(
+                  Icons.check_circle,
+                  color: Color(0xFFE11D48),
+                  size: 40,
+                ),
               ),
               const SizedBox(height: 16),
-              const Text('Rental Booking Placed!', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              const Text(
+                'Rental Booking Placed!',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
               Text(
                 'Your camera kit will be calibrated and delivered to $address.',
@@ -206,8 +251,26 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Order: ${userOrder.orderNumber}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
-                    Text('OTP: ${userOrder.otp}', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFE11D48), fontSize: 12)),
+                    Flexible(
+                      child: Text(
+                        'Order: ${userOrder.orderNumber}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'OTP: ${userOrder.otp}',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFFE11D48),
+                        fontSize: 12,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -218,13 +281,18 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFE11D48),
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   onPressed: () {
                     Navigator.pop(dialogCtx);
                     Navigator.pop(context);
                   },
-                  child: const Text('View in My Bookings', style: TextStyle(fontWeight: FontWeight.bold)),
+                  child: const Text(
+                    'View in My Bookings',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
             ],
@@ -248,7 +316,10 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
         backgroundColor: Colors.white,
         foregroundColor: const Color(0xFF0F172A),
         elevation: 1,
-        title: const Text('Rental Checkout', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+        title: const Text(
+          'Rental Checkout',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: widget.onBack,
@@ -272,29 +343,60 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
                   Container(
                     width: 50,
                     height: 50,
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                    child: CamsikSmartImage(image: c['image'], fit: BoxFit.contain, iconSize: 26, iconColor: const Color(0xFFE11D48)),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: oursellersSmartImage(
+                      image: c['image'],
+                      fit: BoxFit.contain,
+                      iconSize: 26,
+                      iconColor: const Color(0xFFE11D48),
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-                        Text('Duration: ${widget.rentalDays} Days · Multiplier: ${formatCurrency(dailyPrice)}/day', style: const TextStyle(color: Color(0xFF64748B), fontSize: 11)),
+                        Text(
+                          name,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
+                        ),
+                        Text(
+                          'Duration: ${widget.rentalDays} Days · Multiplier: ${formatCurrency(dailyPrice)}/day',
+                          style: const TextStyle(
+                            color: Color(0xFF64748B),
+                            fontSize: 11,
+                          ),
+                        ),
                       ],
                     ),
                   ),
                   Text(
                     formatCurrency(calc['grandTotal']),
-                    style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFE11D48), fontSize: 14),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFFE11D48),
+                      fontSize: 14,
+                    ),
                   ),
                 ],
               ),
             ),
 
             const SizedBox(height: 20),
-            const Text('Customer & Delivery Information', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: Color(0xFF0F172A))),
+            const Text(
+              'Customer & Delivery Information',
+              style: TextStyle(
+                fontWeight: FontWeight.w900,
+                fontSize: 14,
+                color: Color(0xFF0F172A),
+              ),
+            ),
             const SizedBox(height: 12),
 
             // Form inputs
@@ -303,7 +405,9 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
               decoration: InputDecoration(
                 labelText: 'Full Name *',
                 prefixIcon: const Icon(Icons.person_outline, size: 20),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -313,7 +417,9 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
               decoration: InputDecoration(
                 labelText: 'Contact Phone Number *',
                 prefixIcon: const Icon(Icons.phone_outlined, size: 20),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -323,7 +429,9 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
               decoration: InputDecoration(
                 labelText: 'Delivery / Shoot Location Address *',
                 prefixIcon: const Icon(Icons.location_on_outlined, size: 20),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -334,7 +442,9 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
                     controller: _cityController,
                     decoration: InputDecoration(
                       labelText: 'City',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                 ),
@@ -345,7 +455,9 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                       labelText: 'Pincode',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                 ),
@@ -353,46 +465,79 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
             ),
 
             const SizedBox(height: 16),
-            const Text('Verification ID Proof (Required for Rental)', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+            const Text(
+              'Verification ID Proof (Required for Rental)',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+            ),
             const SizedBox(height: 8),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: ['Aadhaar Card', 'Driving License', 'Passport', 'Voter ID'].map((idType) {
-                  final isSel = _idProofType == idType;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(
-                      label: Text(idType),
-                      selected: isSel,
-                      onSelected: (s) => setState(() => _idProofType = idType),
-                      selectedColor: const Color(0xFF0F172A),
-                      labelStyle: TextStyle(color: isSel ? Colors.white : const Color(0xFF0F172A), fontSize: 11, fontWeight: FontWeight.bold),
-                    ),
-                  );
-                }).toList(),
+                children:
+                    [
+                      'Aadhaar Card',
+                      'Driving License',
+                      'Passport',
+                      'Voter ID',
+                    ].map((idType) {
+                      final isSel = _idProofType == idType;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: Text(idType),
+                          selected: isSel,
+                          onSelected: (s) =>
+                              setState(() => _idProofType = idType),
+                          selectedColor: const Color(0xFF0F172A),
+                          labelStyle: TextStyle(
+                            color: isSel
+                                ? Colors.white
+                                : const Color(0xFF0F172A),
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      );
+                    }).toList(),
               ),
             ),
 
             const SizedBox(height: 16),
-            const Text('Shoot Purpose', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+            const Text(
+              'Shoot Purpose',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+            ),
             const SizedBox(height: 8),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: ['Wedding / Event', 'Commercial / Ad', 'Short Film', 'Travel / Documentary', 'Personal'].map((purpose) {
-                  final isSel = _shootPurpose == purpose;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(
-                      label: Text(purpose),
-                      selected: isSel,
-                      onSelected: (s) => setState(() => _shootPurpose = purpose),
-                      selectedColor: const Color(0xFFE11D48),
-                      labelStyle: TextStyle(color: isSel ? Colors.white : const Color(0xFF0F172A), fontSize: 11, fontWeight: FontWeight.bold),
-                    ),
-                  );
-                }).toList(),
+                children:
+                    [
+                      'Wedding / Event',
+                      'Commercial / Ad',
+                      'Short Film',
+                      'Travel / Documentary',
+                      'Personal',
+                    ].map((purpose) {
+                      final isSel = _shootPurpose == purpose;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: Text(purpose),
+                          selected: isSel,
+                          onSelected: (s) =>
+                              setState(() => _shootPurpose = purpose),
+                          selectedColor: const Color(0xFFE11D48),
+                          labelStyle: TextStyle(
+                            color: isSel
+                                ? Colors.white
+                                : const Color(0xFF0F172A),
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      );
+                    }).toList(),
               ),
             ),
 
@@ -407,14 +552,34 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
               ),
               child: Column(
                 children: [
-                  _buildCalcRow('Equipment Rental (${calc["basePrice"]} - ${calc["discountAmount"]})', formatCurrency(calc['subtotal'])),
-                  _buildCalcRow('Refundable Security Deposit', formatCurrency(deposit), isDeposit: true),
+                  _buildCalcRow(
+                    'Equipment Rental (${calc["basePrice"]} - ${calc["discountAmount"]})',
+                    formatCurrency(calc['subtotal']),
+                  ),
+                  _buildCalcRow(
+                    'Refundable Security Deposit',
+                    formatCurrency(deposit),
+                    isDeposit: true,
+                  ),
                   const Divider(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Total Amount Payable', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14)),
-                      Text(formatCurrency(calc['grandTotal']), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: Color(0xFFE11D48))),
+                      const Text(
+                        'Total Amount Payable',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14,
+                        ),
+                      ),
+                      Text(
+                        formatCurrency(calc['grandTotal']),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 18,
+                          color: Color(0xFFE11D48),
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -429,13 +594,28 @@ class _RentalCheckoutViewState extends State<RentalCheckoutView> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFE11D48),
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   elevation: 4,
                 ),
                 onPressed: _isSubmitting ? null : _handleRentalOrderSubmit,
                 child: _isSubmitting
-                    ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
-                    : const Text('Confirm & Place Rental Order', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2.5,
+                        ),
+                      )
+                    : const Text(
+                        'Confirm & Place Rental Order',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
               ),
             ),
           ],

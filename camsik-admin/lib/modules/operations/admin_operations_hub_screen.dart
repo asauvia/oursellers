@@ -39,7 +39,11 @@ class AdminOperationsHubScreen extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
-                  BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 12, offset: const Offset(0, 4)),
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.15),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
                 ],
               ),
               child: Row(
@@ -52,7 +56,11 @@ class AdminOperationsHubScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(color: AppColors.primary, width: 2),
                     ),
-                    child: const Icon(Icons.shield_rounded, color: Colors.white, size: 28),
+                    child: const Icon(
+                      Icons.shield_rounded,
+                      color: Colors.white,
+                      size: 28,
+                    ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -61,21 +69,38 @@ class AdminOperationsHubScreen extends StatelessWidget {
                       children: [
                         Text(
                           user?.name ?? 'Super Administrator',
-                          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Colors.white),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w900,
+                            fontSize: 16,
+                            color: Colors.white,
+                          ),
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          user?.email ?? 'admin@camsik.com',
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                          user?.email ?? 'admin@oursellers.com',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF94A3B8),
+                          ),
                         ),
                         const SizedBox(height: 6),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.primary,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text('FULL SYSTEM ACCESS', style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold)),
+                          child: const Text(
+                            'FULL SYSTEM ACCESS',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -88,11 +113,19 @@ class AdminOperationsHubScreen extends StatelessWidget {
             // Active Server Status Ribbon
             InkWell(
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminServerSettingsScreen()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const AdminServerSettingsScreen(),
+                  ),
+                );
               },
               borderRadius: BorderRadius.circular(14),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(14),
@@ -103,20 +136,48 @@ class AdminOperationsHubScreen extends StatelessWidget {
                     Container(
                       width: 10,
                       height: 10,
-                      decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
+                      decoration: const BoxDecoration(
+                        color: AppColors.success,
+                        shape: BoxShape.circle,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Active Target Server', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.textMuted)),
-                          Text(ApiConstants.serverUrl, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                          const Text(
+                            'Active Target Server',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.textMuted,
+                            ),
+                          ),
+                          Text(
+                            ApiConstants.serverUrl,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primary,
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    const Text('Change', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary)),
-                    const Icon(Icons.chevron_right, size: 18, color: AppColors.primary),
+                    const Text(
+                      'Change',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    const Icon(
+                      Icons.chevron_right,
+                      size: 18,
+                      color: AppColors.primary,
+                    ),
                   ],
                 ),
               ),
@@ -125,7 +186,12 @@ class AdminOperationsHubScreen extends StatelessWidget {
 
             const Text(
               'PEOPLE & FIELD LOGISTICS',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textMuted, letterSpacing: 0.5),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textMuted,
+                letterSpacing: 0.5,
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -134,8 +200,14 @@ class AdminOperationsHubScreen extends StatelessWidget {
               icon: Icons.storefront_rounded,
               iconColor: AppColors.primary,
               title: 'Partner Stores Network',
-              subtitle: 'Manage partner store hubs, KYC verification & commissions',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Scaffold(body: AdminPartnersScreen()))),
+              subtitle:
+                  'Manage partner store hubs, KYC verification & commissions',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const Scaffold(body: AdminPartnersScreen()),
+                ),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -144,8 +216,14 @@ class AdminOperationsHubScreen extends StatelessWidget {
               icon: Icons.two_wheeler_rounded,
               iconColor: AppColors.warning,
               title: 'Delivery Fleet Logistics',
-              subtitle: 'Field executive riders, active duty status & dispatch assignments',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Scaffold(body: AdminFleetScreen()))),
+              subtitle:
+                  'Field executive riders, active duty status & dispatch assignments',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const Scaffold(body: AdminFleetScreen()),
+                ),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -154,14 +232,23 @@ class AdminOperationsHubScreen extends StatelessWidget {
               icon: Icons.people_alt_rounded,
               iconColor: const Color(0xFF6366F1),
               title: 'Customer Directory',
-              subtitle: 'Registered buyers and sellers, order volume & contact links',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminCustomersScreen())),
+              subtitle:
+                  'Registered buyers and sellers, order volume & contact links',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminCustomersScreen()),
+              ),
             ),
             const SizedBox(height: 24),
 
             const Text(
               'FINANCE & LOGISTICS CONTROL',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textMuted, letterSpacing: 0.5),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textMuted,
+                letterSpacing: 0.5,
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -171,7 +258,10 @@ class AdminOperationsHubScreen extends StatelessWidget {
               iconColor: AppColors.success,
               title: 'Wallet & Payouts',
               subtitle: 'Review & approve partner & rider payout withdrawals',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPayoutsScreen())),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminPayoutsScreen()),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -180,8 +270,12 @@ class AdminOperationsHubScreen extends StatelessWidget {
               icon: Icons.percent_rounded,
               iconColor: const Color(0xFFEC4899),
               title: 'Coupons & Promo Offers',
-              subtitle: 'Create promotional discount codes & manage active vouchers',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminCouponsScreen())),
+              subtitle:
+                  'Create promotional discount codes & manage active vouchers',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminCouponsScreen()),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -191,7 +285,10 @@ class AdminOperationsHubScreen extends StatelessWidget {
               iconColor: const Color(0xFF0EA5E9),
               title: 'Serviceable Pincodes',
               subtitle: 'Add or remove serviceable doorstep delivery pin zones',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPincodesScreen())),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminPincodesScreen()),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -200,14 +297,25 @@ class AdminOperationsHubScreen extends StatelessWidget {
               icon: Icons.psychology_alt_rounded,
               iconColor: const Color(0xFF6366F1),
               title: 'Pricing & Diagnostic Questions',
-              subtitle: 'Diagnostic condition questions, options & valuation deduction rules',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminDiagnosticQuestionsScreen())),
+              subtitle:
+                  'Diagnostic condition questions, options & valuation deduction rules',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AdminDiagnosticQuestionsScreen(),
+                ),
+              ),
             ),
             const SizedBox(height: 24),
 
             const Text(
               'SUPPORT & BROADCAST TOOLS',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textMuted, letterSpacing: 0.5),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textMuted,
+                letterSpacing: 0.5,
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -216,8 +324,14 @@ class AdminOperationsHubScreen extends StatelessWidget {
               icon: Icons.support_agent_rounded,
               iconColor: const Color(0xFFF97316),
               title: 'Support Tickets',
-              subtitle: 'Customer & partner support tickets, resolutions & chat replies',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminSupportTicketsScreen())),
+              subtitle:
+                  'Customer & partner support tickets, resolutions & chat replies',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AdminSupportTicketsScreen(),
+                ),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -226,8 +340,14 @@ class AdminOperationsHubScreen extends StatelessWidget {
               icon: Icons.campaign_rounded,
               iconColor: const Color(0xFF8B5CF6),
               title: 'Push Notifications',
-              subtitle: 'Broadcast alerts to Customers, Partners, or Delivery riders',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPushNotificationsScreen())),
+              subtitle:
+                  'Broadcast alerts to Customers, Partners, or Delivery riders',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AdminPushNotificationsScreen(),
+                ),
+              ),
             ),
             const SizedBox(height: 10),
 
@@ -237,7 +357,13 @@ class AdminOperationsHubScreen extends StatelessWidget {
               iconColor: const Color(0xFF64748B),
               title: 'System & Admin Profile',
               subtitle: 'Security credentials, platform configuration & logout',
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Scaffold(body: AdminProfileScreen(user: user)))),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      Scaffold(body: AdminProfileScreen(user: user)),
+                ),
+              ),
             ),
             const SizedBox(height: 24),
           ],
@@ -264,7 +390,11 @@ class AdminOperationsHubScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppColors.border),
           boxShadow: [
-            BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 4, offset: const Offset(0, 2)),
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.02),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
           ],
         ),
         child: Row(
@@ -283,13 +413,30 @@ class AdminOperationsHubScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textPrimary)),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
                   const SizedBox(height: 2),
-                  Text(subtitle, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.textMuted),
+            const Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 14,
+              color: AppColors.textMuted,
+            ),
           ],
         ),
       ),

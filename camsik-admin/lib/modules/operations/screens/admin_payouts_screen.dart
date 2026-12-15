@@ -73,6 +73,7 @@ class _AdminPayoutsScreenState extends State<AdminPayoutsScreen> {
                 'status': 'approved',
                 'transactionRef': utr,
               });
+              if (!mounted) return;
               if (success) {
                 Helpers.showSuccessSnackbar('Success', 'Payout approved with UTR: $utr');
                 _loadPayouts();
@@ -92,6 +93,7 @@ class _AdminPayoutsScreenState extends State<AdminPayoutsScreen> {
       'id': payout.id,
       'status': 'rejected',
     });
+    if (!mounted) return;
     if (success) {
       Helpers.showSuccessSnackbar('Rejected', 'Payout request marked as rejected');
       _loadPayouts();
@@ -102,7 +104,11 @@ class _AdminPayoutsScreenState extends State<AdminPayoutsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _payouts.where((p) => _filter == 'all' || p.status == _filter).toList();
+    final filtered = _payouts.where((p) {
+      if (_filter == 'all') return true;
+      if (_filter == 'paid') return p.status == 'paid' || p.status == 'approved';
+      return p.status == _filter;
+    }).toList();
 
     final totalPending = _payouts.where((p) => p.status == 'pending').fold<double>(0, (s, p) => s + p.amount);
 

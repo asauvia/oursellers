@@ -29,7 +29,7 @@ export class IMEIInfoProvider implements DeviceVerificationProvider {
         ...localReport,
         notes: [
           ...localReport.notes,
-          'IMEI.info integration unconfigured or disabled; executed via Camsik Local Validation Engine.',
+          'IMEI.info integration unconfigured or disabled; executed via oursellers Local Validation Engine.',
         ],
       };
     }
@@ -149,7 +149,7 @@ export class IMEIInfoProvider implements DeviceVerificationProvider {
         ...fallbackReport,
         notes: [
           ...fallbackReport.notes,
-          'External IMEI provider currently unreachable; completed safely with Camsik Local Validation Engine.',
+          'External IMEI provider currently unreachable; completed safely with oursellers Local Validation Engine.',
         ],
       };
     }

@@ -4,18 +4,18 @@ import { getDatabase } from '@/lib/mongodb';
 
 // Global in-memory cache for fast session & report lookup (survives Next.js HMR)
 const globalStore = globalThis as unknown as {
-  __camsik_verification_sessions__?: Map<string, DeviceVerificationSession>;
-  __camsik_verification_reports__?: Map<string, DeviceVerificationReport>;
+  __oursellers_verification_sessions__?: Map<string, DeviceVerificationSession>;
+  __oursellers_verification_reports__?: Map<string, DeviceVerificationReport>;
 };
 
-const activeSessions = globalStore.__camsik_verification_sessions__ || new Map<string, DeviceVerificationSession>();
-const completedReports = globalStore.__camsik_verification_reports__ || new Map<string, DeviceVerificationReport>();
+const activeSessions = globalStore.__oursellers_verification_sessions__ || new Map<string, DeviceVerificationSession>();
+const completedReports = globalStore.__oursellers_verification_reports__ || new Map<string, DeviceVerificationReport>();
 
-if (!globalStore.__camsik_verification_sessions__) {
-  globalStore.__camsik_verification_sessions__ = activeSessions;
+if (!globalStore.__oursellers_verification_sessions__) {
+  globalStore.__oursellers_verification_sessions__ = activeSessions;
 }
-if (!globalStore.__camsik_verification_reports__) {
-  globalStore.__camsik_verification_reports__ = completedReports;
+if (!globalStore.__oursellers_verification_reports__) {
+  globalStore.__oursellers_verification_reports__ = completedReports;
 }
 
 const SESSION_TTL_MS = 10 * 60 * 1000; // 10 minutes

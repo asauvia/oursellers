@@ -51,7 +51,7 @@ class HomeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 1. TOP HERO BANNER (DARK BACKGROUND)
-              CamsikFullWidthBannerCarousel(
+              oursellersFullWidthBannerCarousel(
                 banners: banners,
                 onBannerTap: onNavigateToSellWithCategory,
                 onBrowseDeals: () => onNavigateToTab(2),
@@ -108,7 +108,7 @@ class HomeScreen extends StatelessWidget {
 
                     const SizedBox(height: 22),
 
-                    // CAMSIK QUALITY & TRUST GUARANTEE
+                    // oursellers QUALITY & TRUST GUARANTEE
                     const TrustScorecard(),
 
                     const SizedBox(height: 24),
@@ -128,8 +128,8 @@ class HomeScreen extends StatelessWidget {
 
                     const SizedBox(height: 24),
 
-                    // WHY CAMSIK SECTION
-                    const WhyCamsikSection(),
+                    // WHY oursellers SECTION
+                    const WhyoursellersSection(),
 
                     const SizedBox(height: 36),
                   ],

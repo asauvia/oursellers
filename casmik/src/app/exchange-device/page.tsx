@@ -459,7 +459,7 @@ interface CouponOption {
 
 const availableCoupons: CouponOption[] = [
   {
-    code: 'CAMSIK500',
+    code: 'oursellers500',
     title: 'Flat ₹500 Instant Discount',
     discount: 500,
     description: 'Instant welcome credit on any exchange upgrade',
@@ -505,7 +505,7 @@ export default function ExchangeDevicePage() {
     Lenses: cameraQuestions,
   });
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const exchangeBonus = 3000; // Guaranteed Camsik bonus
+  const exchangeBonus = 3000; // Guaranteed oursellers bonus
 
   // Step 3 & 4: Dynamic Upgrade Products Catalog & Selection
   const [refurbishedCatalog, setRefurbishedCatalog] = useState<RefurbishedProduct[]>([]);
@@ -570,7 +570,7 @@ export default function ExchangeDevicePage() {
               category: cat,
               brand: brandName,
               name: m.name,
-              image: m.image || '/assets/images/phones/generic.png',
+              image: m.image || '/assets/images/refurbished/iphone-15-pro.png',
               basePrice: Number(m.basePrice) || 30000,
               specs: Array.isArray(m.storages) && m.storages.length > 0 ? m.storages.join(' / ') : 'Certified trade-in',
             };
@@ -647,14 +647,14 @@ export default function ExchangeDevicePage() {
 
     // Load city if stored in localStorage
     try {
-      const savedCity = localStorage.getItem('camsik_city');
+      const savedCity = localStorage.getItem('oursellers_city');
       if (savedCity) {
         const parsed = JSON.parse(savedCity);
         if (parsed?.name && parsed.name !== 'All Cities') {
           setCustomerCity(parsed.name);
         }
       }
-    } catch {}
+    } catch { }
   }, []);
 
   // ── Diagnostics questions resolver based on chosen old device & category ──
@@ -789,7 +789,7 @@ export default function ExchangeDevicePage() {
       handleApplyCoupon(match);
       setCustomCouponInput('');
     } else {
-      setCouponError('Invalid coupon code. Try CAMSIK500 or UPGRADE1000');
+      setCouponError('Invalid coupon code. Try oursellers500 or UPGRADE1000');
     }
   };
 
@@ -860,13 +860,13 @@ export default function ExchangeDevicePage() {
             const list = JSON.parse(localStorage.getItem('casmik_orders_v1') || '[]');
             localStorage.setItem('casmik_orders_v1', JSON.stringify([unserviceableOrder, ...list]));
             window.dispatchEvent(new Event('casmik_orders_updated'));
-          } catch {}
+          } catch { }
         }
         await fetch('/api/orders', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(unserviceableOrder),
-        }).catch(() => {});
+        }).catch(() => { });
 
         setShowUnserviceableModal(true);
         return;
@@ -891,39 +891,39 @@ export default function ExchangeDevicePage() {
         balanceOwedToUser > 0
           ? 'Doorstep Payout to Customer (Cash/UPI)'
           : paymentPreference === 'delivery'
-          ? 'Pay on Handover (Cash/UPI)'
-          : paymentPreference === 'online'
-          ? 'Prepaid Online'
-          : 'No-Cost EMI',
+            ? 'Pay on Handover (Cash/UPI)'
+            : paymentPreference === 'online'
+              ? 'Prepaid Online'
+              : 'No-Cost EMI',
       paymentStatus: paymentPreference === 'online' ? 'paid' : 'pay_on_delivery',
       oldDevice: selectedOldDevice
         ? {
-            brand: selectedOldDevice.brand,
-            model: selectedOldDevice.name,
-            image: selectedOldDevice.image,
-            category: selectedOldDevice.category,
-            conditionSummary: 'Verified 5-Point Trade-In Diagnostics',
-            valuation: oldDeviceNetValuation,
-            exchangeBonus,
-          }
+          brand: selectedOldDevice.brand,
+          model: selectedOldDevice.name,
+          image: selectedOldDevice.image,
+          category: selectedOldDevice.category,
+          conditionSummary: 'Verified 5-Point Trade-In Diagnostics',
+          valuation: oldDeviceNetValuation,
+          exchangeBonus,
+        }
         : undefined,
       newDevice: selectedUpgradeProduct
         ? {
-            id: selectedUpgradeProduct.id,
-            brand: selectedUpgradeProduct.brand,
-            model: selectedUpgradeProduct.model,
-            storage: selectedUpgradeProduct.storage,
-            color: selectedUpgradeProduct.color,
-            condition: selectedUpgradeProduct.condition,
-            price: selectedUpgradeProduct.sellingPrice,
-            originalPrice: selectedUpgradeProduct.originalPrice,
-            warranty: selectedUpgradeProduct.warranty,
-            batteryHealth: selectedUpgradeProduct.batteryHealth,
-            image:
-              selectedUpgradeProduct.gallery && selectedUpgradeProduct.gallery[0]
-                ? selectedUpgradeProduct.gallery[0]
-                : selectedUpgradeProduct.image,
-          }
+          id: selectedUpgradeProduct.id,
+          brand: selectedUpgradeProduct.brand,
+          model: selectedUpgradeProduct.model,
+          storage: selectedUpgradeProduct.storage,
+          color: selectedUpgradeProduct.color,
+          condition: selectedUpgradeProduct.condition,
+          price: selectedUpgradeProduct.sellingPrice,
+          originalPrice: selectedUpgradeProduct.originalPrice,
+          warranty: selectedUpgradeProduct.warranty,
+          batteryHealth: selectedUpgradeProduct.batteryHealth,
+          image:
+            selectedUpgradeProduct.gallery && selectedUpgradeProduct.gallery[0]
+              ? selectedUpgradeProduct.gallery[0]
+              : selectedUpgradeProduct.image,
+        }
         : undefined,
       upgradePrice: upgradeDevicePrice,
       tradeInCredit: oldDeviceNetValuation,
@@ -999,13 +999,12 @@ export default function ExchangeDevicePage() {
                     <React.Fragment key={s.key}>
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-xs transition-all shrink-0 ${
-                            isCurrent
+                          className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-xs transition-all shrink-0 ${isCurrent
                               ? 'bg-emerald-600 text-white ring-4 ring-emerald-100 shadow-sm'
                               : isPast
-                              ? 'bg-slate-900 text-white'
-                              : 'bg-slate-100 text-slate-400'
-                          }`}
+                                ? 'bg-slate-900 text-white'
+                                : 'bg-slate-100 text-slate-400'
+                            }`}
                         >
                           {isPast ? <Check size={15} strokeWidth={3} /> : s.num}
                         </div>
@@ -1076,11 +1075,10 @@ export default function ExchangeDevicePage() {
                     key={tab.key}
                     type="button"
                     onClick={() => setOldCategoryFilter(tab.key)}
-                    className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
-                      oldCategoryFilter === tab.key
+                    className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${oldCategoryFilter === tab.key
                         ? 'bg-slate-900 text-white shadow-md'
                         : 'bg-slate-100/90 text-slate-600 hover:bg-slate-200/80'
-                    }`}
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -1214,11 +1212,10 @@ export default function ExchangeDevicePage() {
                                 key={opt.label}
                                 type="button"
                                 onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt.adj }))}
-                                className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
-                                  isSelected
+                                className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${isSelected
                                     ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 shadow-xs'
                                     : 'border-slate-200 bg-white hover:border-slate-300'
-                                }`}
+                                  }`}
                               >
                                 <div>
                                   <div className="flex items-center justify-between mb-1.5">
@@ -1391,11 +1388,10 @@ export default function ExchangeDevicePage() {
                     key={tab.key}
                     type="button"
                     onClick={() => setNewCategoryFilter(tab.key)}
-                    className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
-                      newCategoryFilter === tab.key
+                    className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${newCategoryFilter === tab.key
                         ? 'bg-slate-900 text-white shadow-md'
                         : 'bg-slate-100/90 text-slate-600 hover:bg-slate-200/80'
-                    }`}
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -1582,7 +1578,7 @@ export default function ExchangeDevicePage() {
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm font-semibold text-emerald-900 mt-1">
-                      Your old device valuation (₹{totalTradeInCredit.toLocaleString('en-IN')}) is higher than this upgrade price! 
+                      Your old device valuation (₹{totalTradeInCredit.toLocaleString('en-IN')}) is higher than this upgrade price!
                       <span className="font-bold underline ml-1">
                         Remaining balance of ₹{(totalTradeInCredit - selectedUpgradeProduct.sellingPrice).toLocaleString('en-IN')} will be paid directly after receiving and inspecting your device at your doorstep.
                       </span>
@@ -1638,11 +1634,10 @@ export default function ExchangeDevicePage() {
                           key={`${selectedUpgradeProduct.id}-thumb-${idx}`}
                           type="button"
                           onClick={() => setActiveImageIndex(idx)}
-                          className={`w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-slate-50 p-2 border transition-all flex items-center justify-center cursor-pointer shrink-0 ${
-                            isSelected
+                          className={`w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-slate-50 p-2 border transition-all flex items-center justify-center cursor-pointer shrink-0 ${isSelected
                               ? 'border-emerald-500 ring-2 ring-emerald-500/20 bg-white shadow-md'
                               : 'border-slate-200 hover:border-slate-300 bg-white/50'
-                          }`}
+                            }`}
                         >
                           <img
                             src={img}
@@ -1719,11 +1714,10 @@ export default function ExchangeDevicePage() {
                               key={cond}
                               type="button"
                               onClick={() => handleSelectConditionGrade(cond)}
-                              className={`relative p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between group ${
-                                isSelected
+                              className={`relative p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between group ${isSelected
                                   ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 shadow-md'
                                   : 'border-slate-200 bg-white hover:border-slate-300'
-                              }`}
+                                }`}
                             >
                               <div className="flex items-center justify-between mb-1">
                                 <span className={`text-xs font-black ${isSelected ? 'text-slate-900' : 'text-slate-700'}`}>
@@ -1767,11 +1761,10 @@ export default function ExchangeDevicePage() {
                                 key={unit.id}
                                 type="button"
                                 onClick={() => handleSwitchUnit(unit)}
-                                className={`w-full p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                                  isSelected
+                                className={`w-full p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${isSelected
                                     ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/20 shadow-xs'
                                     : 'border-slate-200 bg-white hover:border-slate-300'
-                                }`}
+                                  }`}
                               >
                                 <div className="flex items-center gap-3 min-w-0">
                                   <div className="w-11 h-11 rounded-xl bg-slate-100 p-1 flex items-center justify-center shrink-0 border border-slate-200/60">
@@ -2160,11 +2153,10 @@ export default function ExchangeDevicePage() {
                       return (
                         <div
                           key={c.code}
-                          className={`p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
-                            isApplied
+                          className={`p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${isApplied
                               ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500'
                               : 'border-slate-200 bg-slate-50/70 hover:border-slate-300'
-                          }`}
+                            }`}
                         >
                           <div>
                             <div className="flex items-center gap-2">
@@ -2179,11 +2171,10 @@ export default function ExchangeDevicePage() {
                           <button
                             type="button"
                             onClick={() => (isApplied ? setAppliedCoupon(null) : handleApplyCoupon(c))}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition-all ${
-                              isApplied
+                            className={`px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition-all ${isApplied
                                 ? 'bg-slate-900 text-white'
                                 : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            }`}
+                              }`}
                           >
                             {isApplied ? 'Applied' : 'Apply'}
                           </button>
@@ -2247,7 +2238,7 @@ export default function ExchangeDevicePage() {
                     </div>
 
                     <div className="flex justify-between items-center text-emerald-700">
-                      <span className="font-medium">Special Camsik Exchange Bonus</span>
+                      <span className="font-medium">Special oursellers Exchange Bonus</span>
                       <span className="font-bold">
                         - ₹{exchangeBonus.toLocaleString('en-IN')}
                       </span>
@@ -2344,7 +2335,7 @@ export default function ExchangeDevicePage() {
                   <span className="font-bold">- ₹{confirmedOrder.tradeInCredit.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between text-emerald-700">
-                  <span>Special Camsik Exchange Bonus:</span>
+                  <span>Special oursellers Exchange Bonus:</span>
                   <span className="font-bold">- ₹{confirmedOrder.exchangeBonus.toLocaleString('en-IN')}</span>
                 </div>
                 {confirmedOrder.couponDiscount > 0 && (

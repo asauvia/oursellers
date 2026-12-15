@@ -16,7 +16,7 @@ interface AppNotification {
 const mockNotifications: AppNotification[] = [
   {
     id: 'notif-1',
-    title: 'Welcome to Camsik! 🎉',
+    title: 'Welcome to oursellers! 🎉',
     body: 'Sell old cameras, buy certified refurbished gear or rent DSLR/lenses at best rates.',
     type: 'general',
     timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
@@ -33,7 +33,7 @@ const mockNotifications: AppNotification[] = [
   {
     id: 'notif-3',
     title: 'Weekend Rental Offer 📸',
-    body: 'Get 15% off on Sony A7 IV and Canon EOS R5 rentals this weekend. Use code CAMSIK15.',
+    body: 'Get 15% off on Sony A7 IV and Canon EOS R5 rentals this weekend. Use code oursellers15.',
     type: 'offer',
     timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
     read: false,
@@ -84,7 +84,7 @@ export async function POST(request: Request) {
 
     const newNotif: AppNotification = {
       id: `notif-${Date.now()}`,
-      title: body.title || 'Camsik Alert',
+      title: body.title || 'oursellers Alert',
       body: body.body || body.message || '',
       type: body.type || 'general',
       phone: body.phone,

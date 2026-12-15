@@ -1,18 +1,18 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { 
-  Star, 
-  Layout, 
-  Smartphone, 
-  Truck, 
-  Handshake, 
-  Plus, 
-  Edit2, 
-  Trash2, 
-  Save, 
-  X, 
-  Check, 
-  RotateCcw, 
+import {
+  Star,
+  Layout,
+  Smartphone,
+  Truck,
+  Handshake,
+  Plus,
+  Edit2,
+  Trash2,
+  Save,
+  X,
+  Check,
+  RotateCcw,
   ExternalLink,
   ShieldCheck,
   TrendingUp,
@@ -121,7 +121,7 @@ const cmsModules: Record<CMSSection, { id: CMSModule; label: string; icon: strin
     { id: 'banners', label: 'Hero Banners', icon: '🖼️', description: 'Homepage carousel banners for all categories and promotions' },
     { id: 'hero', label: 'Hero Content', icon: '✨', description: 'Headline, subtext, badge and action buttons' },
     { id: 'stats', label: 'Trust Statistics', icon: '📊', description: 'Customer count, payout volume, ratings and service milestones' },
-    { id: 'why', label: 'Why Camsik', icon: '💡', description: 'Trust cards, security guarantees and feature highlights' },
+    { id: 'why', label: 'Why oursellers', icon: '💡', description: 'Trust cards, security guarantees and feature highlights' },
     { id: 'howItWorks', label: 'How It Works', icon: '🔄', description: '3-step simple selling, buying and exchange workflow' },
     { id: 'testimonials', label: 'Testimonials', icon: '⭐', description: 'Verified customer ratings, reviews and device feedback' },
     { id: 'faqs', label: 'FAQs', icon: '❓', description: 'Frequently asked customer questions and detailed answers' },
@@ -189,7 +189,7 @@ const initialBanners: BannerItem[] = [
     subtitle: 'Sony, Canon, Nikon & LUMIX gear for spot cash with shutter verification',
     cta: 'Sell Camera',
     ctaLink: '/sell-device-get-quote?cat=cat-dslr',
-    image: 'https://camsik.com/img/Category/a44c5d48-0f22-4db2-bef9-f0edb0fb54f7.png',
+    image: 'https://oursellers.com/img/Category/a44c5d48-0f22-4db2-bef9-f0edb0fb54f7.png',
     active: true,
   },
   {
@@ -281,11 +281,11 @@ const initialHeroData: Record<CMSSection, HeroData> = {
     primaryCtaLink: '/sell-device-get-quote',
     secondaryCta: 'Browse Refurbished',
     secondaryCtaLink: '/buy-refurbished',
-    badge: 'Download the CAMSIK App',
+    badge: 'Download the oursellers App',
     trustNote: 'Available on Google Play Store & Apple App Store',
   },
   partner: {
-    headline: 'Welcome to CAMSIK Partner Portal',
+    headline: 'Welcome to oursellers Partner Portal',
     subtext: 'Manage store orders, device inspections, inventory transfers and daily commission payouts seamlessly.',
     primaryCta: 'View Pending Orders',
     primaryCtaLink: '/partner',
@@ -302,7 +302,7 @@ const initialHeroData: Record<CMSSection, HeroData> = {
     secondaryCta: 'Agent Profile',
     secondaryCtaLink: '/delivery',
     badge: 'Field Inspection Executive',
-    trustNote: 'Always carry your official CAMSIK ID badge & diagnostic testing kit',
+    trustNote: 'Always carry your official oursellers ID badge & diagnostic testing kit',
   },
 };
 
@@ -405,7 +405,7 @@ const initialTestimonials: TestimonialItem[] = [
     rating: 5,
     device: 'MacBook Air M2 16GB',
     service: 'Sell',
-    review: 'Selling on local marketplaces is a headache with lowballers. Camsik gave me genuine resale value with zero haggling and picked it up from my apartment.',
+    review: 'Selling on local marketplaces is a headache with lowballers. oursellers gave me genuine resale value with zero haggling and picked it up from my apartment.',
     active: true,
   },
   {
@@ -445,7 +445,7 @@ const initialFAQs: FAQItem[] = [
     id: 1,
     portal: 'website',
     category: 'Valuation & Pricing',
-    q: 'How does Camsik calculate the price of my phone, laptop, or camera?',
+    q: 'How does oursellers calculate the price of my phone, laptop, or camera?',
     a: 'Our proprietary pricing engine analyzes live secondary market demand across India, hardware specifications, cosmetic grading, battery health, shutter actuations, and included original accessories to guarantee the highest market payout.',
     active: true,
   },
@@ -487,7 +487,7 @@ const initialFAQs: FAQItem[] = [
     portal: 'app',
     category: 'App Support',
     q: 'How do I track my assigned pickup agent in the app?',
-    a: 'Open the Camsik app, go to "Track Order", and you will see your agent’s contact details and real-time live map location 1 hour prior to your scheduled slot.',
+    a: 'Open the oursellers app, go to "Track Order", and you will see your agent’s contact details and real-time live map location 1 hour prior to your scheduled slot.',
     active: true,
   },
   // Partner FAQ
@@ -511,31 +511,31 @@ const initialFAQs: FAQItem[] = [
 ];
 
 const initialBranding: BrandingData = {
-  brandName: 'CAMSIK',
+  brandName: 'oursellers',
   tagline: 'Turn Your Old Devices Into Instant Cash',
   logoLetter: 'C',
   primaryColor: '#00c853',
-  supportEmail: 'sellatcamsik@gmail.com',
+  supportEmail: 'sellatoursellers@gmail.com',
   supportPhone: '+91 98765 43210',
 };
 
 const initialFooter: FooterData = {
-  aboutText: 'Camsik is India’s leading trusted re-commerce platform for selling, buying, and exchanging smartphones, laptops, tablets, and professional camera equipment with instant spot payments and doorstep service.',
-  address: 'Camsik Tech Hub, 4th Floor, 80 Feet Road, Koramangala 4th Block, Bengaluru, Karnataka 560034',
+  aboutText: 'oursellers is India’s leading trusted re-commerce platform for selling, buying, and exchanging smartphones, laptops, tablets, and professional camera equipment with instant spot payments and doorstep service.',
+  address: 'oursellers Tech Hub, 4th Floor, 80 Feet Road, Koramangala 4th Block, Bengaluru, Karnataka 560034',
   phone: '+91 98765 43210',
-  email: 'sellatcamsik@gmail.com',
+  email: 'sellatoursellers@gmail.com',
   hours: 'Mon - Sun: 9:00 AM - 9:00 PM IST',
-  copyright: '© 2026 Camsik Electronics Pvt. Ltd. All rights reserved.',
-  facebook: 'https://facebook.com/camsik',
-  twitter: 'https://twitter.com/camsik',
-  instagram: 'https://instagram.com/camsik',
-  youtube: 'https://youtube.com/camsik',
+  copyright: '© 2026 oursellers Electronics Pvt. Ltd. All rights reserved.',
+  facebook: 'https://facebook.com/oursellers',
+  twitter: 'https://twitter.com/oursellers',
+  instagram: 'https://instagram.com/oursellers',
+  youtube: 'https://youtube.com/oursellers',
 };
 
 export default function AdminCMS() {
   const [activePanel, setActivePanel] = useState<CMSSection>('website');
   const [activeModule, setActiveModule] = useState<CMSModule>('banners');
-  
+
   // Data States
   const [banners, setBanners] = useState<BannerItem[]>(initialBanners);
   const [heroData, setHeroData] = useState<Record<CMSSection, HeroData>>(initialHeroData);
@@ -700,7 +700,7 @@ export default function AdminCMS() {
     persistState({ banners: updated });
   };
 
-  // ---------------- Why Camsik Actions ----------------
+  // ---------------- Why oursellers Actions ----------------
   const handleSaveWhy = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -726,7 +726,7 @@ export default function AdminCMS() {
   };
 
   const handleDeleteWhy = (id: number) => {
-    if (confirm('Delete this Why Camsik highlight?')) {
+    if (confirm('Delete this Why oursellers highlight?')) {
       const updated = whyItems.filter(w => w.id !== id);
       setWhyItems(updated);
       persistState({ whyItems: updated });
@@ -922,11 +922,10 @@ export default function AdminCMS() {
                   setActiveModule(available[0].id);
                 }
               }}
-              className={`flex items-center gap-3 p-3.5 rounded-2xl border-2 transition-all text-left ${
-                isActive
+              className={`flex items-center gap-3 p-3.5 rounded-2xl border-2 transition-all text-left ${isActive
                   ? 'border-primary bg-primary/5 text-primary shadow-sm shadow-primary/10'
                   : 'border-gray-200/80 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50/50'
-              }`}
+                }`}
             >
               <div className={`p-2 rounded-xl ${isActive ? 'bg-primary text-white' : 'bg-gray-100 text-gray-600'}`}>
                 <Icon size={18} />
@@ -955,11 +954,10 @@ export default function AdminCMS() {
               <button
                 key={mod.id}
                 onClick={() => setActiveModule(mod.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ${
-                  isCurrent
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ${isCurrent
                     ? 'bg-primary text-white font-bold shadow-sm shadow-primary/30'
                     : 'text-gray-700 hover:bg-gray-100 font-medium'
-                }`}
+                  }`}
               >
                 <span className="text-base">{mod.icon}</span>
                 <span className="text-xs truncate">{mod.label}</span>
@@ -1022,11 +1020,10 @@ export default function AdminCMS() {
                     <div className="flex items-center gap-2 flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200">
                       <button
                         onClick={() => handleToggleBanner(b.id)}
-                        className={`text-xs font-bold px-2.5 py-1 rounded-lg transition-colors ${
-                          b.active
+                        className={`text-xs font-bold px-2.5 py-1 rounded-lg transition-colors ${b.active
                             ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
                             : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
-                        }`}
+                          }`}
                       >
                         {b.active ? 'Active' : 'Inactive'}
                       </button>
@@ -1338,13 +1335,13 @@ export default function AdminCMS() {
             </div>
           )}
 
-          {/* 5. WHY CAMSIK MODULE */}
+          {/* 5. WHY oursellers MODULE */}
           {activeModule === 'why' && (
             <div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-100">
                 <div>
                   <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
-                    <span>Why Camsik Feature Cards</span>
+                    <span>Why oursellers Feature Cards</span>
                     <span className="px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 text-xs font-semibold">
                       {whyItems.length} items
                     </span>
@@ -1376,9 +1373,8 @@ export default function AdminCMS() {
                         <div className="flex items-center gap-1">
                           <button
                             onClick={() => handleToggleWhy(item.id)}
-                            className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
-                              item.active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
-                            }`}
+                            className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${item.active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
+                              }`}
                           >
                             {item.active ? 'Active' : 'Inactive'}
                           </button>
@@ -1455,9 +1451,8 @@ export default function AdminCMS() {
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <button
                         onClick={() => handleToggleHow(step.id)}
-                        className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
-                          step.active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
-                        }`}
+                        className={`text-xs font-bold px-2.5 py-1 rounded-lg ${step.active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
+                          }`}
                       >
                         {step.active ? 'Active' : 'Inactive'}
                       </button>
@@ -1538,9 +1533,8 @@ export default function AdminCMS() {
                       <div className="flex items-center gap-2 flex-shrink-0">
                         <button
                           onClick={() => handleToggleTestimonial(t.id)}
-                          className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
-                            t.active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
-                          }`}
+                          className={`text-xs font-bold px-2.5 py-1 rounded-lg ${t.active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
+                            }`}
                         >
                           {t.active ? 'Active' : 'Hidden'}
                         </button>
@@ -1607,9 +1601,8 @@ export default function AdminCMS() {
                       <div className="flex items-center gap-2 flex-shrink-0">
                         <button
                           onClick={() => handleToggleFAQ(faq.id)}
-                          className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
-                            faq.active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
-                          }`}
+                          className={`text-xs font-bold px-2.5 py-1 rounded-lg ${faq.active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'
+                            }`}
                         >
                           {faq.active ? 'Active' : 'Hidden'}
                         </button>
@@ -1871,13 +1864,13 @@ export default function AdminCMS() {
         </div>
       )}
 
-      {/* Why Camsik Modal */}
+      {/* Why oursellers Modal */}
       {whyModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-gray-100">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
               <h3 className="font-bold text-gray-900 text-base">
-                {editingWhy ? 'Edit Why Camsik Card' : 'Add Why Camsik Card'}
+                {editingWhy ? 'Edit Why oursellers Card' : 'Add Why oursellers Card'}
               </h3>
               <button
                 onClick={() => {
@@ -1919,7 +1912,7 @@ export default function AdminCMS() {
                   rows={3}
                   name="desc"
                   defaultValue={editingWhy?.desc || ''}
-                  placeholder="Explain why customers should trust Camsik..."
+                  placeholder="Explain why customers should trust oursellers..."
                   required
                   className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
                 />
@@ -2225,7 +2218,7 @@ export default function AdminCMS() {
                 <input
                   name="q"
                   defaultValue={editingFaq?.q || ''}
-                  placeholder="e.g. How does Camsik calculate the price?"
+                  placeholder="e.g. How does oursellers calculate the price?"
                   required
                   className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 font-semibold"
                 />

@@ -21,11 +21,19 @@ class FaqScreen extends StatelessWidget {
           children: [
             Text(
               'Help & FAQs',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white),
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+              ),
             ),
             Text(
               'Device Valuation, Payout & Protection Answers',
-              style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8), fontWeight: FontWeight.w500),
+              style: TextStyle(
+                fontSize: 10.5,
+                color: Color(0xFF94A3B8),
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ],
         ),
@@ -34,7 +42,7 @@ class FaqScreen extends StatelessWidget {
         child: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
           padding: EdgeInsets.only(top: 14, bottom: 28),
-          child: CamsikFaqSectionWidget(),
+          child: oursellersFaqSectionWidget(),
         ),
       ),
     );

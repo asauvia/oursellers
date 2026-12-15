@@ -43,7 +43,7 @@ function getDeliveryAgentsList(): ExtendedAgent[] {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
-    } catch {}
+    } catch { }
   }
   return defaultExtendedAgents;
 }
@@ -216,7 +216,7 @@ export default function DeliveryAuthPage() {
             <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center shadow-md shadow-primary/30">
               <span className="text-white font-black text-lg">C</span>
             </div>
-            <span className="font-black text-2xl text-gray-900 tracking-tight">CAMSIK</span>
+            <span className="font-black text-2xl text-gray-900 tracking-tight">oursellers</span>
           </Link>
           <p className="text-gray-500 text-xs font-medium">Delivery Agent & Executive Portal</p>
         </div>
@@ -433,7 +433,7 @@ export default function DeliveryAuthPage() {
                       <div className="flex items-start gap-2 bg-blue-50 rounded-xl p-3">
                         <input type="checkbox" required id="terms" className="mt-0.5 accent-primary" />
                         <label htmlFor="terms" className="text-xs text-gray-600">
-                          I agree to Camsik's <span className="text-primary font-semibold">Delivery Agent Terms</span> and confirm all submitted information is accurate.
+                          I agree to oursellers's <span className="text-primary font-semibold">Delivery Agent Terms</span> and confirm all submitted information is accurate.
                         </label>
                       </div>
                     </>
@@ -455,7 +455,7 @@ export default function DeliveryAuthPage() {
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-6">
-          <Link href="/" className="hover:text-primary">← Back to Camsik Home</Link>
+          <Link href="/" className="hover:text-primary">← Back to oursellers Home</Link>
         </p>
       </div>
     </div>

@@ -29,17 +29,27 @@ class AppRoutes {
         final onFinish = settings.arguments as VoidCallback? ?? () {};
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => CamsikOnboardingScreen(onFinish: onFinish),
+          builder: (_) => oursellersOnboardingScreen(onFinish: onFinish),
         );
 
       case auth:
         final args = settings.arguments as Map<String, dynamic>?;
-        final onAuthSuccess = args?['onAuthSuccess'] as Function(UserProfile)? ?? (_) {};
-        final initialProfile = args?['initialProfile'] as UserProfile? ??
-            UserProfile(name: '', phone: '', email: '', avatarIndex: 0, upiId: '', bankAccount: '', address: '');
+        final onAuthSuccess =
+            args?['onAuthSuccess'] as Function(UserProfile)? ?? (_) {};
+        final initialProfile =
+            args?['initialProfile'] as UserProfile? ??
+            UserProfile(
+              name: '',
+              phone: '',
+              email: '',
+              avatarIndex: 0,
+              upiId: '',
+              bankAccount: '',
+              address: '',
+            );
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => CamsikAuthScreen(
+          builder: (_) => oursellersAuthScreen(
             onAuthSuccess: onAuthSuccess,
             initialProfile: initialProfile,
           ),
@@ -47,9 +57,19 @@ class AppRoutes {
 
       case mainNav:
         final args = settings.arguments as Map<String, dynamic>?;
-        final profile = args?['userProfile'] as UserProfile? ??
-            UserProfile(name: 'Camsik Customer', phone: '', email: '', avatarIndex: 0, upiId: '', bankAccount: '', address: '');
-        final onUpdate = args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
+        final profile =
+            args?['userProfile'] as UserProfile? ??
+            UserProfile(
+              name: 'oursellers Customer',
+              phone: '',
+              email: '',
+              avatarIndex: 0,
+              upiId: '',
+              bankAccount: '',
+              address: '',
+            );
+        final onUpdate =
+            args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
         final onLogout = args?['onLogout'] as VoidCallback? ?? () {};
         return MaterialPageRoute(
           settings: settings,
@@ -62,11 +82,23 @@ class AppRoutes {
 
       case sell:
         final args = settings.arguments as Map<String, dynamic>?;
-        final categories = args?['categories'] as List<Map<String, dynamic>>? ?? [];
-        final profile = args?['userProfile'] as UserProfile? ??
-            UserProfile(name: '', phone: '', email: '', avatarIndex: 0, upiId: '', bankAccount: '', address: '');
-        final onUpdate = args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
-        final onCreated = args?['onOrderCreated'] as Function(UserOrder)? ?? (_) {};
+        final categories =
+            args?['categories'] as List<Map<String, dynamic>>? ?? [];
+        final profile =
+            args?['userProfile'] as UserProfile? ??
+            UserProfile(
+              name: '',
+              phone: '',
+              email: '',
+              avatarIndex: 0,
+              upiId: '',
+              bankAccount: '',
+              address: '',
+            );
+        final onUpdate =
+            args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
+        final onCreated =
+            args?['onOrderCreated'] as Function(UserOrder)? ?? (_) {};
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => Scaffold(
@@ -84,10 +116,21 @@ class AppRoutes {
       case buy:
         final args = settings.arguments as Map<String, dynamic>?;
         final products = args?['products'] as List<Map<String, dynamic>>? ?? [];
-        final profile = args?['userProfile'] as UserProfile? ??
-            UserProfile(name: '', phone: '', email: '', avatarIndex: 0, upiId: '', bankAccount: '', address: '');
-        final onUpdate = args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
-        final onCreated = args?['onOrderCreated'] as Function(UserOrder)? ?? (_) {};
+        final profile =
+            args?['userProfile'] as UserProfile? ??
+            UserProfile(
+              name: '',
+              phone: '',
+              email: '',
+              avatarIndex: 0,
+              upiId: '',
+              bankAccount: '',
+              address: '',
+            );
+        final onUpdate =
+            args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
+        final onCreated =
+            args?['onOrderCreated'] as Function(UserOrder)? ?? (_) {};
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => Scaffold(
@@ -104,11 +147,23 @@ class AppRoutes {
 
       case exchange:
         final args = settings.arguments as Map<String, dynamic>?;
-        final products = args?['refurbishedProducts'] as List<Map<String, dynamic>>? ?? [];
-        final profile = args?['userProfile'] as UserProfile? ??
-            UserProfile(name: '', phone: '', email: '', avatarIndex: 0, upiId: '', bankAccount: '', address: '');
-        final onUpdate = args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
-        final onCreated = args?['onOrderCreated'] as Function(UserOrder)? ?? (_) {};
+        final products =
+            args?['refurbishedProducts'] as List<Map<String, dynamic>>? ?? [];
+        final profile =
+            args?['userProfile'] as UserProfile? ??
+            UserProfile(
+              name: '',
+              phone: '',
+              email: '',
+              avatarIndex: 0,
+              upiId: '',
+              bankAccount: '',
+              address: '',
+            );
+        final onUpdate =
+            args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
+        final onCreated =
+            args?['onOrderCreated'] as Function(UserOrder)? ?? (_) {};
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => Scaffold(
@@ -125,11 +180,23 @@ class AppRoutes {
 
       case rent:
         final args = settings.arguments as Map<String, dynamic>?;
-        final cameras = args?['rentalCameras'] as List<Map<String, dynamic>>? ?? [];
-        final profile = args?['userProfile'] as UserProfile? ??
-            UserProfile(name: '', phone: '', email: '', avatarIndex: 0, upiId: '', bankAccount: '', address: '');
-        final onUpdate = args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
-        final onCreated = args?['onOrderCreated'] as Function(UserOrder)? ?? (_) {};
+        final cameras =
+            args?['rentalCameras'] as List<Map<String, dynamic>>? ?? [];
+        final profile =
+            args?['userProfile'] as UserProfile? ??
+            UserProfile(
+              name: '',
+              phone: '',
+              email: '',
+              avatarIndex: 0,
+              upiId: '',
+              bankAccount: '',
+              address: '',
+            );
+        final onUpdate =
+            args?['onProfileUpdate'] as Function(UserProfile)? ?? (_) {};
+        final onCreated =
+            args?['onOrderCreated'] as Function(UserOrder)? ?? (_) {};
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => Scaffold(
@@ -149,25 +216,46 @@ class AppRoutes {
           settings: settings,
           builder: (_) => Scaffold(
             appBar: AppBar(title: const Text('Page Not Found')),
-            body: Center(
-              child: Text('No route defined for ${settings.name}'),
-            ),
+            body: Center(child: Text('No route defined for ${settings.name}')),
           ),
         );
     }
   }
 
   // Navigation Helper Methods
-  static Future<T?> push<T>(BuildContext context, String routeName, {Object? arguments}) {
+  static Future<T?> push<T>(
+    BuildContext context,
+    String routeName, {
+    Object? arguments,
+  }) {
     return Navigator.pushNamed<T>(context, routeName, arguments: arguments);
   }
 
-  static Future<T?> pushReplacement<T, TO>(BuildContext context, String routeName, {TO? result, Object? arguments}) {
-    return Navigator.pushReplacementNamed<T, TO>(context, routeName, result: result, arguments: arguments);
+  static Future<T?> pushReplacement<T, TO>(
+    BuildContext context,
+    String routeName, {
+    TO? result,
+    Object? arguments,
+  }) {
+    return Navigator.pushReplacementNamed<T, TO>(
+      context,
+      routeName,
+      result: result,
+      arguments: arguments,
+    );
   }
 
-  static Future<T?> pushAndRemoveUntil<T>(BuildContext context, String routeName, {Object? arguments}) {
-    return Navigator.pushNamedAndRemoveUntil<T>(context, routeName, (route) => false, arguments: arguments);
+  static Future<T?> pushAndRemoveUntil<T>(
+    BuildContext context,
+    String routeName, {
+    Object? arguments,
+  }) {
+    return Navigator.pushNamedAndRemoveUntil<T>(
+      context,
+      routeName,
+      (route) => false,
+      arguments: arguments,
+    );
   }
 
   static void pop<T>(BuildContext context, [T? result]) {

@@ -78,7 +78,9 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
   }
 
   void _loadAddresses() {
-    final rawList = SessionService.getSavedAddresses(fallbackAddress: widget.userProfile.address);
+    final rawList = SessionService.getSavedAddresses(
+      fallbackAddress: widget.userProfile.address,
+    );
     _savedAddresses = rawList.map((m) => UserAddress.fromJson(m)).toList();
     _isLoadingAddresses = false;
 
@@ -96,17 +98,20 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
       if (widget.phoneController.text.trim().isEmpty) {
         widget.phoneController.text = widget.userProfile.phone;
       }
-      if (widget.addressController.text.trim().isEmpty && widget.userProfile.address.isNotEmpty) {
+      if (widget.addressController.text.trim().isEmpty &&
+          widget.userProfile.address.isNotEmpty) {
         widget.addressController.text = widget.userProfile.address;
       }
     }
   }
 
   void _syncControllers(UserAddress addr) {
-    widget.nameController.text =
-        addr.contactName.isNotEmpty ? addr.contactName : widget.userProfile.name;
-    widget.phoneController.text =
-        addr.contactPhone.isNotEmpty ? addr.contactPhone : widget.userProfile.phone;
+    widget.nameController.text = addr.contactName.isNotEmpty
+        ? addr.contactName
+        : widget.userProfile.name;
+    widget.phoneController.text = addr.contactPhone.isNotEmpty
+        ? addr.contactPhone
+        : widget.userProfile.phone;
     widget.addressController.text =
         '${addr.flat.isNotEmpty ? '${addr.flat}, ' : ''}${addr.street}';
     widget.cityController.text = addr.city;
@@ -130,22 +135,31 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
         newAddress.copyWith(isDefault: true),
       ];
 
+      if (!mounted) return;
       setState(() {
         _savedAddresses = updatedList;
         _selectedAddress = newAddress;
       });
 
       _syncControllers(newAddress);
-      await SessionService.saveAddressesList(updatedList.map((a) => a.toJson()).toList());
-      widget.onProfileUpdate?.call(widget.userProfile.copyWith(address: newAddress.formattedAddress));
+      await SessionService.saveAddressesList(
+        updatedList.map((a) => a.toJson()).toList(),
+      );
+      widget.onProfileUpdate?.call(
+        widget.userProfile.copyWith(address: newAddress.formattedAddress),
+      );
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: const Color(0xFF059669),
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            content: Text('Delivery address "${newAddress.tag}" added & selected!'),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            content: Text(
+              'Delivery address "${newAddress.tag}" added & selected!',
+            ),
             duration: const Duration(seconds: 2),
           ),
         );
@@ -167,16 +181,22 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
     );
 
     // Reload latest addresses list after screen closes
-    final rawList = SessionService.getSavedAddresses(fallbackAddress: widget.userProfile.address);
+    final rawList = SessionService.getSavedAddresses(
+      fallbackAddress: widget.userProfile.address,
+    );
     final updated = rawList.map((m) => UserAddress.fromJson(m)).toList();
 
+    if (!mounted) return;
     setState(() {
       _savedAddresses = updated;
       if (selected != null) {
         _selectedAddress = selected;
         _syncControllers(selected);
       } else if (updated.isNotEmpty) {
-        _selectedAddress = updated.firstWhere((a) => a.isDefault, orElse: () => updated.first);
+        _selectedAddress = updated.firstWhere(
+          (a) => a.isDefault,
+          orElse: () => updated.first,
+        );
         _syncControllers(_selectedAddress!);
       }
     });
@@ -195,15 +215,22 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
     );
 
     if (edited != null) {
-      final updatedList = _savedAddresses.map((a) => a.id == edited.id ? edited : a).toList();
+      final updatedList = _savedAddresses
+          .map((a) => a.id == edited.id ? edited : a)
+          .toList();
+      if (!mounted) return;
       setState(() {
         _savedAddresses = updatedList;
         _selectedAddress = edited;
       });
 
       _syncControllers(edited);
-      await SessionService.saveAddressesList(updatedList.map((a) => a.toJson()).toList());
-      widget.onProfileUpdate?.call(widget.userProfile.copyWith(address: edited.formattedAddress));
+      await SessionService.saveAddressesList(
+        updatedList.map((a) => a.toJson()).toList(),
+      );
+      widget.onProfileUpdate?.call(
+        widget.userProfile.copyWith(address: edited.formattedAddress),
+      );
     }
   }
 
@@ -251,7 +278,7 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                       ),
                       const SizedBox(height: 10),
                       _buildSummaryLine(
-                        'Guaranteed Camsik Exchange Bonus',
+                        'Guaranteed oursellers Exchange Bonus',
                         '+$kRupee${formatCurrency(widget.exchangeBonus).replaceAll('₹', '')}',
                         isBonus: true,
                       ),
@@ -342,10 +369,14 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                           margin: const EdgeInsets.only(right: 6),
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           decoration: BoxDecoration(
-                            color: isSel ? const Color(0xFF4F46E5) : Colors.white,
+                            color: isSel
+                                ? const Color(0xFF4F46E5)
+                                : Colors.white,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: isSel ? const Color(0xFF4F46E5) : const Color(0xFFCBD5E1),
+                              color: isSel
+                                  ? const Color(0xFF4F46E5)
+                                  : const Color(0xFFCBD5E1),
                               width: isSel ? 1.5 : 1,
                             ),
                           ),
@@ -353,7 +384,9 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                             child: Text(
                               d,
                               style: TextStyle(
-                                color: isSel ? Colors.white : const Color(0xFF334155),
+                                color: isSel
+                                    ? Colors.white
+                                    : const Color(0xFF334155),
                                 fontWeight: FontWeight.w800,
                                 fontSize: 11.5,
                               ),
@@ -376,12 +409,17 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                       onTap: () => widget.onSlotSelected(s),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 150),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 9,
+                        ),
                         decoration: BoxDecoration(
                           color: isSel ? const Color(0xFFEEF2FF) : Colors.white,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isSel ? const Color(0xFF4F46E5) : const Color(0xFFE2E8F0),
+                            color: isSel
+                                ? const Color(0xFF4F46E5)
+                                : const Color(0xFFE2E8F0),
                             width: isSel ? 1.5 : 1,
                           ),
                         ),
@@ -391,14 +429,20 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                             Icon(
                               Icons.schedule_rounded,
                               size: 13,
-                              color: isSel ? const Color(0xFF4F46E5) : const Color(0xFF64748B),
+                              color: isSel
+                                  ? const Color(0xFF4F46E5)
+                                  : const Color(0xFF64748B),
                             ),
                             const SizedBox(width: 5),
                             Text(
                               s,
                               style: TextStyle(
-                                color: isSel ? const Color(0xFF4F46E5) : const Color(0xFF0F172A),
-                                fontWeight: isSel ? FontWeight.w800 : FontWeight.w600,
+                                color: isSel
+                                    ? const Color(0xFF4F46E5)
+                                    : const Color(0xFF0F172A),
+                                fontWeight: isSel
+                                    ? FontWeight.w800
+                                    : FontWeight.w600,
                                 fontSize: 11.5,
                               ),
                             ),
@@ -423,7 +467,11 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.discount_outlined, size: 16, color: Color(0xFF059669)),
+                          Icon(
+                            Icons.discount_outlined,
+                            size: 16,
+                            color: Color(0xFF059669),
+                          ),
                           SizedBox(width: 6),
                           Text(
                             'Have an Exchange Coupon?',
@@ -444,18 +492,21 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                               decoration: BoxDecoration(
                                 color: const Color(0xFFF8FAFC),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: const Color(0xFFE2E8F0)),
+                                border: Border.all(
+                                  color: const Color(0xFFE2E8F0),
+                                ),
                               ),
                               child: TextField(
                                 controller: widget.couponController,
-                                textCapitalization: TextCapitalization.characters,
+                                textCapitalization:
+                                    TextCapitalization.characters,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w800,
                                   fontSize: 13,
                                   letterSpacing: 0.8,
                                 ),
                                 decoration: const InputDecoration(
-                                  hintText: 'e.g. CAMSIK500 or UPGRADE1000',
+                                  hintText: 'e.g. oursellers500 or UPGRADE1000',
                                   hintStyle: TextStyle(
                                     fontSize: 11.5,
                                     color: Color(0xFF94A3B8),
@@ -463,7 +514,10 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                                     letterSpacing: 0,
                                   ),
                                   border: InputBorder.none,
-                                  contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 11,
+                                  ),
                                 ),
                               ),
                             ),
@@ -479,10 +533,13 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                ),
                               ),
                               onPressed: () {
-                                final text = widget.couponController.text.trim();
+                                final text = widget.couponController.text
+                                    .trim();
                                 if (text.isNotEmpty) {
                                   widget.onApplyCoupon(text);
                                 }
@@ -505,7 +562,10 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
 
                 // ── 5. Assurance Trust Banner ──
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF0FDF4),
                     borderRadius: BorderRadius.circular(14),
@@ -513,7 +573,11 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.verified_user_rounded, color: Color(0xFF059669), size: 18),
+                      Icon(
+                        Icons.verified_user_rounded,
+                        color: Color(0xFF059669),
+                        size: 18,
+                      ),
                       SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -563,7 +627,9 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                onPressed: widget.isPlacingOrder ? null : widget.onConfirmExchange,
+                onPressed: widget.isPlacingOrder
+                    ? null
+                    : widget.onConfirmExchange,
                 child: widget.isPlacingOrder
                     ? const SizedBox(
                         width: 22,
@@ -602,7 +668,8 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
   Widget _buildUnifiedAddressSection() {
     final hasAddress = _selectedAddress != null || _savedAddresses.isNotEmpty;
     final activeAddressObj =
-        _selectedAddress ?? (_savedAddresses.isNotEmpty ? _savedAddresses.first : null);
+        _selectedAddress ??
+        (_savedAddresses.isNotEmpty ? _savedAddresses.first : null);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -612,7 +679,11 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
           children: [
             const Row(
               children: [
-                Icon(Icons.location_on_rounded, size: 18, color: Color(0xFF4F46E5)),
+                Icon(
+                  Icons.location_on_rounded,
+                  size: 18,
+                  color: Color(0xFF4F46E5),
+                ),
                 SizedBox(width: 6),
                 Text(
                   'Doorstep Handover & Delivery Address',
@@ -629,16 +700,25 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
               GestureDetector(
                 onTap: _navigateToSavedAddresses,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFEEF2FF),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFF4F46E5).withValues(alpha: 0.25)),
+                    border: Border.all(
+                      color: const Color(0xFF4F46E5).withValues(alpha: 0.25),
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFF4F46E5)),
+                      Icon(
+                        Icons.swap_horiz_rounded,
+                        size: 14,
+                        color: Color(0xFF4F46E5),
+                      ),
                       SizedBox(width: 4),
                       Text(
                         'Switch',
@@ -673,7 +753,10 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
         child: const SizedBox(
           width: 22,
           height: 22,
-          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF4F46E5)),
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: Color(0xFF4F46E5),
+          ),
         ),
       );
     }
@@ -703,7 +786,9 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
               decoration: BoxDecoration(
                 color: const Color(0xFFEEF2FF),
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF4F46E5).withValues(alpha: 0.2)),
+                border: Border.all(
+                  color: const Color(0xFF4F46E5).withValues(alpha: 0.2),
+                ),
               ),
               child: const Icon(
                 Icons.add_location_alt_rounded,
@@ -740,7 +825,9 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                   backgroundColor: const Color(0xFF4F46E5),
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 icon: const Icon(Icons.add_rounded, size: 20),
                 label: const Text(
@@ -758,11 +845,14 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
     final tag = activeObj?.tag ?? 'Home';
     final contactName = (activeObj?.contactName.isNotEmpty == true)
         ? activeObj!.contactName
-        : (widget.userProfile.name.isNotEmpty ? widget.userProfile.name : 'Customer');
+        : (widget.userProfile.name.isNotEmpty
+              ? widget.userProfile.name
+              : 'Customer');
     final contactPhone = (activeObj?.contactPhone.isNotEmpty == true)
         ? activeObj!.contactPhone
         : (widget.userProfile.phone.isNotEmpty ? widget.userProfile.phone : '');
-    final addressText = activeObj?.formattedAddress ??
+    final addressText =
+        activeObj?.formattedAddress ??
         (widget.userProfile.address.isNotEmpty
             ? widget.userProfile.address
             : '${widget.addressController.text.trim()}, ${widget.cityController.text.trim()}');
@@ -789,13 +879,16 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: tag == 'Home'
                         ? const Color(0xFFDCFCE7)
                         : tag == 'Office'
-                            ? const Color(0xFFEDE9FE)
-                            : const Color(0xFFFEF3C7),
+                        ? const Color(0xFFEDE9FE)
+                        : const Color(0xFFFEF3C7),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Row(
@@ -805,14 +898,14 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                         tag == 'Home'
                             ? Icons.home_rounded
                             : tag == 'Office'
-                                ? Icons.business_rounded
-                                : Icons.location_on_rounded,
+                            ? Icons.business_rounded
+                            : Icons.location_on_rounded,
                         size: 12,
                         color: tag == 'Home'
                             ? const Color(0xFF059669)
                             : tag == 'Office'
-                                ? const Color(0xFF7C3AED)
-                                : const Color(0xFFD97706),
+                            ? const Color(0xFF7C3AED)
+                            : const Color(0xFFD97706),
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -823,8 +916,8 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                           color: tag == 'Home'
                               ? const Color(0xFF059669)
                               : tag == 'Office'
-                                  ? const Color(0xFF7C3AED)
-                                  : const Color(0xFFD97706),
+                              ? const Color(0xFF7C3AED)
+                              : const Color(0xFFD97706),
                         ),
                       ),
                     ],
@@ -832,7 +925,10 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFEEF2FF),
                     borderRadius: BorderRadius.circular(6),
@@ -840,7 +936,11 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.check_circle_rounded, size: 12, color: Color(0xFF4F46E5)),
+                      Icon(
+                        Icons.check_circle_rounded,
+                        size: 12,
+                        color: Color(0xFF4F46E5),
+                      ),
                       SizedBox(width: 4),
                       Text(
                         'Verified Handover Address',
@@ -877,7 +977,11 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
             // Contact Person Name & Phone
             Row(
               children: [
-                const Icon(Icons.person_rounded, size: 14, color: Color(0xFF64748B)),
+                const Icon(
+                  Icons.person_rounded,
+                  size: 14,
+                  color: Color(0xFF64748B),
+                ),
                 const SizedBox(width: 6),
                 Text(
                   contactName,
@@ -908,7 +1012,11 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
               children: [
                 const Padding(
                   padding: EdgeInsets.only(top: 2),
-                  child: Icon(Icons.pin_drop_rounded, size: 14, color: Color(0xFF64748B)),
+                  child: Icon(
+                    Icons.pin_drop_rounded,
+                    size: 14,
+                    color: Color(0xFF64748B),
+                  ),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
@@ -936,7 +1044,11 @@ class _ExchangeCheckoutStepState extends State<ExchangeCheckoutStep> {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.lock_clock_rounded, size: 13, color: Color(0xFF059669)),
+                  Icon(
+                    Icons.lock_clock_rounded,
+                    size: 13,
+                    color: Color(0xFF059669),
+                  ),
                   SizedBox(width: 6),
                   Expanded(
                     child: Text(

@@ -226,6 +226,7 @@ class _DoorstepInspectionSheetState extends State<DoorstepInspectionSheet> {
       otp: enteredOtp,
     );
 
+    if (!mounted) return;
     setState(() => _isSubmitting = false);
 
     if (success) {

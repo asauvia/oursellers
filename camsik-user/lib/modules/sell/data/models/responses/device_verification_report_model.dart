@@ -24,12 +24,15 @@ class DeviceVerificationReportModel {
     required this.blacklisted,
     required this.warrantyStatus,
     this.estimatedValuation,
-    this.provider = 'Camsik Diagnostics',
+    this.provider = 'oursellers Diagnostics',
     this.verificationId,
     this.mismatchReason,
   });
 
-  factory DeviceVerificationReportModel.fromJson(Map<String, dynamic> json, {String provider = 'Camsik Diagnostics'}) {
+  factory DeviceVerificationReportModel.fromJson(
+    Map<String, dynamic> json, {
+    String provider = 'oursellers Diagnostics',
+  }) {
     final report = (json['report'] is Map<String, dynamic>)
         ? json['report'] as Map<String, dynamic>
         : json;
@@ -51,20 +54,28 @@ class DeviceVerificationReportModel {
         : <String, dynamic>{};
 
     final statusStr = (report['status'] ?? '').toString().toLowerCase();
-    final bool isVerified = statusStr == 'verified' || report['verified'] == true || report['isValid'] == true;
-    final bool isBlacklisted = report['blacklisted'] == true || security['blacklistStatus'] == 'blacklisted';
+    final bool isVerified =
+        statusStr == 'verified' ||
+        report['verified'] == true ||
+        report['isValid'] == true;
+    final bool isBlacklisted =
+        report['blacklisted'] == true ||
+        security['blacklistStatus'] == 'blacklisted';
 
-    final rawImei = identifiers['imei1']?.toString() ??
+    final rawImei =
+        identifiers['imei1']?.toString() ??
         report['imei']?.toString() ??
         report['rawImei']?.toString() ??
         '';
 
-    final masked = identifiers['maskedImei']?.toString() ??
+    final masked =
+        identifiers['maskedImei']?.toString() ??
         (rawImei.length >= 10
             ? '${rawImei.substring(0, 4)}••••${rawImei.substring(rawImei.length - 4)}'
             : rawImei);
 
-    final reason = matching['mismatchReason']?.toString() ??
+    final reason =
+        matching['mismatchReason']?.toString() ??
         (report['notes'] is List && (report['notes'] as List).isNotEmpty
             ? (report['notes'] as List).first.toString()
             : null);
@@ -76,12 +87,24 @@ class DeviceVerificationReportModel {
       modelMatch: matching['matched'] == true || report['modelMatch'] != false,
       brand: device['brand']?.toString() ?? report['brand']?.toString() ?? '',
       model: device['model']?.toString() ?? report['model']?.toString() ?? '',
-      status: isVerified ? 'VERIFIED' : (isBlacklisted ? 'BLACKLISTED' : (statusStr == 'mismatch' ? 'MISMATCH' : 'FAILED')),
+      status: isVerified
+          ? 'VERIFIED'
+          : (isBlacklisted
+                ? 'BLACKLISTED'
+                : (statusStr == 'mismatch' ? 'MISMATCH' : 'FAILED')),
       blacklisted: isBlacklisted,
-      warrantyStatus: security['warrantyStatus']?.toString() ?? report['warrantyStatus']?.toString() ?? 'Active / Verified',
-      estimatedValuation: report['estimatedValuation'] as num? ?? report['valuation'] as num?,
-      provider: json['provider']?.toString() ?? report['providerName']?.toString() ?? provider,
-      verificationId: report['verificationId']?.toString() ??
+      warrantyStatus:
+          security['warrantyStatus']?.toString() ??
+          report['warrantyStatus']?.toString() ??
+          'Active / Verified',
+      estimatedValuation:
+          report['estimatedValuation'] as num? ?? report['valuation'] as num?,
+      provider:
+          json['provider']?.toString() ??
+          report['providerName']?.toString() ??
+          provider,
+      verificationId:
+          report['verificationId']?.toString() ??
           json['verificationId']?.toString() ??
           'CAM-IMEI-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
       mismatchReason: reason,

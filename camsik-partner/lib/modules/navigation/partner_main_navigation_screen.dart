@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
+import '../../core/constants/app_colors.dart';
 import '../../core/services/partner_socket_service.dart';
 import '../../core/services/session_service.dart';
 import '../../models/partner_models.dart';
@@ -76,12 +77,14 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
         context: context,
         order: order,
         onAccept: () async {
-          final success = await context.read<OrdersCubit>().updateOrderStatus(
-            orderId: order.id,
-            status: 'accepted',
-          );
-          _isPopupShowing = false;
-          return success;
+          try {
+            return await context.read<OrdersCubit>().updateOrderStatus(
+              orderId: order.id,
+              status: 'accepted',
+            );
+          } finally {
+            _isPopupShowing = false;
+          }
         },
         onDismiss: () {
           _isPopupShowing = false;
@@ -208,7 +211,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
                     icon: Icon(Icons.home_outlined),
                     selectedIcon: Icon(
                       Icons.home_rounded,
-                      color: Color(0xFF1E5BF8),
+                      color: AppColors.primary,
                     ),
                     label: 'Dashboard',
                   ),
@@ -216,7 +219,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
                     icon: Icon(Icons.shopping_bag_outlined),
                     selectedIcon: Icon(
                       Icons.shopping_bag_rounded,
-                      color: Color(0xFF1E5BF8),
+                      color: AppColors.primary,
                     ),
                     label: 'Orders',
                   ),

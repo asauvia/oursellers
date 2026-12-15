@@ -84,7 +84,7 @@ export default function AdminPage() {
             <div className="w-6 h-6 border-2 border-purple-400 border-t-transparent rounded-full animate-spin" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-lg font-black text-white">CAMSIK Admin Security</h2>
+            <h2 className="text-lg font-black text-white">oursellers Admin Security</h2>
             <p className="text-xs text-slate-400">Verifying super admin authorization...</p>
           </div>
           <p className="text-[11px] text-slate-500">Redirecting to Super Admin Login...</p>

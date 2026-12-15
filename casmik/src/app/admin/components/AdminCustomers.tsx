@@ -22,7 +22,7 @@ export default function AdminCustomers() {
                 id: `cust-${phone}`,
                 name: o.customerName || 'Customer',
                 phone: phone,
-                email: o.customerEmail || `${phone}@camsik.in`,
+                email: o.customerEmail || `${phone}@oursellers.in`,
                 city: o.city || 'Mumbai',
                 pinCode: o.pinCode || '400001',
                 totalOrders: 1,
@@ -40,7 +40,7 @@ export default function AdminCustomers() {
           setCustomerList(Array.from(map.values()));
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoading(false));
   }, []);
 

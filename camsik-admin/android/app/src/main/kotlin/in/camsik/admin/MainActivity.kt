@@ -1,4 +1,4 @@
-package `in`.camsik.admin
+package `in`.rsellers.admin
 
 import io.flutter.embedding.android.FlutterActivity
 

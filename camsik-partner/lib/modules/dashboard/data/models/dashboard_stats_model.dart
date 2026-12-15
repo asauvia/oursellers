@@ -34,16 +34,19 @@ class DashboardStatsModel {
     return DashboardStatsModel(
       partnerId: data['partnerId']?.toString() ?? '',
       partnerName: data['partnerName']?.toString() ?? 'Store Partner',
-      storeName: data['storeName']?.toString() ?? 'Camsik Store Hub',
+      storeName: data['storeName']?.toString() ?? 'oursellers Store Hub',
       rating: (data['rating'] as num?)?.toDouble() ?? 4.9,
       storeTradeVolume: (data['storeTradeVolume'] as num?)?.toDouble() ?? 0.0,
       momGrowth: data['momGrowth']?.toString() ?? '+14.2% MoM',
       totalOrdersCount: (data['totalOrdersCount'] as num?)?.toInt() ?? 0,
-      completedOrdersCount: (data['completedOrdersCount'] as num?)?.toInt() ?? 0,
+      completedOrdersCount:
+          (data['completedOrdersCount'] as num?)?.toInt() ?? 0,
       activePipelineCount: (data['activePipelineCount'] as num?)?.toInt() ?? 0,
       commissionRate: (data['commissionRate'] as num?)?.toDouble() ?? 5.0,
-      totalCommissionEarned: (data['totalCommissionEarned'] as num?)?.toDouble() ?? 0.0,
-      availableFloatBalance: (data['availableFloatBalance'] as num?)?.toDouble() ?? 0.0,
+      totalCommissionEarned:
+          (data['totalCommissionEarned'] as num?)?.toDouble() ?? 0.0,
+      availableFloatBalance:
+          (data['availableFloatBalance'] as num?)?.toDouble() ?? 0.0,
       pendingPayout: (data['pendingPayout'] as num?)?.toDouble() ?? 0.0,
     );
   }

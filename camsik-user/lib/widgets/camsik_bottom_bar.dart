@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-class CamsikBottomBar extends StatelessWidget {
+class oursellersBottomBar extends StatelessWidget {
   final int selectedIndex;
   final Function(int) onItemSelected;
 
-  const CamsikBottomBar({
+  const oursellersBottomBar({
     super.key,
     required this.selectedIndex,
     required this.onItemSelected,
@@ -13,24 +13,49 @@ class CamsikBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _BarItem(icon: Icons.home_rounded, outlineIcon: Icons.home_outlined, label: 'Home', activeColor: const Color(0xFF059669)),
-      _BarItem(icon: Icons.currency_rupee_rounded, outlineIcon: Icons.currency_rupee, label: 'Sell', activeColor: const Color(0xFF059669)),
-      _BarItem(icon: Icons.shopping_bag_rounded, outlineIcon: Icons.shopping_bag_outlined, label: 'Buy', activeColor: const Color(0xFF4F46E5)),
-      _BarItem(icon: Icons.swap_horiz_rounded, outlineIcon: Icons.swap_horiz_outlined, label: 'Exchange', activeColor: const Color(0xFF7C3AED)),
-      _BarItem(icon: Icons.person_rounded, outlineIcon: Icons.person_outline_rounded, label: 'Profile', activeColor: const Color(0xFF0F172A)),
+      _BarItem(
+        icon: Icons.home_rounded,
+        outlineIcon: Icons.home_outlined,
+        label: 'Home',
+        activeColor: const Color(0xFF059669),
+      ),
+      _BarItem(
+        icon: Icons.currency_rupee_rounded,
+        outlineIcon: Icons.currency_rupee,
+        label: 'Sell',
+        activeColor: const Color(0xFF059669),
+      ),
+      _BarItem(
+        icon: Icons.shopping_bag_rounded,
+        outlineIcon: Icons.shopping_bag_outlined,
+        label: 'Buy',
+        activeColor: const Color(0xFF4F46E5),
+      ),
+      _BarItem(
+        icon: Icons.swap_horiz_rounded,
+        outlineIcon: Icons.swap_horiz_outlined,
+        label: 'Exchange',
+        activeColor: const Color(0xFF7C3AED),
+      ),
+      _BarItem(
+        icon: Icons.person_rounded,
+        outlineIcon: Icons.person_outline_rounded,
+        label: 'Profile',
+        activeColor: const Color(0xFF0F172A),
+      ),
     ];
 
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         border: const Border(
-          top: BorderSide(color: Color(0xFFF1F5F9), width: 1),
+          top: BorderSide(color: Color(0xFFE2E8F0), width: 1),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
+            color: const Color(0xFF0B1120).withValues(alpha: 0.06),
+            blurRadius: 24,
+            offset: const Offset(0, -6),
           ),
         ],
       ),
@@ -70,7 +95,9 @@ class CamsikBottomBar extends StatelessWidget {
                           child: Icon(
                             isSelected ? item.icon : item.outlineIcon,
                             size: 22,
-                            color: isSelected ? item.activeColor : const Color(0xFF64748B),
+                            color: isSelected
+                                ? item.activeColor
+                                : const Color(0xFF64748B),
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -80,8 +107,12 @@ class CamsikBottomBar extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 11,
-                            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
-                            color: isSelected ? item.activeColor : const Color(0xFF64748B),
+                            fontWeight: isSelected
+                                ? FontWeight.w800
+                                : FontWeight.w500,
+                            color: isSelected
+                                ? item.activeColor
+                                : const Color(0xFF64748B),
                             letterSpacing: -0.2,
                           ),
                         ),
@@ -111,4 +142,3 @@ class _BarItem {
     required this.activeColor,
   });
 }
-

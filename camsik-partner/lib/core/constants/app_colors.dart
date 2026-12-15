@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const String kAppName = 'Camsik Partner';
+const String kAppName = 'oursellers Partner';
 const String kRupee = '₹';
 const String kBullet = '•';
 
@@ -21,15 +21,15 @@ class AppColors {
   static const Color errorLight = Color(0xFFFEE2E2);
 
   static const Color textPrimary = Color(0xFF0F172A);
-  static const Color textSecondary = Color(0xFF64748B);
+  static const Color textSecondary = Color(0xFF475569);
   static const Color textMuted = Color(0xFF94A3B8);
 
   static const Color surface = Colors.white;
-  static const Color background = Color(0xFFF8FAFC);
+  static const Color background = Color(0xFFF4F7FB);
   static const Color border = Color(0xFFE2E8F0);
-  static const Color divider = Color(0xFFE2E8F0);
+  static const Color divider = Color(0xFFF1F5F9);
 
-  static const Color darkBg = Color(0xFF0F172A);
+  static const Color darkBg = Color(0xFF0B1120);
   static const Color darkCard = Color(0xFF1E293B);
   static const Color darkCardBorder = Color(0xFF334155);
 
@@ -54,4 +54,3 @@ class AppColors {
     end: Alignment.bottomRight,
   );
 }
-

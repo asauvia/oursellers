@@ -2,24 +2,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { orders as defaultOrders, getOrderStatusColor } from '@/lib/casmikData';
 import type { Order, DeliveryAgent } from '@/lib/casmikData';
-import { 
-  Camera, 
-  CheckCircle, 
-  XCircle, 
-  Upload, 
-  ClipboardCheck, 
-  ArrowLeft, 
+import {
+  Camera,
+  CheckCircle,
+  XCircle,
+  Upload,
+  ClipboardCheck,
+  ArrowLeft,
   SlidersHorizontal,
-  Eye, 
-  Trash2, 
-  RefreshCw, 
-  Sparkles, 
-  ShieldCheck, 
-  Zap, 
-  CheckCircle2, 
-  X, 
-  Package, 
-  Lock, 
+  Eye,
+  Trash2,
+  RefreshCw,
+  Sparkles,
+  ShieldCheck,
+  Zap,
+  CheckCircle2,
+  X,
+  Package,
+  Lock,
   KeyRound,
   Truck,
   Phone,
@@ -73,7 +73,7 @@ const getStoredOrders = (): Order[] => {
           return parsed.filter((o: Order) => Boolean(o.deliveryAgentId) && (o.deliveryAgentId === 'agent-101' || o.deliveryAgentId === DELIVERY_AGENT_ID));
         }
       }
-    } catch {}
+    } catch { }
   }
   return defaultOrders.filter((o: Order) => Boolean(o.deliveryAgentId) && (o.deliveryAgentId === 'agent-101' || o.deliveryAgentId === DELIVERY_AGENT_ID));
 };
@@ -92,7 +92,7 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
       try {
         const raw = localStorage.getItem('casmik_delivery_session');
         if (raw) setCurrentAgent(JSON.parse(raw));
-      } catch {}
+      } catch { }
     }
   }, []);
 
@@ -128,7 +128,7 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
     setOrdersList(list);
     const activeOrders = list.filter(o => o.status !== 'completed' && o.status !== 'cancelled' && !o.deviceCollected && ['pickup_scheduled', 'assigned', 'accepted', 'in_transit', 'inspection'].includes(o.status));
     const targetId = initialOrderId || (typeof window !== 'undefined' ? localStorage.getItem('casmik_delivery_active_inspection_id') : null);
-    
+
     setSelectedOrder(prev => {
       if (prev) {
         const fresh = list.find(o => o.id === prev.id);
@@ -234,8 +234,8 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
     : calculatedExactPayout;
 
   // Filter orders assigned to rider or available for doorstep pickup that still require inspection
-  const eligibleOrders = ordersList.filter(o => 
-    o.status !== 'completed' && 
+  const eligibleOrders = ordersList.filter(o =>
+    o.status !== 'completed' &&
     o.status !== 'cancelled' &&
     !o.deviceCollected &&
     ['pickup_scheduled', 'assigned', 'accepted', 'in_transit', 'inspection'].includes(o.status)
@@ -475,11 +475,10 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
                     setCustomPriceOverride('');
                     setImei(order.deviceImei || '');
                   }}
-                  className={`p-3.5 rounded-2xl text-left border flex-shrink-0 transition-all min-w-[240px] cursor-pointer ${
-                    isSelected
+                  className={`p-3.5 rounded-2xl text-left border flex-shrink-0 transition-all min-w-[240px] cursor-pointer ${isSelected
                       ? 'border-primary bg-primary/5 ring-2 ring-primary/20 shadow-md'
                       : 'border-slate-200 bg-white hover:border-slate-300'
-                  }`}
+                    }`}
                 >
                   <div className="flex justify-between items-center mb-1">
                     <span className="text-xs font-mono font-bold text-slate-500">{order.orderNumber}</span>
@@ -501,10 +500,10 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
 
       {selectedOrder ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
+
           {/* Left Column (Diagnostics Checklist & Customer Info) */}
           <div className="lg:col-span-7 space-y-5">
-            
+
             {/* Device Info & Doorstep Condition Score Bar */}
             <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -526,9 +525,8 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
                 </div>
                 <div className="sm:text-right">
                   <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Doorstep Condition Score</p>
-                  <p className={`text-3xl font-black ${
-                    scorePercent >= 80 ? 'text-emerald-600' : scorePercent >= 60 ? 'text-amber-600' : 'text-red-600'
-                  }`}>
+                  <p className={`text-3xl font-black ${scorePercent >= 80 ? 'text-emerald-600' : scorePercent >= 60 ? 'text-amber-600' : 'text-red-600'
+                    }`}>
                     {scorePercent}%
                   </p>
                 </div>
@@ -537,9 +535,8 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
               {/* Progress Bar */}
               <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    scorePercent >= 80 ? 'bg-emerald-500' : scorePercent >= 60 ? 'bg-amber-500' : 'bg-red-500'
-                  }`}
+                  className={`h-full rounded-full transition-all duration-500 ${scorePercent >= 80 ? 'bg-emerald-500' : scorePercent >= 60 ? 'bg-amber-500' : 'bg-red-500'
+                    }`}
                   style={{ width: `${scorePercent}%` }}
                 />
               </div>
@@ -590,9 +587,8 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
                   return (
                     <div
                       key={item.id}
-                      className={`flex items-center justify-between p-4 sm:p-5 transition-colors ${
-                        isFailed ? 'bg-red-50/50' : result === 'pass' ? 'bg-emerald-50/30' : ''
-                      }`}
+                      className={`flex items-center justify-between p-4 sm:p-5 transition-colors ${isFailed ? 'bg-red-50/50' : result === 'pass' ? 'bg-emerald-50/30' : ''
+                        }`}
                     >
                       <div className="pr-3 min-w-0 flex-1">
                         <div className="flex items-center gap-2">
@@ -610,33 +606,30 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
                         <button
                           type="button"
                           onClick={() => handleResult(item.id, 'pass')}
-                          className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                            result === 'pass'
+                          className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${result === 'pass'
                               ? 'bg-emerald-600 text-white shadow-sm scale-105'
                               : 'bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-700'
-                          }`}
+                            }`}
                         >
                           <CheckCircle size={13} /> Pass
                         </button>
                         <button
                           type="button"
                           onClick={() => handleResult(item.id, 'fail')}
-                          className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                            result === 'fail'
+                          className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${result === 'fail'
                               ? 'bg-red-600 text-white shadow-sm scale-105'
                               : 'bg-slate-100 text-slate-600 hover:bg-red-100 hover:text-red-700'
-                          }`}
+                            }`}
                         >
                           <XCircle size={13} /> Fail
                         </button>
                         <button
                           type="button"
                           onClick={() => handleResult(item.id, 'na')}
-                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                            result === 'na'
+                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${result === 'na'
                               ? 'bg-slate-700 text-white'
                               : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
-                          }`}
+                            }`}
                         >
                           N/A
                         </button>
@@ -664,11 +657,11 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
 
           {/* Right Column (Dynamic Payout, Photos, Customer OTP & Handover) */}
           <div className="lg:col-span-5 space-y-5">
-            
+
             {/* EXACT LIVE PAYOUT CARD */}
             <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-[#0a101f] text-white rounded-3xl p-6 shadow-xl border border-slate-800 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
-              
+
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 relative z-10">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
                   <Sparkles size={14} /> Doorstep Handover Valuation
@@ -784,11 +777,10 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
                           setActivePhotoModal({ label: angle.label, url: photos[angle.id] });
                         }
                       }}
-                      className={`relative aspect-square rounded-2xl border-2 transition-all cursor-pointer overflow-hidden group flex flex-col items-center justify-center p-2 text-center ${
-                        hasPhoto
+                      className={`relative aspect-square rounded-2xl border-2 transition-all cursor-pointer overflow-hidden group flex flex-col items-center justify-center p-2 text-center ${hasPhoto
                           ? 'border-emerald-500 bg-black/5 shadow-sm'
                           : 'border-dashed border-slate-200 hover:border-primary hover:bg-primary/5'
-                      }`}
+                        }`}
                       title={hasPhoto ? 'Click to inspect photo' : `Click to take or upload ${angle.label}`}
                     >
                       <input
@@ -902,7 +894,7 @@ export default function DeliveryInspection({ initialOrderId, onBackToTasks }: De
                   <ShieldCheck size={14} className="text-emerald-600" /> Doorstep Collection Checklist:
                 </p>
                 <p className="text-slate-600">✓ Customer cloud accounts (iCloud / Google) logged out</p>
-                <p className="text-slate-600">✓ Device placed in Camsik anti-static tamper-proof bag</p>
+                <p className="text-slate-600">✓ Device placed in oursellers anti-static tamper-proof bag</p>
                 <p className="text-slate-600">✓ Real-time status syncs to Partner and Admin dashboards</p>
               </div>
 

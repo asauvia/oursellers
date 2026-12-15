@@ -107,7 +107,7 @@ function OrderTrackerContent() {
     // 1. Check local storage orders first (instant reactive response)
     if (typeof window !== 'undefined') {
       try {
-        const localKeys = ['casmik_orders_v1', 'casmik_partner_orders_v1', 'camsik_customer_orders'];
+        const localKeys = ['casmik_orders_v1', 'casmik_partner_orders_v1', 'oursellers_customer_orders'];
         localKeys.forEach((key) => {
           const raw = localStorage.getItem(key);
           if (raw) {
@@ -313,9 +313,8 @@ function OrderTrackerContent() {
         {activeQuery && (
           <div className="flex items-center justify-between mt-3 text-xs pt-3 border-t border-gray-100">
             <div className="flex items-center gap-2">
-              <span className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full ${
-                isConnected ? 'bg-green-100 text-green-700' : 'bg-emerald-50 text-emerald-700'
-              }`}>
+              <span className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full ${isConnected ? 'bg-green-100 text-green-700' : 'bg-emerald-50 text-emerald-700'
+                }`}>
                 {isConnected ? <Wifi size={10} /> : <CheckCircle size={10} />}
                 {isConnected ? 'Real-Time Live Updates' : 'Auto-Sync Active'}
               </span>
@@ -378,9 +377,8 @@ function OrderTrackerContent() {
               return (
                 <div
                   key={order.id || order.order_number}
-                  className={`bg-white rounded-2xl border shadow-sm overflow-hidden transition-all cursor-pointer hover:shadow-md ${
-                    recentUpdate === order.order_number ? 'border-green-400 ring-2 ring-green-100' : 'border-gray-200'
-                  }`}
+                  className={`bg-white rounded-2xl border shadow-sm overflow-hidden transition-all cursor-pointer hover:shadow-md ${recentUpdate === order.order_number ? 'border-green-400 ring-2 ring-green-100' : 'border-gray-200'
+                    }`}
                   onClick={() => setSelectedOrder(order)}
                 >
                   <div className="p-5 sm:p-6">
@@ -424,21 +422,19 @@ function OrderTrackerContent() {
                         return (
                           <div
                             key={step.key}
-                            className={`flex items-center gap-3 py-1.5 px-3 rounded-xl transition-all ${
-                              isCurrent
+                            className={`flex items-center gap-3 py-1.5 px-3 rounded-xl transition-all ${isCurrent
                                 ? 'bg-white border border-primary/30 shadow-xs'
                                 : isDone
-                                ? 'opacity-85'
-                                : 'opacity-40'
-                            }`}
+                                  ? 'opacity-85'
+                                  : 'opacity-40'
+                              }`}
                           >
-                            <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${
-                              isDone
+                            <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${isDone
                                 ? 'bg-emerald-500 text-white shadow-xs'
                                 : isCurrent
-                                ? 'bg-primary text-white ring-2 ring-primary/30'
-                                : 'bg-gray-200 text-gray-400'
-                            }`}>
+                                  ? 'bg-primary text-white ring-2 ring-primary/30'
+                                  : 'bg-gray-200 text-gray-400'
+                              }`}>
                               <Icon size={13} />
                             </div>
                             <div className="flex-1 min-w-0">

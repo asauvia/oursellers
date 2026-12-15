@@ -54,7 +54,7 @@ const reviews: VideoReview[] = [
     duration: '0:58',
     thumbnail: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop',
     avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop',
-    quote: 'Bought a certified refurbished MacBook Pro M3. It arrived looking 100% brand new with 100% battery health, full box, and a 12-month Camsik warranty. Best tech decision ever!',
+    quote: 'Bought a certified refurbished MacBook Pro M3. It arrived looking 100% brand new with 100% battery health, full box, and a 12-month oursellers warranty. Best tech decision ever!',
     highlight: '12-Month Warranty Included',
     verifiedBadge: 'Verified MacBook Buyer',
     actionUrl: '/buy-refurbished',
@@ -157,7 +157,7 @@ export default function CustomerVideoReviewsCarousel() {
   };
 
   return (
-    <section 
+    <section
       className="py-10 lg:py-16 bg-gradient-to-b from-slate-50 via-white to-slate-50 overflow-hidden relative"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
@@ -174,7 +174,7 @@ export default function CustomerVideoReviewsCarousel() {
               Customer Video Reviews &amp; Stories
             </h2>
             <p className="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
-              Hear directly from creators, professionals, and users who sold, bought, or exchanged smartphones, MacBooks, DSLRs, and tablets on Camsik with instant bank payouts.
+              Hear directly from creators, professionals, and users who sold, bought, or exchanged smartphones, MacBooks, DSLRs, and tablets on oursellers with instant bank payouts.
             </p>
           </div>
 
@@ -201,7 +201,7 @@ export default function CustomerVideoReviewsCarousel() {
         </div>
 
         {/* Carousel Slider */}
-        <div 
+        <div
           className="relative"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}

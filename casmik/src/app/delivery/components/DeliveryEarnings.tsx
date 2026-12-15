@@ -1,20 +1,20 @@
 'use client';
 import React, { useState } from 'react';
 import { deliveryAgents } from '@/lib/casmikData';
-import { 
-  TrendingUp, 
-  Star, 
-  Download, 
-  CreditCard, 
-  CheckCircle2, 
-  Clock, 
-  Zap, 
-  Award, 
-  HelpCircle, 
-  ChevronRight, 
-  ArrowUpRight, 
-  Calendar, 
-  FileText, 
+import {
+  TrendingUp,
+  Star,
+  Download,
+  CreditCard,
+  CheckCircle2,
+  Clock,
+  Zap,
+  Award,
+  HelpCircle,
+  ChevronRight,
+  ArrowUpRight,
+  Calendar,
+  FileText,
   AlertCircle,
   ShieldCheck,
   Building2,
@@ -26,7 +26,7 @@ const agent = deliveryAgents[0] || {
   id: 'agent-101',
   name: 'Raghu Sharma',
   phone: '9876543210',
-  email: 'raghu@camsik.com',
+  email: 'raghu@oursellers.com',
   city: 'Bengaluru',
   pinCodes: ['560034', '560038', '560095'],
   status: 'online',
@@ -200,17 +200,15 @@ export default function DeliveryEarnings() {
               <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-bold">
                 <button
                   onClick={() => setChartMetric('earnings')}
-                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                    chartMetric === 'earnings' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
-                  }`}
+                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${chartMetric === 'earnings' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+                    }`}
                 >
                   Earnings (₹)
                 </button>
                 <button
                   onClick={() => setChartMetric('deliveries')}
-                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                    chartMetric === 'deliveries' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
-                  }`}
+                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${chartMetric === 'deliveries' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+                    }`}
                 >
                   Trips Count
                 </button>

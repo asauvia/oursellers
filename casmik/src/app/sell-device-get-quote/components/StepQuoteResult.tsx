@@ -57,12 +57,12 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
   const price = sellState.currentPrice;
 
   const isPhone = (sellState.category || '').toLowerCase().includes('phone') ||
-                  (sellState.categoryName || '').toLowerCase().includes('phone') ||
-                  (sellState.category || '').toLowerCase().includes('mobile') ||
-                  (sellState.categoryName || '').toLowerCase().includes('mobile') ||
-                  (sellState.modelName || '').toLowerCase().includes('iphone') ||
-                  (sellState.modelName || '').toLowerCase().includes('galaxy') ||
-                  (sellState.modelName || '').toLowerCase().includes('pixel');
+    (sellState.categoryName || '').toLowerCase().includes('phone') ||
+    (sellState.category || '').toLowerCase().includes('mobile') ||
+    (sellState.categoryName || '').toLowerCase().includes('mobile') ||
+    (sellState.modelName || '').toLowerCase().includes('iphone') ||
+    (sellState.modelName || '').toLowerCase().includes('galaxy') ||
+    (sellState.modelName || '').toLowerCase().includes('pixel');
 
   const handleProceedToSchedule = () => {
     const user = getCurrentUser();
@@ -126,7 +126,7 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       modelVerified: sellState.deviceVerification?.matching.modelMatched ?? true,
       variantVerified: sellState.deviceVerification?.matching.variantMatched ?? true,
       blacklistStatus: sellState.deviceVerification?.security.blacklistStatus || 'clean',
-      verificationProvider: sellState.deviceVerification?.providerName || 'Camsik Local Engine',
+      verificationProvider: sellState.deviceVerification?.providerName || 'oursellers Local Engine',
       verificationTimestamp: sellState.deviceVerification?.timestamp || new Date().toISOString(),
       notes: `Customer booking placed. Preferred payout via ${paymentMethod}. Slot: ${selectedDate} (${selectedSlot})`,
       createdAt: new Date().toISOString(),
@@ -148,13 +148,13 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
             const existingGlobal = JSON.parse(localStorage.getItem('casmik_orders_v1') || '[]');
             localStorage.setItem('casmik_orders_v1', JSON.stringify([unserviceableOrder, ...existingGlobal]));
             window.dispatchEvent(new Event('casmik_orders_updated'));
-          } catch {}
+          } catch { }
         }
         await fetch('/api/orders', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(unserviceableOrder),
-        }).catch(() => {});
+        }).catch(() => { });
 
         setIsSubmitting(false);
         setShowUnserviceableModal(true);
@@ -444,7 +444,7 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
         </div>
       </div>
 
-      {/* Camsik Best Price & Safe Handover Assurance */}
+      {/* oursellers Best Price & Safe Handover Assurance */}
       <div className="bg-gradient-to-r from-emerald-500/10 via-primary/5 to-emerald-500/10 rounded-2xl border border-emerald-500/20 p-5 fade-in">
         <div className="flex items-center justify-between pb-3 border-b border-emerald-500/20 mb-3">
           <div className="flex items-center gap-2.5">
@@ -485,9 +485,9 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
         </div>
       </div>
 
-      {/* Why sell to Camsik */}
+      {/* Why sell to oursellers */}
       <div className="bg-white rounded-2xl border border-border shadow-sm p-6">
-        <h3 className="font-bold text-foreground mb-4">Why sell to Camsik?</h3>
+        <h3 className="font-bold text-foreground mb-4">Why sell to oursellers?</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
           {sellBenefits.map(b => (
             <div key={b.id} className="flex flex-col items-center text-center p-3 rounded-xl bg-surface">
@@ -505,11 +505,10 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <button
           onClick={handleProceedToSchedule}
-          className={`${
-            isPhone && !sellState.deviceVerification
+          className={`${isPhone && !sellState.deviceVerification
               ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-500/20'
               : 'gradient-green hover:opacity-95 shadow-green'
-          } text-white rounded-2xl p-5 flex items-center gap-4 btn-press text-left transition-all`}
+            } text-white rounded-2xl p-5 flex items-center gap-4 btn-press text-left transition-all`}
         >
           <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
             {isPhone && !sellState.deviceVerification ? (

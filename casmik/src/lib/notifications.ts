@@ -1,4 +1,4 @@
-// CAMSIK Notification & Audio Alert Service
+// oursellers Notification & Audio Alert Service
 // Unified real-time notifications for Admin, Partner, and User across all tabs
 
 export type NotificationType = 'new_booking' | 'status_update' | 'inspection' | 'payout' | 'partner' | 'general';
@@ -37,7 +37,7 @@ function getAudioContext(): AudioContext | null {
       if (AudioCtx) sharedAudioCtx = new AudioCtx();
     }
     if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
-      sharedAudioCtx.resume().catch(() => {});
+      sharedAudioCtx.resume().catch(() => { });
     }
     return sharedAudioCtx;
   } catch {
@@ -50,7 +50,7 @@ if (typeof window !== 'undefined') {
   const unlockAudio = () => {
     const ctx = getAudioContext();
     if (ctx && ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
+      ctx.resume().catch(() => { });
     }
     window.removeEventListener('click', unlockAudio);
     window.removeEventListener('touchstart', unlockAudio);
@@ -67,7 +67,7 @@ export function playNotificationSound(force = false) {
   try {
     const isMuted = localStorage.getItem(SOUND_SETTING_KEY) === 'false';
     if (isMuted && !force) return;
-  } catch {}
+  } catch { }
 
   try {
     const ctx = getAudioContext();
@@ -75,7 +75,7 @@ export function playNotificationSound(force = false) {
 
     const now = ctx.currentTime;
 
-    // Distinctive two-pulse Camsik BEEP notification sound
+    // Distinctive two-pulse oursellers BEEP notification sound
     const playBeepPulse = (freq: number, start: number, duration: number, peakGain: number) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -132,15 +132,15 @@ export function showBrowserNotification(title: string, body: string) {
       notif.onclick = () => {
         window.focus();
       };
-    } catch {}
+    } catch { }
   } else if (Notification.permission === 'default') {
     Notification.requestPermission().then(perm => {
       if (perm === 'granted') {
         try {
           new Notification(title, { body, icon: '/favicon.ico' });
-        } catch {}
+        } catch { }
       }
-    }).catch(() => {});
+    }).catch(() => { });
   }
 }
 
@@ -248,7 +248,7 @@ export function triggerNotification(
       const list: CasmikNotification[] = raw ? JSON.parse(raw) : INITIAL_NOTIFICATIONS;
       const updated = [newNotif, ...list.filter(n => n.id !== newNotif.id)].slice(0, 80);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {}
+    } catch { }
 
     // 2. Play Web Audio Chime
     playNotificationSound();
@@ -263,7 +263,7 @@ export function triggerNotification(
         channel.postMessage(newNotif);
         channel.close();
       }
-    } catch {}
+    } catch { }
 
     // 5. Dispatch CustomEvent for active window listeners
     window.dispatchEvent(new CustomEvent('casmik_notification_received', { detail: newNotif }));
@@ -282,7 +282,7 @@ export function markNotificationAsRead(id: string) {
     const updated = list.map(n => n.id === id ? { ...n, read: true } : n);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     window.dispatchEvent(new CustomEvent('casmik_notification_updated'));
-  } catch {}
+  } catch { }
 }
 
 export function markNotificationAsUnread(id: string) {
@@ -294,7 +294,7 @@ export function markNotificationAsUnread(id: string) {
     const updated = list.map(n => n.id === id ? { ...n, read: false } : n);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     window.dispatchEvent(new CustomEvent('casmik_notification_updated'));
-  } catch {}
+  } catch { }
 }
 
 export const markNotificationUnread = markNotificationAsUnread;
@@ -313,7 +313,7 @@ export function markAllNotificationsAsRead(role: NotificationRole = 'all') {
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     window.dispatchEvent(new CustomEvent('casmik_notification_updated'));
-  } catch {}
+  } catch { }
 }
 
 export function deleteNotification(id: string) {
@@ -325,7 +325,7 @@ export function deleteNotification(id: string) {
     const updated = list.filter(n => n.id !== id);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     window.dispatchEvent(new CustomEvent('casmik_notification_updated'));
-  } catch {}
+  } catch { }
 }
 
 export function isSoundMuted(): boolean {
@@ -342,7 +342,7 @@ export function setSoundMuted(muted: boolean) {
   try {
     localStorage.setItem(SOUND_SETTING_KEY, muted ? 'false' : 'true');
     window.dispatchEvent(new CustomEvent('casmik_sound_setting_changed'));
-  } catch {}
+  } catch { }
 }
 
 export const markNotificationRead = markNotificationAsRead;
@@ -353,11 +353,11 @@ export function clearAllNotifications() {
   try {
     localStorage.removeItem(STORAGE_KEY);
     window.dispatchEvent(new CustomEvent('casmik_notification_updated'));
-  } catch {}
+  } catch { }
 }
 
 export function addNotificationListener(callback: (n: CasmikNotification) => void): () => void {
-  if (typeof window === 'undefined') return () => {};
+  if (typeof window === 'undefined') return () => { };
 
   const handleCustomEvent = (e: any) => {
     if (e.detail) callback(e.detail);
@@ -377,7 +377,7 @@ export function addNotificationListener(callback: (n: CasmikNotification) => voi
         if (ev.data) callback(ev.data);
       };
     }
-  } catch {}
+  } catch { }
 
   window.addEventListener('casmik_notification_received', handleCustomEvent);
   window.addEventListener('storage', handleStorage);
@@ -388,7 +388,7 @@ export function addNotificationListener(callback: (n: CasmikNotification) => voi
     if (bc) {
       try {
         bc.close();
-      } catch {}
+      } catch { }
     }
   };
 }

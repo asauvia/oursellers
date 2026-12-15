@@ -61,7 +61,7 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
     final phone = _phoneCtrl.text.trim();
     final email = _emailCtrl.text.trim().isNotEmpty
         ? _emailCtrl.text.trim()
-        : '$phone@camsik.in';
+        : '$phone@oursellers.in';
 
     final success = await _ridersRepo.addRider(
       name: _nameCtrl.text.trim(),
@@ -82,7 +82,9 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
         SnackBar(
           backgroundColor: AppColors.success,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           content: Text(
             'Rider added to your fleet successfully!',
             style: TextStyle(
@@ -99,7 +101,9 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
         SnackBar(
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           content: Text(
             'Failed to add rider. Please check connection and try again.',
             style: TextStyle(fontSize: 14.sp, color: Colors.white),
@@ -118,7 +122,11 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
         elevation: 0,
         centerTitle: false,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF0F172A), size: 20),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Color(0xFF0F172A),
+            size: 20,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -144,7 +152,9 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                   decoration: BoxDecoration(
                     color: AppColors.primaryLight,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                    border: Border.all(
+                      color: AppColors.primary.withValues(alpha: 0.2),
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -154,7 +164,11 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                           color: AppColors.primary.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.two_wheeler_rounded, color: AppColors.primary, size: 22),
+                        child: const Icon(
+                          Icons.two_wheeler_rounded,
+                          color: AppColors.primary,
+                          size: 22,
+                        ),
                       ),
                       SizedBox(width: 3.w),
                       Expanded(
@@ -192,7 +206,10 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                 SizedBox(height: 0.8.h),
                 TextFormField(
                   controller: _nameCtrl,
-                  style: TextStyle(fontSize: 15.sp, color: const Color(0xFF0F172A)),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: const Color(0xFF0F172A),
+                  ),
                   decoration: _buildInputDecoration(
                     hint: 'e.g. Ramesh Kumar',
                     icon: Icons.person_outline_rounded,
@@ -212,7 +229,10 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                 TextFormField(
                   controller: _phoneCtrl,
                   keyboardType: TextInputType.phone,
-                  style: TextStyle(fontSize: 15.sp, color: const Color(0xFF0F172A)),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: const Color(0xFF0F172A),
+                  ),
                   decoration: _buildInputDecoration(
                     hint: 'e.g. 9876543210',
                     icon: Icons.phone_android_rounded,
@@ -232,9 +252,12 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                 TextFormField(
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,
-                  style: TextStyle(fontSize: 15.sp, color: const Color(0xFF0F172A)),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: const Color(0xFF0F172A),
+                  ),
                   decoration: _buildInputDecoration(
-                    hint: 'e.g. ramesh@camsik.in',
+                    hint: 'e.g. ramesh@oursellers.in',
                     icon: Icons.email_outlined,
                   ),
                 ),
@@ -245,7 +268,10 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                 SizedBox(height: 0.8.h),
                 TextFormField(
                   controller: _vehicleCtrl,
-                  style: TextStyle(fontSize: 15.sp, color: const Color(0xFF0F172A)),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: const Color(0xFF0F172A),
+                  ),
                   decoration: _buildInputDecoration(
                     hint: 'e.g. Bike (Hero Splendor)',
                     icon: Icons.directions_bike_rounded,
@@ -259,7 +285,10 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                 TextFormField(
                   controller: _vehicleNoCtrl,
                   textCapitalization: TextCapitalization.characters,
-                  style: TextStyle(fontSize: 15.sp, color: const Color(0xFF0F172A)),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: const Color(0xFF0F172A),
+                  ),
                   decoration: _buildInputDecoration(
                     hint: 'e.g. MH02AB1234',
                     icon: Icons.pin_rounded,
@@ -272,7 +301,10 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                 SizedBox(height: 0.8.h),
                 TextFormField(
                   controller: _cityCtrl,
-                  style: TextStyle(fontSize: 15.sp, color: const Color(0xFF0F172A)),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: const Color(0xFF0F172A),
+                  ),
                   decoration: _buildInputDecoration(
                     hint: 'e.g. Mumbai',
                     icon: Icons.location_city_rounded,
@@ -285,7 +317,10 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
                 SizedBox(height: 0.8.h),
                 TextFormField(
                   controller: _pinCodesCtrl,
-                  style: TextStyle(fontSize: 15.sp, color: const Color(0xFF0F172A)),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: const Color(0xFF0F172A),
+                  ),
                   decoration: _buildInputDecoration(
                     hint: 'e.g. 400001, 400050, 400072',
                     icon: Icons.map_rounded,
@@ -347,7 +382,10 @@ class _AddRiderScreenState extends State<AddRiderScreen> {
     );
   }
 
-  InputDecoration _buildInputDecoration({required String hint, required IconData icon}) {
+  InputDecoration _buildInputDecoration({
+    required String hint,
+    required IconData icon,
+  }) {
     return InputDecoration(
       hintText: hint,
       hintStyle: TextStyle(fontSize: 14.sp, color: const Color(0xFF94A3B8)),

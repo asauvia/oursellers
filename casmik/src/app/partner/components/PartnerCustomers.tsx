@@ -1,19 +1,19 @@
 'use client';
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Users, 
-  Search, 
-  Phone, 
-  Mail, 
-  MapPin, 
-  ShoppingBag, 
-  ArrowUpDown, 
-  Download, 
-  MessageSquare, 
-  CheckCircle2, 
-  Clock, 
-  Eye, 
-  X, 
+import {
+  Users,
+  Search,
+  Phone,
+  Mail,
+  MapPin,
+  ShoppingBag,
+  ArrowUpDown,
+  Download,
+  MessageSquare,
+  CheckCircle2,
+  Clock,
+  Eye,
+  X,
   ExternalLink,
   ShieldCheck,
   TrendingUp,
@@ -53,7 +53,7 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
         if (res.ok) {
           const data = await res.json();
           if (data.success && Array.isArray(data.orders) && isMounted) {
-            const matched = data.orders.filter((o: any) => 
+            const matched = data.orders.filter((o: any) =>
               !pId || o.partnerId === pId || o.assignedPartnerId === pId
             );
             setLiveOrders(matched);
@@ -134,10 +134,10 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
       c.city.toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchesType = filterType === 'all' || c.latestOrderType === filterType;
-    const matchesTier = 
+    const matchesTier =
       filterTier === 'all' ? true :
-      filterTier === 'vip' ? c.status === 'vip' :
-      c.orderCount > 1;
+        filterTier === 'vip' ? c.status === 'vip' :
+          c.orderCount > 1;
 
     return matchesSearch && matchesType && matchesTier;
   });
@@ -162,7 +162,7 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `camsik_customers_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `oursellers_customers_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -354,11 +354,10 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
 
                     <td className="px-4 py-4 max-w-[180px]">
                       <p className="text-xs font-bold text-gray-900 truncate">{cust.latestDevice}</p>
-                      <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mt-0.5 capitalize ${
-                        cust.latestOrderType === 'sell' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                        cust.latestOrderType === 'buy' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
-                        'bg-purple-50 text-purple-700 border border-purple-200'
-                      }`}>
+                      <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mt-0.5 capitalize ${cust.latestOrderType === 'sell' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
+                          cust.latestOrderType === 'buy' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
+                            'bg-purple-50 text-purple-700 border border-purple-200'
+                        }`}>
                         {cust.latestOrderType}
                       </span>
                     </td>
@@ -374,11 +373,10 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                     </td>
 
                     <td className="px-4 py-4">
-                      <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full ${
-                        cust.status === 'vip' ? 'bg-purple-100 text-purple-800 border border-purple-200' :
-                        cust.status === 'active' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
-                        'bg-gray-100 text-gray-700'
-                      }`}>
+                      <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full ${cust.status === 'vip' ? 'bg-purple-100 text-purple-800 border border-purple-200' :
+                          cust.status === 'active' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
+                            'bg-gray-100 text-gray-700'
+                        }`}>
                         {cust.status === 'vip' && <Sparkles size={11} className="text-purple-600" />}
                         {cust.status === 'active' && <CheckCircle2 size={11} className="text-emerald-600" />}
                         {cust.status.toUpperCase()}
@@ -440,9 +438,8 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-lg font-black">{selectedCustomer.name}</h3>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase ${
-                      selectedCustomer.status === 'vip' ? 'bg-purple-500 text-white' : 'bg-primary text-white'
-                    }`}>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase ${selectedCustomer.status === 'vip' ? 'bg-purple-500 text-white' : 'bg-primary text-white'
+                      }`}>
                       {selectedCustomer.status}
                     </span>
                   </div>
@@ -505,9 +502,8 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                       </div>
                       <div className="text-right">
                         <p className="text-xs font-black text-gray-900">₹{(ord.finalPrice || ord.quotedPrice).toLocaleString('en-IN')}</p>
-                        <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mt-0.5 capitalize ${
-                          ord.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-blue-700'
-                        }`}>
+                        <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mt-0.5 capitalize ${ord.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-blue-700'
+                          }`}>
                           {ord.status.replace(/_/g, ' ')}
                         </span>
                       </div>

@@ -19,7 +19,7 @@ export default function AdminSettings() {
       if (data.success && Array.isArray(data.pincodes)) {
         setPincodesList(data.pincodes);
       }
-    } catch {}
+    } catch { }
   };
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function AdminSettings() {
       if (data.success) {
         setPincodesList(data.pincodes);
       }
-    } catch {}
+    } catch { }
   };
 
   const handleSave = () => {
@@ -203,9 +203,9 @@ export default function AdminSettings() {
               <h3 className="font-bold text-gray-900 text-base">Company Details</h3>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { label: 'Company Name', value: 'CAMSIK Technologies Pvt Ltd' },
-                  { label: 'Brand Name', value: 'CAMSIK' },
-                  { label: 'Support Email', value: 'sellatcamsik@gmail.com' },
+                  { label: 'Company Name', value: 'oursellers Technologies Pvt Ltd' },
+                  { label: 'Brand Name', value: 'oursellers' },
+                  { label: 'Support Email', value: 'sellatoursellers@gmail.com' },
                   { label: 'Support Phone', value: '+91 8976000010' },
                   { label: 'GST Number', value: '27AABCC1234D1Z5' },
                   { label: 'PAN Number', value: 'AABCC1234D' },

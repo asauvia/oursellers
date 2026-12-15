@@ -31,7 +31,11 @@ class SystemSpecsCard extends StatelessWidget {
                   color: const Color(0xFFF5F3FF),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.layers_rounded, size: 15, color: Color(0xFF7C3AED)),
+                child: const Icon(
+                  Icons.layers_rounded,
+                  size: 15,
+                  color: Color(0xFF7C3AED),
+                ),
               ),
               const SizedBox(width: 10),
               const Text(
@@ -51,7 +55,7 @@ class SystemSpecsCard extends StatelessWidget {
             iconColor: const Color(0xFF475569),
             iconBg: const Color(0xFFF1F5F9),
             label: 'Application Name',
-            value: 'Camsik Admin Suite',
+            value: 'oursellers Admin Suite',
             trailing: Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
               decoration: BoxDecoration(
@@ -60,7 +64,11 @@ class SystemSpecsCard extends StatelessWidget {
               ),
               child: const Text(
                 'Enterprise',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF4F46E5)),
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF4F46E5),
+                ),
               ),
             ),
           ),
@@ -80,7 +88,11 @@ class SystemSpecsCard extends StatelessWidget {
               ),
               child: const Text(
                 'v9.1.1',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ),
           ),
@@ -99,7 +111,11 @@ class SystemSpecsCard extends StatelessWidget {
               ),
               child: const Text(
                 'STABLE',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF15803D)),
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF15803D),
+                ),
               ),
             ),
           ),
@@ -126,9 +142,7 @@ class SystemSpecsCard extends StatelessWidget {
             color: iconBg,
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Center(
-            child: Icon(icon, size: 18, color: iconColor),
-          ),
+          child: Center(child: Icon(icon, size: 18, color: iconColor)),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -157,10 +171,7 @@ class SystemSpecsCard extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) ...[
-          const SizedBox(width: 8),
-          trailing,
-        ],
+        if (trailing != null) ...[const SizedBox(width: 8), trailing],
       ],
     );
   }

@@ -8,10 +8,12 @@ class AdminPushNotificationsScreen extends StatefulWidget {
   const AdminPushNotificationsScreen({super.key});
 
   @override
-  State<AdminPushNotificationsScreen> createState() => _AdminPushNotificationsScreenState();
+  State<AdminPushNotificationsScreen> createState() =>
+      _AdminPushNotificationsScreenState();
 }
 
-class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScreen> {
+class _AdminPushNotificationsScreenState
+    extends State<AdminPushNotificationsScreen> {
   final _operationsRepository = OperationsRepository();
   final _titleController = TextEditingController();
   final _messageController = TextEditingController();
@@ -43,7 +45,11 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
     final message = _messageController.text.trim();
 
     if (title.isEmpty || message.isEmpty) {
-      showCustomSnackBar(context, 'Please enter both title and message body', isError: true);
+      showCustomSnackBar(
+        context,
+        'Please enter both title and message body',
+        isError: true,
+      );
       return;
     }
 
@@ -57,7 +63,11 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
     setState(() => _isSending = false);
 
     if (ok) {
-      showCustomSnackBar(context, 'Broadcast sent to $_targetAudience successfully!', isError: false);
+      showCustomSnackBar(
+        context,
+        'Broadcast sent to $_targetAudience successfully!',
+        isError: false,
+      );
       _titleController.clear();
       _messageController.clear();
       _loadHistory();
@@ -70,7 +80,10 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Push Broadcasts', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        title: const Text(
+          'Push Broadcasts',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
         backgroundColor: AppColors.secondary,
         foregroundColor: Colors.white,
       ),
@@ -87,7 +100,11 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.border),
                 boxShadow: [
-                  BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 6, offset: const Offset(0, 2)),
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.03),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
                 ],
               ),
               child: Column(
@@ -97,29 +114,53 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
                     children: [
                       Icon(Icons.campaign, color: AppColors.primary, size: 22),
                       SizedBox(width: 8),
-                      Text('Broadcast Announcement', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                      Text(
+                        'Broadcast Announcement',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 14),
 
-                  const Text('Target Audience', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                  const Text(
+                    'Target Audience',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
-                    children: [
-                      {'id': 'all', 'label': 'All Users'},
-                      {'id': 'customers', 'label': 'Customers'},
-                      {'id': 'partners', 'label': 'Partners'},
-                      {'id': 'riders', 'label': 'Fleet Riders'},
-                    ].map((t) {
-                      final isSelected = _targetAudience == t['id'];
-                      return ChoiceChip(
-                        label: Text(t['label']!, style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: isSelected ? Colors.white : AppColors.textPrimary)),
-                        selected: isSelected,
-                        selectedColor: AppColors.primary,
-                        onSelected: (_) => setState(() => _targetAudience = t['id']!),
-                      );
-                    }).toList(),
+                    children:
+                        [
+                          {'id': 'all', 'label': 'All Users'},
+                          {'id': 'customers', 'label': 'Customers'},
+                          {'id': 'partners', 'label': 'Partners'},
+                          {'id': 'riders', 'label': 'Fleet Riders'},
+                        ].map((t) {
+                          final isSelected = _targetAudience == t['id'];
+                          return ChoiceChip(
+                            label: Text(
+                              t['label']!,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: isSelected
+                                    ? Colors.white
+                                    : AppColors.textPrimary,
+                              ),
+                            ),
+                            selected: isSelected,
+                            selectedColor: AppColors.primary,
+                            onSelected: (_) =>
+                                setState(() => _targetAudience = t['id']!),
+                          );
+                        }).toList(),
                   ),
                   const SizedBox(height: 14),
 
@@ -138,7 +179,8 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
                     maxLines: 3,
                     decoration: const InputDecoration(
                       labelText: 'Message Body',
-                      hintText: 'e.g. Get 20% off on all camera rentals using code CAMSIK20.',
+                      hintText:
+                          'e.g. Get 20% off on all camera rentals using code oursellers20.',
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -148,9 +190,29 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
                     width: double.infinity,
                     height: 48,
                     child: ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-                      icon: _isSending ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)) : const Icon(Icons.send_rounded),
-                      label: Text(_isSending ? 'Broadcasting...' : 'Send Broadcast Notification', style: const TextStyle(fontWeight: FontWeight.bold)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      icon: _isSending
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : const Icon(Icons.send_rounded),
+                      label: Text(
+                        _isSending
+                            ? 'Broadcasting...'
+                            : 'Send Broadcast Notification',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       onPressed: _isSending ? null : _broadcastNotification,
                     ),
                   ),
@@ -161,14 +223,24 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
 
             const Text(
               'NOTIFICATION FEED / LOGS',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textMuted, letterSpacing: 0.5),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textMuted,
+                letterSpacing: 0.5,
+              ),
             ),
             const SizedBox(height: 10),
 
             if (_history.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 24),
-                child: Center(child: Text('No previous broadcasts sent', style: TextStyle(color: AppColors.textMuted))),
+                child: Center(
+                  child: Text(
+                    'No previous broadcasts sent',
+                    style: TextStyle(color: AppColors.textMuted),
+                  ),
+                ),
               )
             else
               ListView.separated(
@@ -191,18 +263,49 @@ class _AdminPushNotificationsScreenState extends State<AdminPushNotificationsScr
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(notif.title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                            Text(
+                              notif.title,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                            ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(6)),
-                              child: Text(notif.targetRole.toUpperCase(), style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primary.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                notif.targetRole.toUpperCase(),
+                                style: const TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primary,
+                                ),
+                              ),
                             ),
                           ],
                         ),
                         const SizedBox(height: 4),
-                        Text(notif.body, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                        Text(
+                          notif.body,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                         const SizedBox(height: 6),
-                        Text(notif.timestamp.split('T').first, style: const TextStyle(fontSize: 10, color: AppColors.textMuted)),
+                        Text(
+                          notif.timestamp.split('T').first,
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
                       ],
                     ),
                   );

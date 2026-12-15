@@ -4,28 +4,28 @@ import { MapPin, Phone, Mail, Camera, ShieldCheck, Truck, RefreshCw, Zap } from 
 
 const FacebookIcon = ({ size = 15 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
   </svg>
 );
 
 const TwitterIcon = ({ size = 15 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
   </svg>
 );
 
 const InstagramIcon = ({ size = 15 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
   </svg>
 );
 
 const YoutubeIcon = ({ size = 15 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
-    <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/>
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+    <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white" />
   </svg>
 );
 
@@ -48,9 +48,9 @@ const footerLinks = {
     { label: 'Customer Order History', href: '/my-orders' },
   ],
   'Company & Trust': [
-    { label: 'About Camsik ReCommerce', href: '/why-camsik' },
-    { label: 'How Camsik Works', href: '/how-it-works' },
-    { label: 'Why People Choose Camsik', href: '/why-camsik' },
+    { label: 'About oursellers ReCommerce', href: '/why-oursellers' },
+    { label: 'How oursellers Works', href: '/how-it-works' },
+    { label: 'Why People Choose oursellers', href: '/why-oursellers' },
     { label: 'Customer Video Reviews', href: '/#testimonials' },
     { label: 'Frequently Asked Questions', href: '/faq' },
   ],
@@ -76,9 +76,9 @@ const popularCities = [
 
 export default function CustomerFooter() {
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#0B1120] text-slate-300 border-t border-white/10">
       {/* Feature Strip */}
-      <div className="border-b border-slate-800/80 bg-slate-900/40 py-5 sm:py-6">
+      <div className="border-b border-white/10 bg-white/[0.02] py-5 sm:py-6">
         <div className="max-w-screen-2xl mx-auto px-6 lg:px-8 xl:px-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
             <div className="flex items-center gap-3.5 justify-center md:justify-start">
@@ -130,12 +130,12 @@ export default function CustomerFooter() {
           {/* Brand Info */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-purple-600/25">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-emerald-500/25">
                 <Camera size={22} />
               </div>
               <div>
-                <span className="font-black text-2xl text-white tracking-tight">CAMSIK</span>
-                <span className="block text-[10px] font-semibold text-purple-400 uppercase tracking-widest -mt-1">
+                <span className="font-black text-2xl text-white tracking-tight">oursellers</span>
+                <span className="block text-[10px] font-semibold text-emerald-400 uppercase tracking-widest -mt-1">
                   Tech &amp; Cameras ReCommerce
                 </span>
               </div>
@@ -157,24 +157,24 @@ export default function CustomerFooter() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail size={15} className="text-purple-400 flex-shrink-0" />
-                <a href="mailto:sellatcamsik@gmail.com" className="hover:text-white transition-colors">
-                  sellatcamsik@gmail.com
+                <a href="mailto:sellatoursellers@gmail.com" className="hover:text-white transition-colors">
+                  sellatoursellers@gmail.com
                 </a>
               </div>
             </div>
 
             {/* Social Icons */}
             <div className="flex items-center gap-2.5">
-              <a href="https://facebook.com/camsik" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Facebook">
+              <a href="https://facebook.com/oursellers" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Facebook">
                 <FacebookIcon size={14} />
               </a>
-              <a href="https://twitter.com/camsik" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Twitter">
+              <a href="https://twitter.com/oursellers" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Twitter">
                 <TwitterIcon size={14} />
               </a>
-              <a href="https://instagram.com/camsik" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Instagram">
+              <a href="https://instagram.com/oursellers" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Instagram">
                 <InstagramIcon size={14} />
               </a>
-              <a href="https://youtube.com/camsik" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="YouTube">
+              <a href="https://youtube.com/oursellers" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="YouTube">
                 <YoutubeIcon size={14} />
               </a>
             </div>
@@ -221,7 +221,7 @@ export default function CustomerFooter() {
 
         {/* Bottom Copyright */}
         <div className="mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 Camsik Electronics Pvt. Ltd. All rights reserved.</p>
+          <p>© 2026 oursellers Electronics Pvt. Ltd. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-300 transition-colors">Terms of Service</Link>

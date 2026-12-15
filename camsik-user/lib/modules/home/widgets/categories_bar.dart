@@ -15,7 +15,7 @@ class EightCategoriesBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Only real camera categories from Camsik catalog (NO dummy/external categories)
+    // Only real camera categories from oursellers catalog (NO dummy/external categories)
     final fallbackCameraCategories = [
       {
         'id': 'cat-dslr',
@@ -44,7 +44,9 @@ class EightCategoriesBar extends StatelessWidget {
       },
     ];
 
-    final displayList = categories.isNotEmpty ? categories : fallbackCameraCategories;
+    final displayList = categories.isNotEmpty
+        ? categories
+        : fallbackCameraCategories;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,7 +124,8 @@ class EightCategoriesBar extends StatelessWidget {
                 name = 'Sell Action Cam';
               } else if (lower.contains('phone') || lower.contains('smart')) {
                 name = 'Sell Phone';
-              } else if (lower.contains('laptop') || lower.contains('macbook')) {
+              } else if (lower.contains('laptop') ||
+                  lower.contains('macbook')) {
                 name = 'Sell Laptop';
               } else if (lower.contains('tablet') || lower.contains('ipad')) {
                 name = 'Sell Tablet';
@@ -130,7 +133,9 @@ class EightCategoriesBar extends StatelessWidget {
                 name = 'Sell $rawName';
               }
 
-              final image = item['image'] as String? ?? 'assets/images/categories/dslr.png';
+              final image =
+                  item['image'] as String? ??
+                  'assets/images/categories/dslr.png';
 
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -163,7 +168,7 @@ class EightCategoriesBar extends StatelessWidget {
                             ],
                           ),
                           child: Center(
-                            child: CamsikSmartImage(
+                            child: oursellersSmartImage(
                               image: image,
                               fit: BoxFit.contain,
                               iconSize: 30,

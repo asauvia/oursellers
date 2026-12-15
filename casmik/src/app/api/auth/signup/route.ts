@@ -47,9 +47,9 @@ export async function POST(request: Request) {
 
     const newUser: StoredUser = {
       id: `usr-${Date.now()}`,
-      name: name || `Camsik User ${phone.slice(-4)}`,
+      name: name || `oursellers User ${phone.slice(-4)}`,
       phone,
-      email: email || `${phone}@camsik.in`,
+      email: email || `${phone}@oursellers.in`,
       passwordHash: password,
       createdAt: new Date().toISOString(),
     };

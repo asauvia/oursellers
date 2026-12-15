@@ -34,7 +34,7 @@ const defaultBanners: BannerSlide[] = [
     bgGradient: 'from-blue-950 via-slate-900 to-indigo-950',
     accentColor: '#3b82f6',
     image: '/assets/images/categories/smartphone-banner.png',
-    imageAlt: 'Sell Used Smartphones and iPhones on Camsik',
+    imageAlt: 'Sell Used Smartphones and iPhones on oursellers',
     stats: [
       { label: 'Smartphones Sold', value: '3,20,000+' },
       { label: 'Payment Speed', value: 'Instant UPI / Bank' },
@@ -55,7 +55,7 @@ const defaultBanners: BannerSlide[] = [
     bgGradient: 'from-violet-950 via-slate-900 to-purple-950',
     accentColor: '#8b5cf6',
     image: '/assets/images/categories/laptop.png',
-    imageAlt: 'Sell Laptops and MacBooks on Camsik',
+    imageAlt: 'Sell Laptops and MacBooks on oursellers',
     stats: [
       { label: 'Laptops Liquidated', value: '95,000+' },
       { label: 'Doorstep Pickup', value: '100% Free' },
@@ -76,7 +76,7 @@ const defaultBanners: BannerSlide[] = [
     bgGradient: 'from-cyan-950 via-slate-900 to-teal-950',
     accentColor: '#06b6d4',
     image: '/assets/images/categories/tablet.png',
-    imageAlt: 'Sell Apple iPad and Android Tablets on Camsik',
+    imageAlt: 'Sell Apple iPad and Android Tablets on oursellers',
     stats: [
       { label: 'Tablets Purchased', value: '62,000+' },
       { label: 'Best Price Match', value: 'Guaranteed' },
@@ -96,8 +96,8 @@ const defaultBanners: BannerSlide[] = [
     categoryFilter: 'cat-dslr',
     bgGradient: 'from-purple-950 via-slate-900 to-indigo-950',
     accentColor: '#9333ea',
-    image: 'https://camsik.com/img/Category/a44c5d48-0f22-4db2-bef9-f0edb0fb54f7.png',
-    imageAlt: 'Sell Used DSLR & Mirrorless Camera on Camsik',
+    image: 'https://oursellers.com/img/Category/a44c5d48-0f22-4db2-bef9-f0edb0fb54f7.png',
+    imageAlt: 'Sell Used DSLR & Mirrorless Camera on oursellers',
     stats: [
       { label: 'Happy Sellers', value: '1,85,000+' },
       { label: 'Google Rating', value: '4.8 / 5.0' },
@@ -117,8 +117,8 @@ const defaultBanners: BannerSlide[] = [
     categoryFilter: 'cat-lens',
     bgGradient: 'from-blue-950 via-slate-900 to-indigo-950',
     accentColor: '#3b82f6',
-    image: 'https://camsik.com/img/Category/808ecde1-f8e7-45b3-ab62-8ec69183b2b7.png',
-    imageAlt: 'Sell Camera Lenses on Camsik',
+    image: 'https://oursellers.com/img/Category/808ecde1-f8e7-45b3-ab62-8ec69183b2b7.png',
+    imageAlt: 'Sell Camera Lenses on oursellers',
     stats: [
       { label: 'Lenses Purchased', value: '45,000+' },
       { label: 'Payment Speed', value: 'Spot UPI / Bank' },
@@ -138,8 +138,8 @@ const defaultBanners: BannerSlide[] = [
     categoryFilter: 'cat-action-camera',
     bgGradient: 'from-emerald-950 via-slate-900 to-teal-950',
     accentColor: '#10b981',
-    image: 'https://camsik.com/img/Category/209c7dc4-2916-40fe-b812-723f5c0b6a0b.png',
-    imageAlt: 'Sell Video Cameras and Action Cameras on Camsik',
+    image: 'https://oursellers.com/img/Category/209c7dc4-2916-40fe-b812-723f5c0b6a0b.png',
+    imageAlt: 'Sell Video Cameras and Action Cameras on oursellers',
     stats: [
       { label: 'Action Gear Resold', value: '28,000+' },
       { label: 'Inspection Time', value: '15 Minutes' },

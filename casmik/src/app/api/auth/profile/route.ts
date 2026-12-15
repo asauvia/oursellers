@@ -53,7 +53,8 @@ export async function PUT(request: Request) {
       body = {};
     }
 
-    const identifier = (body.phone || body.identifier || body.email || '').trim();
+    const rawId = body.phone || body.identifier || body.email;
+    const identifier = typeof rawId === 'string' ? rawId.trim() : '';
     if (!identifier) {
       return NextResponse.json(
         { success: false, message: 'Phone number or identifier is required' },
@@ -61,12 +62,12 @@ export async function PUT(request: Request) {
       );
     }
 
-    const updates: any = {};
-    if (body.name !== undefined) updates.name = body.name.trim();
-    if (body.email !== undefined) updates.email = body.email.trim();
-    if (body.address !== undefined) updates.address = body.address.trim();
-    if (body.upiId !== undefined) updates.upiId = body.upiId.trim();
-    if (body.bankAccount !== undefined) updates.bankAccount = body.bankAccount.trim();
+    const updates: Record<string, string> = {};
+    if (typeof body.name === 'string') updates.name = body.name.trim();
+    if (typeof body.email === 'string') updates.email = body.email.trim();
+    if (typeof body.address === 'string') updates.address = body.address.trim();
+    if (typeof body.upiId === 'string') updates.upiId = body.upiId.trim();
+    if (typeof body.bankAccount === 'string') updates.bankAccount = body.bankAccount.trim();
 
     const updatedUser = await updateUser(identifier, updates);
 

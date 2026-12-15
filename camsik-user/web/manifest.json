@@ -1,6 +1,6 @@
 {
-    "name": "camsik_user",
-    "short_name": "camsik_user",
+    "name": "oursellers_user",
+    "short_name": "oursellers_user",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

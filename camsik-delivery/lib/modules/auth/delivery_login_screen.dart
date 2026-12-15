@@ -27,9 +27,9 @@ class _DeliveryLoginScreenState extends State<DeliveryLoginScreen> {
 
   void _onLoginPressed(BuildContext context) {
     context.read<AuthCubit>().login(
-          identifier: _phoneController.text.trim(),
-          password: _passwordController.text.trim(),
-        );
+      identifier: _phoneController.text.trim(),
+      password: _passwordController.text.trim(),
+    );
   }
 
   @override
@@ -52,14 +52,18 @@ class _DeliveryLoginScreenState extends State<DeliveryLoginScreen> {
                         'Welcome back, ${state.agent.name}!',
                         isError: false,
                       );
-                      Navigator.of(context).pushReplacementNamed(AppRoutes.mainNav);
+                      Navigator.of(
+                        context,
+                      ).pushReplacementNamed(AppRoutes.mainNav);
                     } else if (state is AuthFailure) {
                       showCustomSnackBar(context, state.error, isError: true);
                     }
                   },
                   builder: (context, state) {
                     final isLoading = state is AuthLoading;
-                    final errorMessage = state is AuthFailure ? state.error : null;
+                    final errorMessage = state is AuthFailure
+                        ? state.error
+                        : null;
 
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -76,7 +80,9 @@ class _DeliveryLoginScreenState extends State<DeliveryLoginScreen> {
                               borderRadius: BorderRadius.circular(22),
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppColors.primary.withValues(alpha: 0.4),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.4,
+                                  ),
                                   blurRadius: 20,
                                   offset: const Offset(0, 8),
                                 ),
@@ -91,7 +97,7 @@ class _DeliveryLoginScreenState extends State<DeliveryLoginScreen> {
                         ),
                         const SizedBox(height: 20),
                         const Text(
-                          'CAMSIK DELIVERY',
+                          'oursellers DELIVERY',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.white,
@@ -151,7 +157,10 @@ class _DeliveryLoginScreenState extends State<DeliveryLoginScreen> {
                           controller: _phoneController,
                           keyboardType: TextInputType.emailAddress,
                           autocorrect: false,
-                          style: const TextStyle(color: Colors.white, fontSize: 14),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                          ),
                           decoration: InputDecoration(
                             filled: true,
                             fillColor: Colors.white.withValues(alpha: 0.08),
@@ -160,7 +169,7 @@ class _DeliveryLoginScreenState extends State<DeliveryLoginScreen> {
                               color: Colors.white54,
                               size: 18,
                             ),
-                            hintText: 'e.g. 9876543210 or rider@camsik.com',
+                            hintText: 'e.g. 9876543210 or rider@oursellers.com',
                             hintStyle: const TextStyle(
                               color: Colors.white30,
                               fontSize: 13,
@@ -203,7 +212,10 @@ class _DeliveryLoginScreenState extends State<DeliveryLoginScreen> {
                         TextField(
                           controller: _passwordController,
                           obscureText: _obscurePassword,
-                          style: const TextStyle(color: Colors.white, fontSize: 14),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                          ),
                           decoration: InputDecoration(
                             filled: true,
                             fillColor: Colors.white.withValues(alpha: 0.08),
@@ -265,7 +277,9 @@ class _DeliveryLoginScreenState extends State<DeliveryLoginScreen> {
                             ),
                             elevation: 4,
                           ),
-                          onPressed: isLoading ? null : () => _onLoginPressed(context),
+                          onPressed: isLoading
+                              ? null
+                              : () => _onLoginPressed(context),
                           child: isLoading
                               ? const SizedBox(
                                   width: 20,

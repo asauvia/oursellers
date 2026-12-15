@@ -6,28 +6,34 @@ import 'modules/home/bloc/home_cubit.dart';
 import 'modules/orders/bloc/orders_cubit.dart';
 import 'modules/sell/bloc/sell_cubit.dart';
 import 'core/services/session_service.dart';
+import 'core/services/storage_service.dart';
+import 'core/constants/app_keys.dart';
+import 'core/theme/app_theme.dart';
+import 'core/utils/session_manager.dart';
 import 'models/user_profile.dart';
 import 'core/routes/app_routes.dart';
 import 'modules/auth/auth_screen.dart';
 import 'modules/main_navigation_screen.dart';
 import 'modules/onboarding/onboarding_screen.dart';
 
-final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
+final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
+    GlobalKey<ScaffoldMessengerState>();
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-class CamsikUserApp extends StatefulWidget {
-  const CamsikUserApp({super.key});
+class oursellersUserApp extends StatefulWidget {
+  const oursellersUserApp({super.key});
 
   @override
-  State<CamsikUserApp> createState() => _CamsikUserAppState();
+  State<oursellersUserApp> createState() => _oursellersUserAppState();
 }
 
-class _CamsikUserAppState extends State<CamsikUserApp> {
+class _oursellersUserAppState extends State<oursellersUserApp> {
   bool _isFirstLaunch = false;
   bool _isLoggedIn = false;
 
   // Active User Profile - Starts clean and empty by default
   UserProfile _userProfile = UserProfile(
-    name: 'Camsik Customer',
+    name: 'oursellers Customer',
     phone: '',
     email: '',
     avatarIndex: 0,
@@ -39,7 +45,24 @@ class _CamsikUserAppState extends State<CamsikUserApp> {
   @override
   void initState() {
     super.initState();
+    SessionManager.onForceLogout = _handleForceLogout;
     _initSession();
+  }
+
+  @override
+  void dispose() {
+    if (SessionManager.onForceLogout == _handleForceLogout) {
+      SessionManager.onForceLogout = null;
+    }
+    super.dispose();
+  }
+
+  void _handleForceLogout() {
+    if (!mounted) return;
+    setState(() {
+      _isLoggedIn = false;
+    });
+    navigatorKey.currentState?.popUntil((route) => route.isFirst);
   }
 
   void _initSession() {
@@ -54,11 +77,10 @@ class _CamsikUserAppState extends State<CamsikUserApp> {
         _userProfile = UserProfile(
           name: savedProfile['name']?.toString().isNotEmpty == true
               ? savedProfile['name']
-              : 'Camsik Customer',
+              : 'oursellers Customer',
           phone: savedProfile['phone']?.toString() ?? '',
           email: savedProfile['email']?.toString() ?? '',
-          avatarIndex:
-              (savedProfile['avatarIndex'] as num?)?.toInt() ?? 0,
+          avatarIndex: (savedProfile['avatarIndex'] as num?)?.toInt() ?? 0,
           upiId: savedProfile['upiId']?.toString() ?? '',
           bankAccount: savedProfile['bankAccount']?.toString() ?? '',
           address: savedProfile['address']?.toString() ?? '',
@@ -71,11 +93,21 @@ class _CamsikUserAppState extends State<CamsikUserApp> {
       ApiService.fetchUserProfile(phone).then((remote) {
         if (remote != null && mounted) {
           final updated = _userProfile.copyWith(
-            name: remote['name']?.toString().isNotEmpty == true ? remote['name'] : _userProfile.name,
-            email: remote['email']?.toString().isNotEmpty == true ? remote['email'] : _userProfile.email,
-            address: remote['address']?.toString().isNotEmpty == true ? remote['address'] : _userProfile.address,
-            upiId: remote['upiId']?.toString().isNotEmpty == true ? remote['upiId'] : _userProfile.upiId,
-            bankAccount: remote['bankAccount']?.toString().isNotEmpty == true ? remote['bankAccount'] : _userProfile.bankAccount,
+            name: remote['name']?.toString().isNotEmpty == true
+                ? remote['name']
+                : _userProfile.name,
+            email: remote['email']?.toString().isNotEmpty == true
+                ? remote['email']
+                : _userProfile.email,
+            address: remote['address']?.toString().isNotEmpty == true
+                ? remote['address']
+                : _userProfile.address,
+            upiId: remote['upiId']?.toString().isNotEmpty == true
+                ? remote['upiId']
+                : _userProfile.upiId,
+            bankAccount: remote['bankAccount']?.toString().isNotEmpty == true
+                ? remote['bankAccount']
+                : _userProfile.bankAccount,
           );
           _updateProfile(updated);
         }
@@ -115,11 +147,16 @@ class _CamsikUserAppState extends State<CamsikUserApp> {
     });
   }
 
-  void _logoutUser() {
-    SessionService.clearSession();
+  Future<void> _logoutUser() async {
+    await SessionService.clearSession();
+    final prefs = await SharedPreferencesService.getInstance();
+    await prefs.remove(AppKeys.accessToken);
+    await prefs.remove(AppKeys.refreshToken);
+    if (!mounted) return;
     setState(() {
       _isLoggedIn = false;
     });
+    navigatorKey.currentState?.popUntil((route) => route.isFirst);
   }
 
   void _updateProfile(UserProfile updated) {
@@ -155,62 +192,12 @@ class _CamsikUserAppState extends State<CamsikUserApp> {
         BlocProvider<SellCubit>(create: (_) => SellCubit()),
       ],
       child: MaterialApp(
+        navigatorKey: navigatorKey,
         scaffoldMessengerKey: scaffoldMessengerKey,
-        title: 'Camsik User',
+        title: 'oursellers User',
         debugShowCheckedModeBanner: false,
         onGenerateRoute: AppRoutes.onGenerateRoute,
-        theme: ThemeData(
-          useMaterial3: true,
-          fontFamily: 'Roboto',
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF059669), // Camsik Emerald
-            primary: const Color(0xFF059669),
-            secondary: const Color(0xFF4F46E5), // Electric Indigo
-            surface: const Color(0xFFF8FAFC),
-            brightness: Brightness.light,
-          ),
-          scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-          cardTheme: const CardThemeData(
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(20)),
-            ),
-            color: Colors.white,
-          ),
-          inputDecorationTheme: InputDecorationTheme(
-            filled: true,
-            fillColor: const Color(0xFFF8FAFC),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: Color(0xFF059669), width: 1.8),
-            ),
-            hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
-          ),
-          elevatedButtonTheme: ElevatedButtonThemeData(
-            style: ElevatedButton.styleFrom(
-              elevation: 0,
-              backgroundColor: const Color(0xFF059669),
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
-            ),
-          ),
-          appBarTheme: const AppBarTheme(
-            backgroundColor: Color(0xFF0F172A),
-            foregroundColor: Colors.white,
-            elevation: 0,
-          ),
-        ),
+        theme: AppTheme.lightTheme,
         home: _isLoggedIn
             ? UserMainNavigationScreen(
                 userProfile: _userProfile,
@@ -218,11 +205,11 @@ class _CamsikUserAppState extends State<CamsikUserApp> {
                 onLogout: _logoutUser,
               )
             : _isFirstLaunch
-                ? CamsikOnboardingScreen(onFinish: _completeOnboarding)
-                : CamsikAuthScreen(
-                    onAuthSuccess: _loginUser,
-                    initialProfile: _userProfile,
-                  ),
+            ? oursellersOnboardingScreen(onFinish: _completeOnboarding)
+            : oursellersAuthScreen(
+                onAuthSuccess: _loginUser,
+                initialProfile: _userProfile,
+              ),
       ),
     );
   }

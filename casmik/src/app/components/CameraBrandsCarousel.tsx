@@ -63,7 +63,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'canon',
     name: 'Canon',
-    logo: 'https://camsik.com/img/productBrand/4bd0ce5a-6914-4263-9f81-6b0127bec025.png',
+    logo: 'https://oursellers.com/img/productBrand/4bd0ce5a-6914-4263-9f81-6b0127bec025.png',
     tagline: 'EOS R & DSLR Series',
     specialty: 'EOS R5, R6 II, 5D IV, 90D',
     popularModels: '120+ Models Supported',
@@ -72,7 +72,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'sony',
     name: 'Sony',
-    logo: 'https://camsik.com/img/productBrand/bbd3f7f8-4909-43fd-85c9-7191a3b64dcd.png',
+    logo: 'https://oursellers.com/img/productBrand/bbd3f7f8-4909-43fd-85c9-7191a3b64dcd.png',
     tagline: 'Alpha Full-Frame & Cinema',
     specialty: 'A7 IV, A7R V, FX3, FX30, ZV-E10',
     popularModels: '95+ Models Supported',
@@ -81,7 +81,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'nikon',
     name: 'Nikon',
-    logo: 'https://camsik.com/img/productBrand/9f533d3d-4304-48e9-8a0d-a7c8fdd7318c.png',
+    logo: 'https://oursellers.com/img/productBrand/9f533d3d-4304-48e9-8a0d-a7c8fdd7318c.png',
     tagline: 'Z-Mount & D-Series',
     specialty: 'Z8, Z6 II, Z50, D850, D750',
     popularModels: '80+ Models Supported',
@@ -90,7 +90,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'fujifilm',
     name: 'Fujifilm',
-    logo: 'https://camsik.com/img/productBrand/ccd22eff-5208-4a76-9b0f-8d1a1bca00a2.png',
+    logo: 'https://oursellers.com/img/productBrand/ccd22eff-5208-4a76-9b0f-8d1a1bca00a2.png',
     tagline: 'X-Series & GFX Medium Format',
     specialty: 'X-T5, X-H2S, X100V, GFX 100S',
     popularModels: '45+ Models Supported',
@@ -99,7 +99,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'lumix',
     name: 'Panasonic LUMIX',
-    logo: 'https://camsik.com/img/productBrand/378fcf74-3103-45f4-b195-82c32e575075.png',
+    logo: 'https://oursellers.com/img/productBrand/378fcf74-3103-45f4-b195-82c32e575075.png',
     tagline: 'S & GH Hybrid Series',
     specialty: 'S5 IIX, GH6, GH5 II, G9 II',
     popularModels: '35+ Models Supported',
@@ -108,7 +108,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'sigma',
     name: 'Sigma',
-    logo: 'https://camsik.com/img/productBrand/6a7e9cc4-ef20-4afd-8258-478d2f860f12.png',
+    logo: 'https://oursellers.com/img/productBrand/6a7e9cc4-ef20-4afd-8258-478d2f860f12.png',
     tagline: 'Art, Contemporary & Sport Lenses',
     specialty: '24-70mm Art, 85mm f/1.4, 18-50mm',
     popularModels: '70+ Lenses Supported',
@@ -117,7 +117,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'tamron',
     name: 'Tamron',
-    logo: 'https://camsik.com/img/productBrand/8e522ebd-f7e0-407c-81dc-d19510321cae.png',
+    logo: 'https://oursellers.com/img/productBrand/8e522ebd-f7e0-407c-81dc-d19510321cae.png',
     tagline: 'Fast Di III Zooms & Primes',
     specialty: '28-75mm G2, 70-180mm, 35-150mm',
     popularModels: '50+ Lenses Supported',
@@ -126,7 +126,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'gopro',
     name: 'GoPro',
-    logo: 'https://camsik.com/img/productBrand/17a259cc-2f9c-4bfe-82f9-8143df8cb30d.png',
+    logo: 'https://oursellers.com/img/productBrand/17a259cc-2f9c-4bfe-82f9-8143df8cb30d.png',
     tagline: 'Hero & Max Action Cameras',
     specialty: 'Hero 13 Black, Hero 12, Hero 11, Max',
     popularModels: '25+ Action Models',
@@ -135,7 +135,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'dji',
     name: 'DJI',
-    logo: 'https://camsik.com/img/productBrand/6e8121dd-49f6-4df5-b458-7990f5d11eae.png',
+    logo: 'https://oursellers.com/img/productBrand/6e8121dd-49f6-4df5-b458-7990f5d11eae.png',
     tagline: 'Ronin Gimbals & Osmo Action',
     specialty: 'RS 3 Pro, RS 4, Osmo Pocket 3, Action 4',
     popularModels: '30+ Gimbals & Cameras',
@@ -144,7 +144,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'insta360',
     name: 'Insta360',
-    logo: 'https://camsik.com/img/productBrand/2a349fb4-1de7-4f51-a2be-f4d60f909eaf.png',
+    logo: 'https://oursellers.com/img/productBrand/2a349fb4-1de7-4f51-a2be-f4d60f909eaf.png',
     tagline: '360° & AI Action Cameras',
     specialty: 'X4 8K 360, Ace Pro, GO 3S, ONE RS',
     popularModels: '20+ Models Supported',
@@ -153,7 +153,7 @@ const cameraBrands: CameraBrand[] = [
   {
     id: 'zhiyun',
     name: 'Zhiyun Tech',
-    logo: 'https://camsik.com/img/productBrand/1898d608-4b2f-4448-b9c8-72498f0ebf30.png',
+    logo: 'https://oursellers.com/img/productBrand/1898d608-4b2f-4448-b9c8-72498f0ebf30.png',
     tagline: 'Crane & Weebill Pro Gimbals',
     specialty: 'Crane 4, Weebill 3S, Smooth 5S',
     popularModels: '18+ Stabilizers',

@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/how-it-works',
-    '/why-camsik',
+    '/why-oursellers',
     '/faq',
     '/contact-us',
     '/buy-refurbished',

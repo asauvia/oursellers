@@ -22,7 +22,7 @@ export interface CustomerOrderRecord {
   pickupSlot?: string;
   paymentMethod: string;
   paymentStatus: 'pending' | 'paid' | 'pay_on_delivery';
-  
+
   // Exchange specific
   oldDevice?: {
     brand: string;
@@ -72,8 +72,8 @@ export interface CustomerOrderRecord {
   notes?: string | null;
 }
 
-const USER_STORAGE_KEY = 'camsik_customer_user';
-const ORDERS_STORAGE_KEY = 'camsik_customer_orders';
+const USER_STORAGE_KEY = 'oursellers_customer_user';
+const ORDERS_STORAGE_KEY = 'oursellers_customer_orders';
 
 export function getCurrentUser(): CustomerUser | null {
   if (typeof window === 'undefined') return null;
@@ -225,14 +225,14 @@ export function getCustomerOrders(phone?: string, email?: string): CustomerOrder
             });
           }
         }
-      } catch {}
+      } catch { }
     });
 
     const allRecords = Array.from(orderMap.values());
-    // Save synchronized records back to camsik_customer_orders
+    // Save synchronized records back to oursellers_customer_orders
     try {
       localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(allRecords));
-    } catch {}
+    } catch { }
 
     const sorted = allRecords.sort((a, b) => {
       const timeA = Math.max(new Date(a.createdAt || 0).getTime(), new Date((a as any).updatedAt || 0).getTime());
@@ -259,7 +259,7 @@ export function getCustomerOrders(phone?: string, email?: string): CustomerOrder
 }
 
 // Credential-based Registered Users Database
-const USERS_DB_KEY = 'camsik_registered_users_db';
+const USERS_DB_KEY = 'oursellers_registered_users_db';
 
 export interface RegisteredUser {
   id: string;

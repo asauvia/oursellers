@@ -14,10 +14,18 @@ class CustomerSupportSheet extends StatelessWidget {
     );
   }
 
-  Future<void> _launchOrCopy(BuildContext context, String urlString, String copyText, String label) async {
+  Future<void> _launchOrCopy(
+    BuildContext context,
+    String urlString,
+    String copyText,
+    String label,
+  ) async {
     try {
       final uri = Uri.parse(urlString);
-      final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
       if (!launched) {
         throw Exception('Could not launch');
       }
@@ -66,7 +74,11 @@ class CustomerSupportSheet extends StatelessWidget {
                   color: const Color(0xFF059669).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.support_agent, color: Color(0xFF059669), size: 24),
+                child: const Icon(
+                  Icons.support_agent,
+                  color: Color(0xFF059669),
+                  size: 24,
+                ),
               ),
               const SizedBox(width: 12),
               const Expanded(
@@ -74,8 +86,12 @@ class CustomerSupportSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Camsik Customer Support',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                      'oursellers Customer Support',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF0F172A),
+                      ),
                     ),
                     Text(
                       'Available 7 Days a week · 9:00 AM – 9:00 PM IST',
@@ -96,7 +112,7 @@ class CustomerSupportSheet extends StatelessWidget {
             subtitle: '+91 8976000010 (Instant response)',
             onTap: () => _launchOrCopy(
               context,
-              'https://wa.me/918976000010?text=Hi%20Camsik%20Support,%20I%20need%20help%20with%20my%20order.',
+              'https://wa.me/918976000010?text=Hi%20oursellers%20Support,%20I%20need%20help%20with%20my%20order.',
               '+918976000010',
               'WhatsApp Number',
             ),
@@ -123,11 +139,11 @@ class CustomerSupportSheet extends StatelessWidget {
             iconColor: const Color(0xFFE11D48),
             bgColor: const Color(0xFFFFE4E6),
             title: 'Email Support',
-            subtitle: 'support@camsik.in',
+            subtitle: 'support@oursellers.in',
             onTap: () => _launchOrCopy(
               context,
-              'mailto:support@camsik.in?subject=Camsik%20App%20Support%20Request',
-              'support@camsik.in',
+              'mailto:support@oursellers.in?subject=oursellers%20App%20Support%20Request',
+              'support@oursellers.in',
               'Support Email',
             ),
           ),
@@ -181,7 +197,10 @@ class CustomerSupportSheet extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(10)),
+              decoration: BoxDecoration(
+                color: bgColor,
+                borderRadius: BorderRadius.circular(10),
+              ),
               child: Icon(icon, color: iconColor, size: 20),
             ),
             const SizedBox(width: 12),
@@ -189,13 +208,30 @@ class CustomerSupportSheet extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF0F172A))),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
                   const SizedBox(height: 2),
-                  Text(subtitle, style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Color(0xFF64748B),
+                    ),
+                  ),
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios, size: 12, color: Color(0xFF94A3B8)),
+            const Icon(
+              Icons.arrow_forward_ios,
+              size: 12,
+              color: Color(0xFF94A3B8),
+            ),
           ],
         ),
       ),

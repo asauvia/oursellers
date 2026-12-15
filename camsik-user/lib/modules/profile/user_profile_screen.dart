@@ -134,7 +134,9 @@ class UserProfileWidget extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF059669).withValues(alpha: 0.1),
+                            color: const Color(
+                              0xFF059669,
+                            ).withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
@@ -161,8 +163,11 @@ class UserProfileWidget extends StatelessWidget {
                 child: const Center(
                   child: Column(
                     children: [
-                      Icon(Icons.shopping_bag_outlined,
-                          size: 40, color: Color(0xFF94A3B8)),
+                      Icon(
+                        Icons.shopping_bag_outlined,
+                        size: 40,
+                        color: Color(0xFF94A3B8),
+                      ),
                       SizedBox(height: 8),
                       Text(
                         'No orders yet',
@@ -174,173 +179,178 @@ class UserProfileWidget extends StatelessWidget {
                       ),
                       Text(
                         'Sell, buy, or exchange devices to see your orders here.',
-                        style:
-                            TextStyle(color: Color(0xFF94A3B8), fontSize: 11),
+                        style: TextStyle(
+                          color: Color(0xFF94A3B8),
+                          fontSize: 11,
+                        ),
                       ),
                     ],
                   ),
                 ),
               )
             else
-              ...orders.map((o) => OrderCardWidget(order: o, onOrderUpdated: onRefreshOrders)),
-
-          const SizedBox(height: 24),
-          const Text(
-            'Account & Support',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
-            ),
-          ),
-          const SizedBox(height: 10),
-          _buildSettingsTile(
-            context,
-            icon: Icons.location_on_outlined,
-            title: 'Saved Doorstep Addresses',
-            subtitle: profile.address.isNotEmpty
-                ? profile.address
-                : 'Add pickup and delivery address',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => SavedAddressesScreen(
-                    profile: profile,
-                    onAddressSelected: (selectedAddress) {
-                      onProfileUpdate(profile.copyWith(address: selectedAddress));
-                    },
-                  ),
-                ),
-              );
-            },
-          ),
-          _buildSettingsTile(
-            context,
-            icon: Icons.account_balance_wallet_outlined,
-            title: 'Payout UPI & Bank Account',
-            subtitle: profile.upiId.isNotEmpty
-                ? profile.upiId
-                : 'Configure instant bank / UPI payout',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => PayoutSettingsScreen(
-                    profile: profile,
-                    onProfileUpdate: onProfileUpdate,
-                  ),
-                ),
-              );
-            },
-          ),
-          _buildSettingsTile(
-            context,
-            icon: Icons.location_city_outlined,
-            title: 'Serviceable Cities & Pincodes',
-            subtitle: 'Check instant doorstep pickup in your area',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => const ServiceableCitiesScreen(),
-                ),
-              );
-            },
-          ),
-          _buildSettingsTile(
-            context,
-            icon: Icons.notifications_none_outlined,
-            title: 'Notifications & Alerts',
-            subtitle: 'Offers, pickup updates & transaction alerts',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => NotificationsScreen(phone: profile.phone),
-                ),
-              );
-            },
-          ),
-          _buildSettingsTile(
-            context,
-            icon: Icons.help_outline_rounded,
-            title: 'Frequently Asked Questions (FAQs)',
-            subtitle: 'Device valuation, payout, pickup & warranty answers',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => const FaqScreen(),
-                ),
-              );
-            },
-          ),
-          _buildSettingsTile(
-            context,
-            icon: Icons.support_agent_outlined,
-            title: 'Customer Support',
-            subtitle: 'WhatsApp: +91 8976000010',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => const CustomerSupportScreen(),
-                ),
-              );
-            },
-          ),
-          _buildSettingsTile(
-            context,
-            icon: Icons.verified_outlined,
-            title: 'Warranty & Data Protection Policy',
-            subtitle: 'DoD 5220.22-M Wipe Certificate',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => PolicyDetailsScreen.warranty(),
-                ),
-              );
-            },
-          ),
-          _buildSettingsTile(
-            context,
-            icon: Icons.privacy_tip_outlined,
-            title: 'Privacy Policy & Terms',
-            subtitle: 'Camsik ReCommerce terms',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (ctx) => PolicyDetailsScreen.privacyTerms(),
-                ),
-              );
-            },
-          ),
-
-          const SizedBox(height: 20),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFFEF4444),
-                side: const BorderSide(color: Color(0xFFEF4444)),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
+              ...orders.map(
+                (o) =>
+                    OrderCardWidget(order: o, onOrderUpdated: onRefreshOrders),
               ),
-              onPressed: onLogout,
-              child: const Text(
-                'Log Out of Camsik',
-                style: TextStyle(fontWeight: FontWeight.bold),
+
+            const SizedBox(height: 24),
+            const Text(
+              'Account & Support',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF0F172A),
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 10),
+            _buildSettingsTile(
+              context,
+              icon: Icons.location_on_outlined,
+              title: 'Saved Doorstep Addresses',
+              subtitle: profile.address.isNotEmpty
+                  ? profile.address
+                  : 'Add pickup and delivery address',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (ctx) => SavedAddressesScreen(
+                      profile: profile,
+                      onAddressSelected: (selectedAddress) {
+                        onProfileUpdate(
+                          profile.copyWith(address: selectedAddress),
+                        );
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
+            _buildSettingsTile(
+              context,
+              icon: Icons.account_balance_wallet_outlined,
+              title: 'Payout UPI & Bank Account',
+              subtitle: profile.upiId.isNotEmpty
+                  ? profile.upiId
+                  : 'Configure instant bank / UPI payout',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (ctx) => PayoutSettingsScreen(
+                      profile: profile,
+                      onProfileUpdate: onProfileUpdate,
+                    ),
+                  ),
+                );
+              },
+            ),
+            _buildSettingsTile(
+              context,
+              icon: Icons.location_city_outlined,
+              title: 'Serviceable Cities & Pincodes',
+              subtitle: 'Check instant doorstep pickup in your area',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (ctx) => const ServiceableCitiesScreen(),
+                  ),
+                );
+              },
+            ),
+            _buildSettingsTile(
+              context,
+              icon: Icons.notifications_none_outlined,
+              title: 'Notifications & Alerts',
+              subtitle: 'Offers, pickup updates & transaction alerts',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (ctx) => NotificationsScreen(phone: profile.phone),
+                  ),
+                );
+              },
+            ),
+            _buildSettingsTile(
+              context,
+              icon: Icons.help_outline_rounded,
+              title: 'Frequently Asked Questions (FAQs)',
+              subtitle: 'Device valuation, payout, pickup & warranty answers',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (ctx) => const FaqScreen()),
+                );
+              },
+            ),
+            _buildSettingsTile(
+              context,
+              icon: Icons.support_agent_outlined,
+              title: 'Customer Support',
+              subtitle: 'WhatsApp: +91 8976000010',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (ctx) => const CustomerSupportScreen(),
+                  ),
+                );
+              },
+            ),
+            _buildSettingsTile(
+              context,
+              icon: Icons.verified_outlined,
+              title: 'Warranty & Data Protection Policy',
+              subtitle: 'DoD 5220.22-M Wipe Certificate',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (ctx) => PolicyDetailsScreen.warranty(),
+                  ),
+                );
+              },
+            ),
+            _buildSettingsTile(
+              context,
+              icon: Icons.privacy_tip_outlined,
+              title: 'Privacy Policy & Terms',
+              subtitle: 'oursellers ReCommerce terms',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (ctx) => PolicyDetailsScreen.privacyTerms(),
+                  ),
+                );
+              },
+            ),
+
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFFEF4444),
+                  side: const BorderSide(color: Color(0xFFEF4444)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                onPressed: onLogout,
+                child: const Text(
+                  'Log Out of oursellers',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-      )
     );
   }
 
@@ -393,8 +403,11 @@ class UserProfileWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios,
-                  size: 12, color: Color(0xFF94A3B8)),
+              const Icon(
+                Icons.arrow_forward_ios,
+                size: 12,
+                color: Color(0xFF94A3B8),
+              ),
             ],
           ),
         ),

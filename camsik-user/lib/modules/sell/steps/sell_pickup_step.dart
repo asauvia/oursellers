@@ -72,12 +72,15 @@ class _SellPickupStepState extends State<SellPickupStep> {
 
   void _initData() {
     // 1. Load saved addresses from session or profile fallback
-    final rawList = SessionService.getSavedAddresses(fallbackAddress: widget.userProfile.address);
+    final rawList = SessionService.getSavedAddresses(
+      fallbackAddress: widget.userProfile.address,
+    );
     _savedAddresses = rawList.map((m) => UserAddress.fromJson(m)).toList();
     _isLoadingAddresses = false;
 
     // 2. Pre-fill address controller if empty and saved addresses exist
-    if (widget.addressController.text.trim().isEmpty && _savedAddresses.isNotEmpty) {
+    if (widget.addressController.text.trim().isEmpty &&
+        _savedAddresses.isNotEmpty) {
       final defaultAddr = _savedAddresses.firstWhere(
         (a) => a.isDefault,
         orElse: () => _savedAddresses.first,
@@ -86,14 +89,28 @@ class _SellPickupStepState extends State<SellPickupStep> {
     }
 
     // 3. Pre-fill UPI controller if empty and profile has UPI ID
-    if (widget.upiController.text.trim().isEmpty && widget.userProfile.upiId.isNotEmpty) {
+    if (widget.upiController.text.trim().isEmpty &&
+        widget.userProfile.upiId.isNotEmpty) {
       widget.upiController.text = widget.userProfile.upiId;
     }
   }
 
   String _formatDateSubtitle(int daysFromNow) {
     final dt = DateTime.now().add(Duration(days: daysFromNow));
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     final monthName = months[dt.month - 1];
     final dayName = days[dt.weekday - 1];
@@ -117,11 +134,14 @@ class _SellPickupStepState extends State<SellPickupStep> {
         newAddress.copyWith(isDefault: true),
       ];
 
+      if (!mounted) return;
       setState(() {
         _savedAddresses = updatedList;
       });
 
-      await SessionService.saveAddressesList(updatedList.map((a) => a.toJson()).toList());
+      await SessionService.saveAddressesList(
+        updatedList.map((a) => a.toJson()).toList(),
+      );
       widget.addressController.text = newAddress.formattedAddress;
 
       // Sync with profile
@@ -130,7 +150,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
           phone: widget.userProfile.phone,
           address: newAddress.formattedAddress,
         );
-        widget.onProfileUpdate?.call(widget.userProfile.copyWith(address: newAddress.formattedAddress));
+        widget.onProfileUpdate?.call(
+          widget.userProfile.copyWith(address: newAddress.formattedAddress),
+        );
       } catch (_) {}
 
       if (mounted) {
@@ -158,12 +180,17 @@ class _SellPickupStepState extends State<SellPickupStep> {
     );
 
     if (edited != null) {
-      final updatedList = _savedAddresses.map((a) => a.id == edited.id ? edited : a).toList();
+      final updatedList = _savedAddresses
+          .map((a) => a.id == edited.id ? edited : a)
+          .toList();
+      if (!mounted) return;
       setState(() {
         _savedAddresses = updatedList;
       });
 
-      await SessionService.saveAddressesList(updatedList.map((a) => a.toJson()).toList());
+      await SessionService.saveAddressesList(
+        updatedList.map((a) => a.toJson()).toList(),
+      );
       widget.addressController.text = edited.formattedAddress;
 
       try {
@@ -171,7 +198,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
           phone: widget.userProfile.phone,
           address: edited.formattedAddress,
         );
-        widget.onProfileUpdate?.call(widget.userProfile.copyWith(address: edited.formattedAddress));
+        widget.onProfileUpdate?.call(
+          widget.userProfile.copyWith(address: edited.formattedAddress),
+        );
       } catch (_) {}
 
       if (mounted) {
@@ -194,7 +223,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
           profile: widget.userProfile,
           onAddressSelected: (selectedFormattedAddress) {
             widget.addressController.text = selectedFormattedAddress;
-            widget.onProfileUpdate?.call(widget.userProfile.copyWith(address: selectedFormattedAddress));
+            widget.onProfileUpdate?.call(
+              widget.userProfile.copyWith(address: selectedFormattedAddress),
+            );
             setState(() {});
           },
         ),
@@ -202,12 +233,18 @@ class _SellPickupStepState extends State<SellPickupStep> {
     );
 
     // Refresh saved addresses when returning
-    final rawList = SessionService.getSavedAddresses(fallbackAddress: widget.userProfile.address);
+    final rawList = SessionService.getSavedAddresses(
+      fallbackAddress: widget.userProfile.address,
+    );
     if (mounted) {
       setState(() {
         _savedAddresses = rawList.map((m) => UserAddress.fromJson(m)).toList();
-        if (_savedAddresses.isNotEmpty && widget.addressController.text.trim().isEmpty) {
-          final def = _savedAddresses.firstWhere((a) => a.isDefault, orElse: () => _savedAddresses.first);
+        if (_savedAddresses.isNotEmpty &&
+            widget.addressController.text.trim().isEmpty) {
+          final def = _savedAddresses.firstWhere(
+            (a) => a.isDefault,
+            orElse: () => _savedAddresses.first,
+          );
           widget.addressController.text = def.formattedAddress;
         }
       });
@@ -219,7 +256,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
     if (addressText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Please add or select a pickup address to continue'),
+          content: const Text(
+            'Please add or select a pickup address to continue',
+          ),
           backgroundColor: const Color(0xFFE11D48),
           behavior: SnackBarBehavior.floating,
           action: SnackBarAction(
@@ -249,8 +288,11 @@ class _SellPickupStepState extends State<SellPickupStep> {
 
   @override
   Widget build(BuildContext context) {
-    final modelName = widget.selectedModel?['name'] as String? ?? 'Camera Device';
-    final modelImage = widget.selectedModel?['image'] as String? ?? 'assets/images/categories/dslr.png';
+    final modelName =
+        widget.selectedModel?['name'] as String? ?? 'Camera Device';
+    final modelImage =
+        widget.selectedModel?['image'] as String? ??
+        'assets/images/categories/dslr.png';
     final currentAddress = widget.addressController.text.trim();
     final hasAddress = currentAddress.isNotEmpty;
     UserAddress? activeAddressObj;
@@ -309,16 +351,25 @@ class _SellPickupStepState extends State<SellPickupStep> {
                 GestureDetector(
                   onTap: _navigateToSavedAddresses,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFECFDF5),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.3)),
+                      border: Border.all(
+                        color: const Color(0xFF059669).withValues(alpha: 0.3),
+                      ),
                     ),
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFF059669)),
+                        Icon(
+                          Icons.swap_horiz_rounded,
+                          size: 14,
+                          color: Color(0xFF059669),
+                        ),
                         SizedBox(width: 4),
                         Text(
                           'Switch',
@@ -373,7 +424,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.12), width: 1.2),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.12),
+          width: 1.2,
+        ),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF059669).withValues(alpha: 0.18),
@@ -396,16 +450,26 @@ class _SellPickupStepState extends State<SellPickupStep> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF059669).withValues(alpha: 0.22),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFF34D399).withValues(alpha: 0.4), width: 0.8),
+                    border: Border.all(
+                      color: const Color(0xFF34D399).withValues(alpha: 0.4),
+                      width: 0.8,
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.camera_alt_rounded, size: 11, color: Color(0xFF34D399)),
+                      Icon(
+                        Icons.camera_alt_rounded,
+                        size: 11,
+                        color: Color(0xFF34D399),
+                      ),
                       SizedBox(width: 4),
                       Text(
                         'CHOSEN DEVICE FOR PICKUP',
@@ -420,16 +484,26 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 2.5,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(5),
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.15), width: 0.8),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      width: 0.8,
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.verified_rounded, size: 11, color: Color(0xFF38BDF8)),
+                      Icon(
+                        Icons.verified_rounded,
+                        size: 11,
+                        color: Color(0xFF38BDF8),
+                      ),
                       SizedBox(width: 3),
                       Text(
                         'Step 6 of 6',
@@ -466,7 +540,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
                       ),
                     ],
                   ),
-                  child: CamsikSmartImage(
+                  child: oursellersSmartImage(
                     image: modelImage,
                     fit: BoxFit.contain,
                     iconSize: 28,
@@ -491,7 +565,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
                       ),
                       const SizedBox(height: 3),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(5),
@@ -518,8 +595,12 @@ class _SellPickupStepState extends State<SellPickupStep> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               color: Colors.black.withValues(alpha: 0.28),
-              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
-              border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.08))),
+              borderRadius: const BorderRadius.vertical(
+                bottom: Radius.circular(20),
+              ),
+              border: Border(
+                top: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+              ),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -537,7 +618,11 @@ class _SellPickupStepState extends State<SellPickupStep> {
                     ),
                     Row(
                       children: [
-                        Icon(Icons.bolt_rounded, size: 12, color: Color(0xFF34D399)),
+                        Icon(
+                          Icons.bolt_rounded,
+                          size: 12,
+                          color: Color(0xFF34D399),
+                        ),
                         SizedBox(width: 2),
                         Text(
                           'Instant Bank/UPI Transfer',
@@ -601,7 +686,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
             decoration: BoxDecoration(
               color: const Color(0xFFECFDF5),
               borderRadius: BorderRadius.circular(5),
-              border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.2)),
+              border: Border.all(
+                color: const Color(0xFF059669).withValues(alpha: 0.2),
+              ),
             ),
             child: Text(
               badge,
@@ -622,7 +709,11 @@ class _SellPickupStepState extends State<SellPickupStep> {
     final dates = [
       {'id': 'Today', 'label': 'Today', 'sub': _formatDateSubtitle(0)},
       {'id': 'Tomorrow', 'label': 'Tomorrow', 'sub': _formatDateSubtitle(1)},
-      {'id': 'Day After Tomorrow', 'label': 'Day After', 'sub': _formatDateSubtitle(2)},
+      {
+        'id': 'Day After Tomorrow',
+        'label': 'Day After',
+        'sub': _formatDateSubtitle(2),
+      },
     ];
 
     return Row(
@@ -643,7 +734,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
               borderRadius: BorderRadius.circular(14),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 12,
+                  horizontal: 8,
+                ),
                 decoration: BoxDecoration(
                   gradient: isSelected
                       ? const LinearGradient(
@@ -655,7 +749,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   color: isSelected ? null : Colors.white,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: isSelected ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+                    color: isSelected
+                        ? const Color(0xFF059669)
+                        : const Color(0xFFE2E8F0),
                     width: isSelected ? 1.8 : 1,
                   ),
                   boxShadow: [
@@ -674,7 +770,11 @@ class _SellPickupStepState extends State<SellPickupStep> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (isSelected) ...[
-                          const Icon(Icons.check_circle_rounded, size: 13, color: Colors.white),
+                          const Icon(
+                            Icons.check_circle_rounded,
+                            size: 13,
+                            color: Colors.white,
+                          ),
                           const SizedBox(width: 4),
                         ],
                         Text(
@@ -682,7 +782,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w900,
-                            color: isSelected ? Colors.white : const Color(0xFF0F172A),
+                            color: isSelected
+                                ? Colors.white
+                                : const Color(0xFF0F172A),
                           ),
                         ),
                       ],
@@ -693,7 +795,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
-                        color: isSelected ? const Color(0xFFD1FAE5) : const Color(0xFF64748B),
+                        color: isSelected
+                            ? const Color(0xFFD1FAE5)
+                            : const Color(0xFF64748B),
                       ),
                     ),
                   ],
@@ -724,7 +828,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
               color: isSelected ? const Color(0xFFECFDF5) : Colors.white,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isSelected ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+                color: isSelected
+                    ? const Color(0xFF059669)
+                    : const Color(0xFFE2E8F0),
                 width: isSelected ? 1.6 : 1,
               ),
               boxShadow: [
@@ -741,9 +847,13 @@ class _SellPickupStepState extends State<SellPickupStep> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  isSelected ? Icons.check_circle_rounded : Icons.schedule_rounded,
+                  isSelected
+                      ? Icons.check_circle_rounded
+                      : Icons.schedule_rounded,
                   size: 14,
-                  color: isSelected ? const Color(0xFF059669) : const Color(0xFF94A3B8),
+                  color: isSelected
+                      ? const Color(0xFF059669)
+                      : const Color(0xFF94A3B8),
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -751,7 +861,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                    color: isSelected ? const Color(0xFF065F46) : const Color(0xFF334155),
+                    color: isSelected
+                        ? const Color(0xFF065F46)
+                        : const Color(0xFF334155),
                   ),
                 ),
               ],
@@ -763,7 +875,11 @@ class _SellPickupStepState extends State<SellPickupStep> {
   }
 
   // ── PICKUP ADDRESS DISPLAY (SAVED CARD vs EMPTY ADD BUTTON) ──
-  Widget _buildAddressDisplay(bool hasAddress, UserAddress? activeObj, String currentAddress) {
+  Widget _buildAddressDisplay(
+    bool hasAddress,
+    UserAddress? activeObj,
+    String currentAddress,
+  ) {
     if (_isLoadingAddresses) {
       return Container(
         height: 80,
@@ -776,7 +892,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
         child: const SizedBox(
           width: 22,
           height: 22,
-          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF059669)),
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: Color(0xFF059669),
+          ),
         ),
       );
     }
@@ -789,7 +908,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFCBD5E1), style: BorderStyle.solid),
+          border: Border.all(
+            color: const Color(0xFFCBD5E1),
+            style: BorderStyle.solid,
+          ),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -806,7 +928,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
               decoration: BoxDecoration(
                 color: const Color(0xFFECFDF5),
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.2)),
+                border: Border.all(
+                  color: const Color(0xFF059669).withValues(alpha: 0.2),
+                ),
               ),
               child: const Icon(
                 Icons.add_location_alt_rounded,
@@ -843,7 +967,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   backgroundColor: const Color(0xFF059669),
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 icon: const Icon(Icons.add_rounded, size: 20),
                 label: const Text(
@@ -889,13 +1015,16 @@ class _SellPickupStepState extends State<SellPickupStep> {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: tag == 'Home'
                         ? const Color(0xFFDCFCE7)
                         : tag == 'Office'
-                            ? const Color(0xFFEDE9FE)
-                            : const Color(0xFFFEF3C7),
+                        ? const Color(0xFFEDE9FE)
+                        : const Color(0xFFFEF3C7),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Row(
@@ -905,14 +1034,14 @@ class _SellPickupStepState extends State<SellPickupStep> {
                         tag == 'Home'
                             ? Icons.home_rounded
                             : tag == 'Office'
-                                ? Icons.business_rounded
-                                : Icons.location_on_rounded,
+                            ? Icons.business_rounded
+                            : Icons.location_on_rounded,
                         size: 12,
                         color: tag == 'Home'
                             ? const Color(0xFF059669)
                             : tag == 'Office'
-                                ? const Color(0xFF7C3AED)
-                                : const Color(0xFFD97706),
+                            ? const Color(0xFF7C3AED)
+                            : const Color(0xFFD97706),
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -924,8 +1053,8 @@ class _SellPickupStepState extends State<SellPickupStep> {
                           color: tag == 'Home'
                               ? const Color(0xFF059669)
                               : tag == 'Office'
-                                  ? const Color(0xFF7C3AED)
-                                  : const Color(0xFFD97706),
+                              ? const Color(0xFF7C3AED)
+                              : const Color(0xFFD97706),
                         ),
                       ),
                     ],
@@ -933,7 +1062,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 2.5,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(5),
@@ -957,7 +1089,11 @@ class _SellPickupStepState extends State<SellPickupStep> {
                       padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                       child: Row(
                         children: [
-                          Icon(Icons.edit_outlined, size: 13, color: Color(0xFF64748B)),
+                          Icon(
+                            Icons.edit_outlined,
+                            size: 13,
+                            color: Color(0xFF64748B),
+                          ),
                           SizedBox(width: 3),
                           Text(
                             'Edit',
@@ -1026,7 +1162,11 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFF059669)),
+                      Icon(
+                        Icons.swap_horiz_rounded,
+                        size: 14,
+                        color: Color(0xFF059669),
+                      ),
                       SizedBox(width: 4),
                       Text(
                         'Change Address',
@@ -1045,7 +1185,11 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.add_circle_outline_rounded, size: 14, color: Color(0xFF64748B)),
+                      Icon(
+                        Icons.add_circle_outline_rounded,
+                        size: 14,
+                        color: Color(0xFF64748B),
+                      ),
                       SizedBox(width: 4),
                       Text(
                         '+ Add New',
@@ -1099,19 +1243,30 @@ class _SellPickupStepState extends State<SellPickupStep> {
                 fontSize: 13,
                 fontWeight: FontWeight.normal,
               ),
-              prefixIcon: const Icon(Icons.account_balance_wallet_rounded, color: Color(0xFF059669), size: 20),
+              prefixIcon: const Icon(
+                Icons.account_balance_wallet_rounded,
+                color: Color(0xFF059669),
+                size: 20,
+              ),
               suffixIcon: ValueListenableBuilder<TextEditingValue>(
                 valueListenable: widget.upiController,
                 builder: (context, val, child) {
                   if (val.text.trim().isNotEmpty) {
-                    return const Icon(Icons.verified_rounded, color: Color(0xFF059669), size: 20);
+                    return const Icon(
+                      Icons.verified_rounded,
+                      color: Color(0xFF059669),
+                      size: 20,
+                    );
                   }
                   return const SizedBox.shrink();
                 },
               ),
               filled: true,
               fillColor: const Color(0xFFF8FAFC),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 14,
+              ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
@@ -1122,7 +1277,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFF059669), width: 1.8),
+                borderSide: const BorderSide(
+                  color: Color(0xFF059669),
+                  width: 1.8,
+                ),
               ),
             ),
           ),
@@ -1149,7 +1307,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
                     },
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFF1F5F9),
                         borderRadius: BorderRadius.circular(8),
@@ -1218,7 +1379,9 @@ class _SellPickupStepState extends State<SellPickupStep> {
           backgroundColor: Colors.transparent,
           foregroundColor: Colors.white,
           shadowColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           padding: const EdgeInsets.symmetric(horizontal: 18),
         ),
         child: Row(
@@ -1239,7 +1402,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
               ],
             ),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 4.5,
+              ),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8),

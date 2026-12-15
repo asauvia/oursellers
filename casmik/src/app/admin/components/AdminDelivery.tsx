@@ -31,7 +31,7 @@ const getStoredPartners = (): Partner[] => {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) return parsed.filter((p: any) => !p.id?.startsWith('partner-00'));
       }
-    } catch {}
+    } catch { }
   }
   return [];
 };
@@ -50,7 +50,7 @@ const getInitialAgents = (): DeliveryAgent[] => {
           return clean;
         }
       }
-    } catch {}
+    } catch { }
   }
   return [];
 };
@@ -63,7 +63,7 @@ const getStoredOrders = (): Order[] => {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) return parsed.filter(o => !isMockOrder(o));
       }
-    } catch {}
+    } catch { }
   }
   return [];
 };
@@ -121,7 +121,7 @@ export default function AdminDelivery() {
           setAgents(data.agents);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     const handleSync = () => {
       setOrdersList(getStoredOrders());
@@ -164,7 +164,7 @@ export default function AdminDelivery() {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, approvalStatus: 'approved' }),
-    }).catch(() => {});
+    }).catch(() => { });
   };
 
   const handleReject = (id: string) => {
@@ -174,7 +174,7 @@ export default function AdminDelivery() {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, approvalStatus: 'rejected' }),
-    }).catch(() => {});
+    }).catch(() => { });
   };
 
   const openAddModal = () => {
@@ -632,7 +632,7 @@ export default function AdminDelivery() {
                     required
                     value={formEmail}
                     onChange={e => setFormEmail(e.target.value)}
-                    placeholder="rider@camsik.com"
+                    placeholder="rider@oursellers.com"
                     className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
                   />
                 </div>
@@ -685,7 +685,7 @@ export default function AdminDelivery() {
                     {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
                 </div>
-                <p className="text-[11px] text-gray-500">Riders use their phone or email and this password to sign in on Camsik Rider App.</p>
+                <p className="text-[11px] text-gray-500">Riders use their phone or email and this password to sign in on oursellers Rider App.</p>
               </div>
 
               {/* Set Commission Payout */}
@@ -1014,7 +1014,7 @@ export default function AdminDelivery() {
                           localStorage.setItem('casmik_partner_orders_v1', JSON.stringify(upP));
                         }
                       }
-                    } catch {}
+                    } catch { }
                     window.dispatchEvent(new Event('casmik_orders_updated'));
                     window.dispatchEvent(new Event('casmik_partner_orders_updated'));
                   }
@@ -1033,7 +1033,7 @@ export default function AdminDelivery() {
                         pickupSlot: updatedOrder.pickupSlot,
                       }),
                     });
-                  } catch {}
+                  } catch { }
 
                   triggerNotification({
                     type: 'status_update',

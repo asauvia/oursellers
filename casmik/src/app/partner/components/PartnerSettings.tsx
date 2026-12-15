@@ -1,17 +1,17 @@
 'use client';
 import React, { useState } from 'react';
 import { Partner } from '@/lib/casmikData';
-import { 
-  Settings, 
-  Bell, 
-  Shield, 
-  Smartphone, 
-  CheckCircle2, 
-  Save, 
-  Lock, 
-  Sliders, 
-  Clock, 
-  Truck, 
+import {
+  Settings,
+  Bell,
+  Shield,
+  Smartphone,
+  CheckCircle2,
+  Save,
+  Lock,
+  Sliders,
+  Clock,
+  Truck,
   AlertCircle
 } from 'lucide-react';
 
@@ -150,14 +150,12 @@ export default function PartnerSettings({ partner, onUpdateSession }: PartnerSet
               <button
                 type="button"
                 onClick={() => setAutoAccept(!autoAccept)}
-                className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                  autoAccept ? 'bg-primary' : 'bg-gray-300'
-                }`}
+                className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${autoAccept ? 'bg-primary' : 'bg-gray-300'
+                  }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
-                    autoAccept ? 'translate-x-5' : 'translate-x-0'
-                  }`}
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${autoAccept ? 'translate-x-5' : 'translate-x-0'
+                    }`}
                 />
               </button>
             </div>
@@ -203,9 +201,8 @@ export default function PartnerSettings({ partner, onUpdateSession }: PartnerSet
                 <button
                   type="button"
                   onClick={() => setWhatsappAlerts(!whatsappAlerts)}
-                  className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                    whatsappAlerts ? 'bg-emerald-600' : 'bg-gray-300'
-                  }`}
+                  className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${whatsappAlerts ? 'bg-emerald-600' : 'bg-gray-300'
+                    }`}
                 >
                   <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${whatsappAlerts ? 'translate-x-5' : 'translate-x-0'}`} />
                 </button>
@@ -219,9 +216,8 @@ export default function PartnerSettings({ partner, onUpdateSession }: PartnerSet
                 <button
                   type="button"
                   onClick={() => setSmsAlerts(!smsAlerts)}
-                  className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                    smsAlerts ? 'bg-primary' : 'bg-gray-300'
-                  }`}
+                  className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${smsAlerts ? 'bg-primary' : 'bg-gray-300'
+                    }`}
                 >
                   <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${smsAlerts ? 'translate-x-5' : 'translate-x-0'}`} />
                 </button>
@@ -235,9 +231,8 @@ export default function PartnerSettings({ partner, onUpdateSession }: PartnerSet
                 <button
                   type="button"
                   onClick={() => setEmailDigest(!emailDigest)}
-                  className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                    emailDigest ? 'bg-primary' : 'bg-gray-300'
-                  }`}
+                  className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${emailDigest ? 'bg-primary' : 'bg-gray-300'
+                    }`}
                 >
                   <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${emailDigest ? 'translate-x-5' : 'translate-x-0'}`} />
                 </button>
@@ -288,7 +283,7 @@ export default function PartnerSettings({ partner, onUpdateSession }: PartnerSet
               Assigned Store Hub
             </div>
             <p className="text-xs mt-1 text-amber-800">
-              For changes to your store trade name, bank accounts, or verified territory pin codes, contact Camsik Super Admin or your territory manager.
+              For changes to your store trade name, bank accounts, or verified territory pin codes, contact oursellers Super Admin or your territory manager.
             </p>
           </div>
         </div>

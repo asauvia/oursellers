@@ -83,7 +83,10 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         return;
       }
       if (name.length < 3) {
-        _showErrorSnackBar(context, 'Full name must be at least 3 characters long');
+        _showErrorSnackBar(
+          context,
+          'Full name must be at least 3 characters long',
+        );
         return;
       }
 
@@ -93,18 +96,26 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         return;
       }
       if (phone.length != 10 || !RegExp(r'^[6-9]\d{9}$').hasMatch(phone)) {
-        _showErrorSnackBar(context, 'Mobile number must be exactly 10 digits starting with 6, 7, 8 or 9');
+        _showErrorSnackBar(
+          context,
+          'Mobile number must be exactly 10 digits starting with 6, 7, 8 or 9',
+        );
         return;
       }
 
       final email = _emailController.text.trim().toLowerCase();
-      final emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+      final emailRegex = RegExp(
+        r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+      );
       if (email.isEmpty) {
         _showErrorSnackBar(context, 'Please enter email address');
         return;
       }
       if (!emailRegex.hasMatch(email)) {
-        _showErrorSnackBar(context, 'Please enter a valid email address (e.g. partner@gmail.com)');
+        _showErrorSnackBar(
+          context,
+          'Please enter a valid email address (e.g. partner@gmail.com)',
+        );
         return;
       }
 
@@ -114,7 +125,10 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         return;
       }
       if (password.length < 6) {
-        _showErrorSnackBar(context, 'Password must be at least 6 characters long');
+        _showErrorSnackBar(
+          context,
+          'Password must be at least 6 characters long',
+        );
         return;
       }
       if (password != _confirmPasswordController.text) {
@@ -129,7 +143,10 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         return;
       }
       if (storeName.length < 3) {
-        _showErrorSnackBar(context, 'Store name must be at least 3 characters long');
+        _showErrorSnackBar(
+          context,
+          'Store name must be at least 3 characters long',
+        );
         return;
       }
 
@@ -165,7 +182,10 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         return;
       }
       if (address.length < 5) {
-        _showErrorSnackBar(context, 'Store address must be at least 5 characters long');
+        _showErrorSnackBar(
+          context,
+          'Store address must be at least 5 characters long',
+        );
         return;
       }
       setState(() => _currentStep = 3);
@@ -177,26 +197,42 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         return;
       }
       if (pan.length != 10 || !panRegex.hasMatch(pan)) {
-        _showErrorSnackBar(context, 'Invalid PAN format. Must be 10 characters (e.g. ABCDE1234F)');
+        _showErrorSnackBar(
+          context,
+          'Invalid PAN format. Must be 10 characters (e.g. ABCDE1234F)',
+        );
         return;
       }
 
       final gst = _gstController.text.trim().toUpperCase();
       if (gst.isNotEmpty) {
-        final gstRegex = RegExp(r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$');
+        final gstRegex = RegExp(
+          r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$',
+        );
         if (gst.length != 15 || !gstRegex.hasMatch(gst)) {
-          _showErrorSnackBar(context, 'Invalid GSTIN format. Must be 15 characters (e.g. 29ABCDE1234F1Z5)');
+          _showErrorSnackBar(
+            context,
+            'Invalid GSTIN format. Must be 15 characters (e.g. 29ABCDE1234F1Z5)',
+          );
           return;
         }
       }
 
       final accountNo = _bankAccountController.text.trim();
       if (accountNo.isEmpty) {
-        _showErrorSnackBar(context, 'Please enter settlement bank account number');
+        _showErrorSnackBar(
+          context,
+          'Please enter settlement bank account number',
+        );
         return;
       }
-      if (accountNo.length < 9 || accountNo.length > 18 || !RegExp(r'^\d{9,18}$').hasMatch(accountNo)) {
-        _showErrorSnackBar(context, 'Bank account number must be between 9 and 18 digits');
+      if (accountNo.length < 9 ||
+          accountNo.length > 18 ||
+          !RegExp(r'^\d{9,18}$').hasMatch(accountNo)) {
+        _showErrorSnackBar(
+          context,
+          'Bank account number must be between 9 and 18 digits',
+        );
         return;
       }
 
@@ -207,12 +243,18 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         return;
       }
       if (ifsc.length != 11 || !ifscRegex.hasMatch(ifsc)) {
-        _showErrorSnackBar(context, 'Invalid IFSC format. Must be 11 characters (e.g. HDFC0001234)');
+        _showErrorSnackBar(
+          context,
+          'Invalid IFSC format. Must be 11 characters (e.g. HDFC0001234)',
+        );
         return;
       }
 
       if (!_agreeTerms) {
-        _showErrorSnackBar(context, 'Please accept Partner Terms & Conditions to proceed');
+        _showErrorSnackBar(
+          context,
+          'Please accept Partner Terms & Conditions to proceed',
+        );
         return;
       }
 
@@ -224,11 +266,15 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         password: _passwordController.text.trim(),
         storeName: _storeNameController.text.trim(),
         city: _cityController.text.trim(),
-        state: _stateController.text.trim().isNotEmpty ? _stateController.text.trim() : 'Karnataka',
+        state: _stateController.text.trim().isNotEmpty
+            ? _stateController.text.trim()
+            : 'Karnataka',
         pinCode: _pinCodeController.text.trim(),
         address: _addressController.text.trim(),
         panNumber: _panController.text.trim().toUpperCase(),
-        gstNumber: _gstController.text.trim().isNotEmpty ? _gstController.text.trim().toUpperCase() : null,
+        gstNumber: _gstController.text.trim().isNotEmpty
+            ? _gstController.text.trim().toUpperCase()
+            : null,
         accountNumber: _bankAccountController.text.trim(),
         ifscCode: _ifscController.text.trim().toUpperCase(),
       );
@@ -313,7 +359,10 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
 
                   return Center(
                     child: SingleChildScrollView(
-                      padding: EdgeInsets.symmetric(horizontal: 5.5.w, vertical: 2.5.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 5.5.w,
+                        vertical: 2.5.h,
+                      ),
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 480),
                         child: Column(
@@ -327,12 +376,20 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
                                     if (_currentStep > 1) {
                                       setState(() => _currentStep--);
                                     } else {
-                                      Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+                                      Navigator.of(
+                                        context,
+                                      ).pushReplacementNamed(AppRoutes.login);
                                     }
                                   },
-                                  icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white70, size: 20),
+                                  icon: const Icon(
+                                    Icons.arrow_back_ios_new_rounded,
+                                    color: Colors.white70,
+                                    size: 20,
+                                  ),
                                   style: IconButton.styleFrom(
-                                    backgroundColor: Colors.white.withValues(alpha: 0.05),
+                                    backgroundColor: Colors.white.withValues(
+                                      alpha: 0.05,
+                                    ),
                                     padding: const EdgeInsets.all(10),
                                   ),
                                 ),
@@ -369,10 +426,16 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
                                 final isPassed = step <= _currentStep;
                                 return Expanded(
                                   child: Container(
-                                    margin: EdgeInsets.symmetric(horizontal: 1.w),
+                                    margin: EdgeInsets.symmetric(
+                                      horizontal: 1.w,
+                                    ),
                                     height: 4.5,
                                     decoration: BoxDecoration(
-                                      color: isPassed ? AppColors.primary : Colors.white.withValues(alpha: 0.12),
+                                      color: isPassed
+                                          ? AppColors.primary
+                                          : Colors.white.withValues(
+                                              alpha: 0.12,
+                                            ),
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                   ),
@@ -384,9 +447,14 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
 
                             // Main Step Form Card
                             Container(
-                              padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 3.h),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 5.w,
+                                vertical: 3.h,
+                              ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF131A29).withValues(alpha: 0.90),
+                                color: const Color(
+                                  0xFF131A29,
+                                ).withValues(alpha: 0.90),
                                 borderRadius: BorderRadius.circular(24),
                                 border: Border.all(
                                   color: Colors.white.withValues(alpha: 0.08),
@@ -397,16 +465,21 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
                                 children: [
                                   if (_currentStep == 1) _buildStep1Personal(),
                                   if (_currentStep == 2) _buildStep2Store(),
-                                  if (_currentStep == 3) _buildStep3BankAndKyc(),
+                                  if (_currentStep == 3)
+                                    _buildStep3BankAndKyc(),
 
                                   SizedBox(height: 3.h),
 
                                   // Next / Submit Button
                                   FilledButton(
-                                    onPressed: isLoading ? null : () => _onNextStep(context),
+                                    onPressed: isLoading
+                                        ? null
+                                        : () => _onNextStep(context),
                                     style: FilledButton.styleFrom(
                                       backgroundColor: AppColors.primary,
-                                      padding: EdgeInsets.symmetric(vertical: 1.8.h),
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 1.8.h,
+                                      ),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(16),
                                       ),
@@ -417,14 +490,20 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
                                             width: 20,
                                             child: CircularProgressIndicator(
                                               strokeWidth: 2.2,
-                                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                    Colors.white,
+                                                  ),
                                             ),
                                           )
                                         : Row(
-                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
                                             children: [
                                               Text(
-                                                _currentStep < 3 ? 'Continue to Next Step' : 'Submit Application',
+                                                _currentStep < 3
+                                                    ? 'Continue to Next Step'
+                                                    : 'Submit Application',
                                                 style: TextStyle(
                                                   fontSize: 15.sp,
                                                   fontWeight: FontWeight.bold,
@@ -433,7 +512,11 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
                                               ),
                                               SizedBox(width: 2.w),
                                               Icon(
-                                                _currentStep < 3 ? Icons.arrow_forward_rounded : Icons.check_circle_outline_rounded,
+                                                _currentStep < 3
+                                                    ? Icons
+                                                          .arrow_forward_rounded
+                                                    : Icons
+                                                          .check_circle_outline_rounded,
                                                 size: 18,
                                                 color: Colors.white,
                                               ),
@@ -450,7 +533,9 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
                             Center(
                               child: TextButton(
                                 onPressed: () {
-                                  Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+                                  Navigator.of(
+                                    context,
+                                  ).pushReplacementNamed(AppRoutes.login);
                                 },
                                 child: RichText(
                                   text: TextSpan(
@@ -504,7 +589,10 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader('Personal Information', 'Primary contact for store notifications & payouts'),
+        _buildSectionHeader(
+          'Personal Information',
+          'Primary contact for store notifications & payouts',
+        ),
         SizedBox(height: 2.h),
 
         _buildTextField(
@@ -536,7 +624,7 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         _buildTextField(
           controller: _emailController,
           label: 'Email Address',
-          hint: 'partner@camsikstore.in',
+          hint: 'partner@oursellersstore.in',
           icon: Icons.mail_outline_rounded,
           keyboardType: TextInputType.emailAddress,
           inputFormatters: [
@@ -552,16 +640,17 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
           hint: 'Min. 6 characters',
           icon: Icons.lock_outline_rounded,
           obscureText: _obscurePassword,
-          inputFormatters: [
-            LengthLimitingTextInputFormatter(32),
-          ],
+          inputFormatters: [LengthLimitingTextInputFormatter(32)],
           suffixIcon: IconButton(
             icon: Icon(
-              _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+              _obscurePassword
+                  ? Icons.visibility_outlined
+                  : Icons.visibility_off_outlined,
               color: Colors.white54,
               size: 20,
             ),
-            onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+            onPressed: () =>
+                setState(() => _obscurePassword = !_obscurePassword),
           ),
         ),
         SizedBox(height: 1.8.h),
@@ -572,16 +661,18 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
           hint: 'Re-enter password',
           icon: Icons.lock_outline_rounded,
           obscureText: _obscureConfirmPassword,
-          inputFormatters: [
-            LengthLimitingTextInputFormatter(32),
-          ],
+          inputFormatters: [LengthLimitingTextInputFormatter(32)],
           suffixIcon: IconButton(
             icon: Icon(
-              _obscureConfirmPassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+              _obscureConfirmPassword
+                  ? Icons.visibility_outlined
+                  : Icons.visibility_off_outlined,
               color: Colors.white54,
               size: 20,
             ),
-            onPressed: () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
+            onPressed: () => setState(
+              () => _obscureConfirmPassword = !_obscureConfirmPassword,
+            ),
           ),
         ),
       ],
@@ -592,18 +683,19 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader('Store & Location Details', 'Physical store details where stock liquidations occur'),
+        _buildSectionHeader(
+          'Store & Location Details',
+          'Physical store details where stock liquidations occur',
+        ),
         SizedBox(height: 2.h),
 
         _buildTextField(
           controller: _storeNameController,
           label: 'Store / Business Name',
-          hint: 'e.g. Camsik Certified Hub - MG Road',
+          hint: 'e.g. oursellers Certified Hub - MG Road',
           icon: Icons.storefront_outlined,
           textCapitalization: TextCapitalization.words,
-          inputFormatters: [
-            LengthLimitingTextInputFormatter(60),
-          ],
+          inputFormatters: [LengthLimitingTextInputFormatter(60)],
         ),
         SizedBox(height: 1.8.h),
 
@@ -659,9 +751,7 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
           hint: 'Shop #, Street, Commercial complex, Landmark...',
           icon: Icons.home_work_outlined,
           maxLines: 2,
-          inputFormatters: [
-            LengthLimitingTextInputFormatter(150),
-          ],
+          inputFormatters: [LengthLimitingTextInputFormatter(150)],
         ),
       ],
     );
@@ -671,7 +761,10 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader('Business Documents & Bank Details', 'Required for instant wallet payouts & verification'),
+        _buildSectionHeader(
+          'Business Documents & Bank Details',
+          'Required for instant wallet payouts & verification',
+        ),
         SizedBox(height: 2.h),
 
         _buildTextField(
@@ -750,8 +843,11 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
                 ),
                 Expanded(
                   child: Text(
-                    'I confirm that all store, KYC and bank information provided is accurate and agree to Camsik Partner Terms.',
-                    style: TextStyle(color: const Color(0xFF94A3B8), fontSize: 14.sp),
+                    'I confirm that all store, KYC and bank information provided is accurate and agree to oursellers Partner Terms.',
+                    style: TextStyle(
+                      color: const Color(0xFF94A3B8),
+                      fontSize: 14.sp,
+                    ),
                   ),
                 ),
               ],
@@ -777,10 +873,7 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
         SizedBox(height: 0.4.h),
         Text(
           subtitle,
-          style: TextStyle(
-            color: const Color(0xFF94A3B8),
-            fontSize: 14.sp,
-          ),
+          style: TextStyle(color: const Color(0xFF94A3B8), fontSize: 14.sp),
         ),
       ],
     );
@@ -817,32 +910,43 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
           textCapitalization: textCapitalization,
           inputFormatters: inputFormatters,
           maxLines: maxLines,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 14.5.sp,
-          ),
+          style: TextStyle(color: Colors.white, fontSize: 14.5.sp),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
               color: Colors.white.withValues(alpha: 0.28),
               fontSize: 14.sp,
             ),
-            prefixIcon: Icon(icon, color: AppColors.primary.withValues(alpha: 0.8), size: 20),
+            prefixIcon: Icon(
+              icon,
+              color: AppColors.primary.withValues(alpha: 0.8),
+              size: 20,
+            ),
             suffixIcon: suffixIcon,
             filled: true,
             fillColor: Colors.white.withValues(alpha: 0.04),
-            contentPadding: EdgeInsets.symmetric(horizontal: 4.w, vertical: maxLines > 1 ? 1.4.h : 1.6.h),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 4.w,
+              vertical: maxLines > 1 ? 1.4.h : 1.6.h,
+            ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+              borderSide: BorderSide(
+                color: Colors.white.withValues(alpha: 0.08),
+              ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+              borderSide: BorderSide(
+                color: Colors.white.withValues(alpha: 0.08),
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+              borderSide: const BorderSide(
+                color: AppColors.primary,
+                width: 1.5,
+              ),
             ),
           ),
         ),
@@ -850,4 +954,3 @@ class _PartnerRegisterScreenState extends State<PartnerRegisterScreen> {
     );
   }
 }
-
