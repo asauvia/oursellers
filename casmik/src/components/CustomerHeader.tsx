@@ -407,7 +407,7 @@ export default function CustomerHeader() {
             <nav className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
               <Link
                 href="/"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-900 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-900 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Home
               </Link>
@@ -572,13 +572,13 @@ export default function CustomerHeader() {
 
               <Link
                 href="/buy-refurbished"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Buy Refurbished
               </Link>
               <Link
                 href="/rental-cameras"
-                className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50/70 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50/70 transition-colors whitespace-nowrap"
               >
                 <Camera size={14} className="text-rose-600 shrink-0" />
                 <span>Rent Cameras</span>
@@ -586,43 +586,43 @@ export default function CustomerHeader() {
               </Link>
               <Link
                 href="/exchange-device"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Exchange
               </Link>
               <Link
                 href="/my-orders"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 My Orders
               </Link>
               <Link
                 href="/track-order"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Track Order
               </Link>
               <Link
                 href="/how-it-works"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 How It Works
               </Link>
               <Link
                 href="/why-camsik"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Why oursellers
               </Link>
               <Link
                 href="/faq"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 FAQ
               </Link>
               <Link
                 href="/contact-us"
-                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
+                className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 transition-colors whitespace-nowrap"
               >
                 Contact
               </Link>
