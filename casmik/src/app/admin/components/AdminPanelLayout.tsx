@@ -175,13 +175,14 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
   const SidebarContent = () => (
     <>
       <div className={`flex items-center h-16 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
-        <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-black text-sm">R</span>
-        </div>
+        <img
+          src="/ourseller-logo.png"
+          alt="OurSeller"
+          className={`${collapsed ? 'h-8 w-8 object-contain' : 'h-9 w-auto object-contain'} bg-white rounded-lg p-1 flex-shrink-0`}
+        />
         {!collapsed && (
           <div>
-            <p className="font-black text-white text-sm leading-none">oursellers</p>
-            <p className="text-xs text-white/40 leading-none mt-0.5">Super Admin</p>
+            <p className="text-xs text-white/60 font-semibold leading-none">Super Admin</p>
           </div>
         )}
       </div>

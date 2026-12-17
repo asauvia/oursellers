@@ -200,24 +200,12 @@ export default function CustomerHeader() {
         <div className="max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 xl:px-10 w-full">
           <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4 lg:gap-6">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-shrink-0 group">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
-                <div className="relative flex items-center justify-center">
-                  <Camera className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.2} />
-                  <span className="absolute -top-1 -right-1 w-2 h-2 sm:w-2.5 sm:h-2.5 bg-white rounded-full border-2 border-emerald-500 animate-pulse" />
-                </div>
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center tracking-tight leading-none">
-                  <span className="font-black text-xl sm:text-2xl text-slate-900">our</span>
-                  <span className="font-black text-xl sm:text-2xl bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
-                    sellers
-                  </span>
-                </div>
-                <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5 leading-none hidden xs:block">
-                  Electronics & Cameras
-                </span>
-              </div>
+            <Link href="/" className="flex items-center gap-2.5 flex-shrink-0 group">
+              <img
+                src="/ourseller-logo.png"
+                alt="OurSeller"
+                className="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+              />
             </Link>
 
             {/* Live Search Bar — Desktop */}

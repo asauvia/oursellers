@@ -95,11 +95,12 @@ export default function Footer({ prefilledDevice }) {
 
         {/* Footer Bottom */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-slate-400">
-          <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-emerald-500 flex items-center justify-center text-slate-950 font-extrabold text-sm">
-              r
-            </span>
-            <span className="font-bold text-white text-sm">oursellers</span>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/ourseller-logo.png"
+              alt="OurSeller"
+              className="h-8 w-auto object-contain bg-white rounded-lg px-2 py-0.5"
+            />
             <span>· Verified ReCommerce Ecosystem</span>
           </div>
           <div className="flex flex-wrap items-center gap-5">

@@ -129,16 +129,12 @@ export default function CustomerFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
           {/* Brand Info */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-emerald-500/25">
-                <Camera size={22} />
-              </div>
-              <div>
-                <span className="font-black text-2xl text-white tracking-tight">oursellers</span>
-                <span className="block text-[10px] font-semibold text-emerald-400 uppercase tracking-widest -mt-1">
-                  Tech &amp; Cameras ReCommerce
-                </span>
-              </div>
+            <Link href="/" className="inline-flex items-center gap-3 mb-4">
+              <img
+                src="/ourseller-logo.png"
+                alt="OurSeller"
+                className="h-11 w-auto object-contain bg-white rounded-xl px-2.5 py-1 shadow-lg"
+              />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed mb-6">
               India&apos;s leading tech ReCommerce platform. Buy, sell, or exchange smartphones, iPhones, MacBooks, laptops, tablets, DSLRs, mirrorless cameras &amp; creator gear with instant bank payout, 45-point testing &amp; certified warranty.

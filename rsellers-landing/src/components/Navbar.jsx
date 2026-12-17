@@ -16,17 +16,14 @@ export default function Navbar({ onOpenQuote }) {
     <header className="sticky top-0 z-50 glass-nav border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a href="#" className="flex items-center gap-2.5 shrink-0">
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-emerald-500/25">
-            r
+          <img
+            src="/ourseller-logo.png"
+            alt="OurSeller"
+            className="h-9 w-auto object-contain bg-white rounded-xl px-2 py-0.5"
+          />
+          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <ShieldCheck className="w-3 h-3" /> Verified
           </span>
-          <div className="flex items-center gap-2">
-            <span className="text-xl font-extrabold tracking-tight text-white">
-              oursellers
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              <ShieldCheck className="w-3 h-3" /> Verified
-            </span>
-          </div>
         </a>
 
         <nav className="hidden md:flex items-center gap-1">
