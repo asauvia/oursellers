@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ServicesHub from './components/ServicesHub';
@@ -6,9 +6,40 @@ import CategoriesSection from './components/CategoriesSection';
 import EcosystemSection from './components/EcosystemSection';
 import ComparisonAndFaq from './components/ComparisonAndFaq';
 import Footer from './components/Footer';
+import PrivacyPolicyPage from './components/PrivacyPolicyPage';
 
 export default function App() {
   const [selectedDevice, setSelectedDevice] = useState('');
+  const [isPrivacyPage, setIsPrivacyPage] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.location.pathname.replace(/\/+$/, '') === '/privacy-policy'
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsPrivacyPage(
+        window.location.pathname.replace(/\/+$/, '') === '/privacy-policy'
+      );
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const openPrivacyPolicy = () => {
+    window.history.pushState({}, '', '/privacy-policy');
+    setIsPrivacyPage(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goHome = () => {
+    window.history.pushState({}, '', '/');
+    setIsPrivacyPage(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (isPrivacyPage) {
+    return <PrivacyPolicyPage onBack={goHome} />;
+  }
 
   const handleSelectDevice = (deviceLabel) => {
     setSelectedDevice(deviceLabel);
@@ -35,7 +66,7 @@ export default function App() {
         <EcosystemSection />
         <ComparisonAndFaq />
       </main>
-      <Footer prefilledDevice={selectedDevice} />
+      <Footer prefilledDevice={selectedDevice} onOpenPrivacy={openPrivacyPolicy} />
     </div>
   );
 }

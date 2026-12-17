@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
 
-export default function Footer({ prefilledDevice }) {
+export default function Footer({ prefilledDevice, onOpenPrivacy }) {
   const [phone, setPhone] = useState('');
   const [device, setDevice] = useState(prefilledDevice || '');
   const [submitted, setSubmitted] = useState(false);
@@ -108,6 +108,18 @@ export default function Footer({ prefilledDevice }) {
             <a href="#catalog" className="hover:text-white transition-colors">Catalog</a>
             <a href="#ecosystem" className="hover:text-white transition-colors">Apps</a>
             <a href="#faq" className="hover:text-white transition-colors">FAQ</a>
+            <a
+              href="/privacy-policy"
+              onClick={(e) => {
+                if (onOpenPrivacy) {
+                  e.preventDefault();
+                  onOpenPrivacy();
+                }
+              }}
+              className="hover:text-white transition-colors"
+            >
+              Privacy Policy
+            </a>
           </div>
           <p>© {new Date().getFullYear()} oursellers. All rights reserved.</p>
         </div>
