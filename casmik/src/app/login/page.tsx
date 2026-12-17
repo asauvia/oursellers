@@ -362,7 +362,7 @@ export default function LoginPage() {
                       <label className="block text-xs font-bold text-slate-700">Password</label>
                       <button
                         type="button"
-                        onClick={() => alert('For password reset assistance, contact oursellers support at support@oursellers.in or +91 7081745339.')}
+                        onClick={() => alert('For password reset assistance, contact oursellers support at support@oursellers.in or +91 7310323135.')}
                         className="text-[11px] font-bold text-emerald-600 hover:underline"
                       >
                         Forgot?

@@ -290,7 +290,7 @@ class UserProfileWidget extends StatelessWidget {
               context,
               icon: Icons.support_agent_outlined,
               title: 'Customer Support',
-              subtitle: 'WhatsApp: +91 7081745339',
+              subtitle: 'WhatsApp: +91 7310323135',
               onTap: () {
                 Navigator.push(
                   context,

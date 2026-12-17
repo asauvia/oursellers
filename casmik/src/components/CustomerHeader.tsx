@@ -623,10 +623,10 @@ export default function CustomerHeader() {
               </span>
               <span className="hidden 2xl:inline">•</span>
               <a
-                href="tel:+917081745339"
+                href="tel:+917310323135"
                 className="font-bold text-slate-700 hover:text-primary transition-colors inline-flex items-center gap-1 whitespace-nowrap"
               >
-                <Phone size={12} className="text-primary" /> +91 7081745339
+                <Phone size={12} className="text-primary" /> +91 7310323135
               </a>
             </div>
           </div>

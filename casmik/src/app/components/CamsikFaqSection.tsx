@@ -274,7 +274,7 @@ export default function oursellersFaqSection() {
               Contact Support
             </Link>
             <a
-              href="https://wa.me/917081745339"
+              href="https://wa.me/917310323135"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition-all"

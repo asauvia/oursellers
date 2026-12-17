@@ -44,3 +44,8 @@ Thumbs.db
 
 # Built APKs
 release-apks/
+
+# Android release signing keys
+*.jks
+*.keystore
+**/key.properties

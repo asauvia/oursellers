@@ -202,16 +202,16 @@ export default function QuoteSummaryPanel({ sellState, currentStep }: Props) {
         <p className="text-xs text-muted-foreground mb-4">Our support team is here for you</p>
         <div className="space-y-2">
           <a
-            href="tel:+917081745339"
+            href="tel:+917310323135"
             className="flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted hover:border-primary/30 transition-all duration-150"
           >
             <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
               <Phone size={14} className="text-primary" />
             </div>
-            <span className="text-sm font-semibold text-foreground">+91 7081745339</span>
+            <span className="text-sm font-semibold text-foreground">+91 7310323135</span>
           </a>
           <a
-            href="https://wa.me/917081745339?text=Hi%20oursellers%20team,%20I%20need%20help%20with%20my%20device%20valuation"
+            href="https://wa.me/917310323135?text=Hi%20oursellers%20team,%20I%20need%20help%20with%20my%20device%20valuation"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted hover:border-emerald-500/30 transition-all duration-150"

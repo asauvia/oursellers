@@ -206,7 +206,7 @@ export default function AdminSettings() {
                   { label: 'Company Name', value: 'oursellers Technologies Pvt Ltd' },
                   { label: 'Brand Name', value: 'oursellers' },
                   { label: 'Support Email', value: 'sellatoursellers@gmail.com' },
-                  { label: 'Support Phone', value: '+91 7081745339' },
+                  { label: 'Support Phone', value: '+91 7310323135' },
                   { label: 'GST Number', value: '27AABCC1234D1Z5' },
                   { label: 'PAN Number', value: 'AABCC1234D' },
                   { label: 'Registered Address', value: 'A-315, Shanti Shopping Center, Near Mira Road Station, Mumbai, Maharashtra - 401107' },
