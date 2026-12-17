@@ -193,8 +193,8 @@ export default function CustomerHeader() {
       {/* Top Main Header */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 w-full overflow-x-clip ${scrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-border/80'
-            : 'bg-white border-b border-border'
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-border/80'
+          : 'bg-white border-b border-border'
           }`}
       >
         <div className="max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 xl:px-10 w-full">
@@ -407,8 +407,8 @@ export default function CustomerHeader() {
                   onClick={() => setMegaMenuOpen(!megaMenuOpen)}
                   onMouseEnter={() => setMegaMenuOpen(true)}
                   className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold transition-colors whitespace-nowrap ${megaMenuOpen
-                      ? 'text-emerald-700 bg-emerald-50'
-                      : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70'
+                    ? 'text-emerald-700 bg-emerald-50'
+                    : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70'
                     }`}
                 >
                   <Sparkles size={14} className="text-emerald-600 shrink-0" />
@@ -623,10 +623,10 @@ export default function CustomerHeader() {
               </span>
               <span className="hidden 2xl:inline">•</span>
               <a
-                href="tel:+918976000010"
+                href="tel:+917081745339"
                 className="font-bold text-slate-700 hover:text-primary transition-colors inline-flex items-center gap-1 whitespace-nowrap"
               >
-                <Phone size={12} className="text-primary" /> +91 8976000010
+                <Phone size={12} className="text-primary" /> +91 7081745339
               </a>
             </div>
           </div>
@@ -680,8 +680,8 @@ export default function CustomerHeader() {
                         type="button"
                         onClick={() => handleCitySelect(city)}
                         className={`flex items-center gap-2 p-3 rounded-xl border text-left transition-all ${isSelected
-                            ? 'border-purple-600 bg-purple-50/80 text-purple-800 font-bold shadow-sm'
-                            : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50 text-slate-700 font-medium'
+                          ? 'border-purple-600 bg-purple-50/80 text-purple-800 font-bold shadow-sm'
+                          : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50 text-slate-700 font-medium'
                           }`}
                       >
                         <MapPin className={`w-3.5 h-3.5 flex-shrink-0 ${isSelected ? 'text-purple-600' : 'text-slate-400'}`} />
@@ -704,8 +704,8 @@ export default function CustomerHeader() {
                       type="button"
                       onClick={() => handleCitySelect(activeCityObj)}
                       className={`p-2.5 rounded-lg border text-xs text-left font-medium transition-colors ${!selectedArea && activeCityObj.id === 'all'
-                          ? 'border-purple-600 bg-purple-50 text-purple-700 font-bold'
-                          : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                        ? 'border-purple-600 bg-purple-50 text-purple-700 font-bold'
+                        : 'border-slate-200 hover:bg-slate-50 text-slate-700'
                         }`}
                     >
                       All Localities
@@ -716,8 +716,8 @@ export default function CustomerHeader() {
                         type="button"
                         onClick={() => handleCitySelect(activeCityObj, area)}
                         className={`p-2.5 rounded-lg border text-xs text-left font-medium transition-colors ${selectedArea === area
-                            ? 'border-purple-600 bg-purple-50 text-purple-700 font-bold'
-                            : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                          ? 'border-purple-600 bg-purple-50 text-purple-700 font-bold'
+                          : 'border-slate-200 hover:bg-slate-50 text-slate-700'
                           }`}
                       >
                         {area}

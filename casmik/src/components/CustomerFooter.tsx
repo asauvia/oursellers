@@ -147,8 +147,8 @@ export default function CustomerFooter() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone size={15} className="text-purple-400 flex-shrink-0" />
-                <a href="tel:+918976000010" className="hover:text-white transition-colors">
-                  +91 8976000010 (Mon–Sun 9 AM – 9 PM)
+                <a href="tel:+917081745339" className="hover:text-white transition-colors">
+                  +91 7081745339 (Mon–Sun 9 AM – 9 PM)
                 </a>
               </div>
               <div className="flex items-center gap-2.5">

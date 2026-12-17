@@ -193,8 +193,8 @@ export default function LoginPage() {
                     setError('');
                   }}
                   className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${mode === 'login'
-                      ? 'bg-white shadow-sm text-slate-900'
-                      : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white shadow-sm text-slate-900'
+                    : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                   Sign In
@@ -206,8 +206,8 @@ export default function LoginPage() {
                     setError('');
                   }}
                   className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${mode === 'register'
-                      ? 'bg-white shadow-sm text-slate-900'
-                      : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white shadow-sm text-slate-900'
+                    : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                   Create Account
@@ -362,7 +362,7 @@ export default function LoginPage() {
                       <label className="block text-xs font-bold text-slate-700">Password</label>
                       <button
                         type="button"
-                        onClick={() => alert('For password reset assistance, contact oursellers support at support@oursellers.in or +91 8976000010.')}
+                        onClick={() => alert('For password reset assistance, contact oursellers support at support@oursellers.in or +91 7081745339.')}
                         className="text-[11px] font-bold text-emerald-600 hover:underline"
                       >
                         Forgot?

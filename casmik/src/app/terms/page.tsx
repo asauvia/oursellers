@@ -100,7 +100,7 @@ export default function TermsOfServicePage() {
                     <span>Need Clarification?</span>
                   </div>
                   <p>
-                    Contact our legal team at <a href="mailto:sellatoursellers@gmail.com" className="text-purple-400 underline">sellatoursellers@gmail.com</a> or call our helpline at <span className="text-white">+91 8976000010</span>.
+                    Contact our legal team at <a href="mailto:sellatoursellers@gmail.com" className="text-purple-400 underline">sellatoursellers@gmail.com</a> or call our helpline at <span className="text-white">+91 7081745339</span>.
                   </p>
                 </div>
               </div>

@@ -208,7 +208,7 @@ export default function AdminPrivacyPolicyPage() {
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Phone size={14} className="text-purple-400 flex-shrink-0" />
-                    <span>+91 8976000010 (Monday – Sunday, 9:00 AM – 9:00 PM IST)</span>
+                    <span>+91 7081745339 (Monday – Sunday, 9:00 AM – 9:00 PM IST)</span>
                   </div>
                 </div>
               </section>

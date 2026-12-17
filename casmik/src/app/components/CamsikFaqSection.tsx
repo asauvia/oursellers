@@ -169,8 +169,8 @@ export default function oursellersFaqSection() {
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all duration-200 ${isActive
-                      ? 'bg-slate-900 text-white shadow-md'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-sm'
+                    ? 'bg-slate-900 text-white shadow-md'
+                    : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-sm'
                     }`}
                 >
                   {cat}
@@ -210,8 +210,8 @@ export default function oursellersFaqSection() {
                 <div
                   key={faq.id}
                   className={`w-full rounded-2xl border transition-all duration-200 overflow-hidden ${isOpen
-                      ? 'bg-white border-purple-200 shadow-md'
-                      : 'bg-white/80 hover:bg-white border-slate-200/80 shadow-sm'
+                    ? 'bg-white border-purple-200 shadow-md'
+                    : 'bg-white/80 hover:bg-white border-slate-200/80 shadow-sm'
                     }`}
                 >
                   <button
@@ -274,7 +274,7 @@ export default function oursellersFaqSection() {
               Contact Support
             </Link>
             <a
-              href="https://wa.me/918976000010"
+              href="https://wa.me/917081745339"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition-all"
