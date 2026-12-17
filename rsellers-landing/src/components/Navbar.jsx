@@ -17,7 +17,7 @@ export default function Navbar({ onOpenQuote }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a href="#" className="flex items-center gap-2.5 shrink-0">
           <img
-            src="/ourseller-logo.png"
+            src="/app_logo.png"
             alt="OurSeller"
             className="h-9 w-auto object-contain bg-white rounded-xl px-2 py-0.5"
           />

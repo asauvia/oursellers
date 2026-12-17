@@ -97,7 +97,7 @@ export default function Footer({ prefilledDevice }) {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-slate-400">
           <div className="flex items-center gap-2.5">
             <img
-              src="/ourseller-logo.png"
+              src="/app_logo.png"
               alt="OurSeller"
               className="h-8 w-auto object-contain bg-white rounded-lg px-2 py-0.5"
             />

@@ -176,7 +176,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     <>
       <div className={`flex items-center h-16 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
         <img
-          src="/ourseller-logo.png"
+          src="/app_logo.png"
           alt="OurSeller"
           className={`${collapsed ? 'h-8 w-8 object-contain' : 'h-9 w-auto object-contain'} bg-white rounded-lg p-1 flex-shrink-0`}
         />

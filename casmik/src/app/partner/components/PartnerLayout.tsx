@@ -145,7 +145,7 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
     <>
       <div className={`flex items-center h-16 border-b border-gray-100 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
         <img
-          src="/ourseller-logo.png"
+          src="/app_logo.png"
           alt="OurSeller"
           className={`${collapsed ? 'h-8 w-8 object-contain' : 'h-9 w-auto object-contain'} flex-shrink-0`}
         />

@@ -202,7 +202,7 @@ export default function CustomerHeader() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 flex-shrink-0 group">
               <img
-                src="/ourseller-logo.png"
+                src="/app_logo.png"
                 alt="OurSeller"
                 className="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
               />

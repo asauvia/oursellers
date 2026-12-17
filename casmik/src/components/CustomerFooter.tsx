@@ -131,7 +131,7 @@ export default function CustomerFooter() {
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-3 mb-4">
               <img
-                src="/ourseller-logo.png"
+                src="/app_logo.png"
                 alt="OurSeller"
                 className="h-11 w-auto object-contain bg-white rounded-xl px-2.5 py-1 shadow-lg"
               />
