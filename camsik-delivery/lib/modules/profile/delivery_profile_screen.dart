@@ -125,7 +125,7 @@ class DeliveryProfileScreen extends StatelessWidget {
                   InkWell(
                     borderRadius: BorderRadius.circular(10),
                     onTap: () async {
-                      final url = Uri.parse('https://casmik-one.vercel.app/delivery/privacy');
+                      final url = Uri.parse('https://oursellers.asauvia.com/delivery/privacy');
                       try {
                         await launchUrl(url, mode: LaunchMode.externalApplication);
                       } catch (_) {}

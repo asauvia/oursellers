@@ -127,12 +127,12 @@ class ApiService {
             final uriStr = e.requestOptions.uri.toString();
             if (uriStr.contains("127.0.0.1:4028") || uriStr.contains("localhost:4028") || uriStr.contains("10.0.2.2:4028")) {
               try {
-                appLog("🔄 Unreachable local server, auto-failing over to production: https://casmik-one.vercel.app");
+                appLog("🔄 Unreachable local server, auto-failing over to production: https://oursellers.asauvia.com");
                 final retryOptions = e.requestOptions;
                 final newUri = uriStr
-                    .replaceAll("http://127.0.0.1:4028", "https://casmik-one.vercel.app")
-                    .replaceAll("http://localhost:4028", "https://casmik-one.vercel.app")
-                    .replaceAll("http://10.0.2.2:4028", "https://casmik-one.vercel.app");
+                    .replaceAll("http://127.0.0.1:4028", "https://oursellers.asauvia.com")
+                    .replaceAll("http://localhost:4028", "https://oursellers.asauvia.com")
+                    .replaceAll("http://10.0.2.2:4028", "https://oursellers.asauvia.com");
                 retryOptions.path = newUri;
                 final res = await dio.fetch(retryOptions);
                 return handler.resolve(res);

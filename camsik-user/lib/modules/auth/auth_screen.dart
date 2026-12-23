@@ -156,7 +156,7 @@ class _oursellersAuthScreenState extends State<oursellersAuthScreen> {
                           text: const TextSpan(
                             children: [
                               TextSpan(
-                                text: 'CAM',
+                                text: 'OUR',
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w900,
@@ -165,9 +165,9 @@ class _oursellersAuthScreenState extends State<oursellersAuthScreen> {
                                 ),
                               ),
                               TextSpan(
-                                text: 'SIK',
+                                text: 'SELLER',
                                 style: TextStyle(
-                                  color: Color(0xFF818CF8),
+                                  color: Color(0xFF34D399),
                                   fontWeight: FontWeight.w900,
                                   fontSize: 28,
                                   letterSpacing: -0.5,

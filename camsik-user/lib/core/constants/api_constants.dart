@@ -10,14 +10,14 @@ class ApiConstants {
   useLocalBackend
       ? "http://127.0.0.1:4028"
       :
-       "https://casmik-one.vercel.app";
+       "https://oursellers.asauvia.com";
   static const String baseUrl = "$serverUrl/api";
 
   // Fallback Server URLs for local development / testing
   static const List<String> fallbackUrls = [
     'http://localhost:4028',
-    'https://casmik-one.vercel.app',
-    'https://casmik.vercel.app',
+    'https://oursellers.asauvia.com',
+    'https://oursellers.vercel.app',
     'http://10.0.2.2:4028',
   ];
 

@@ -1,4 +1,4 @@
-package `in`.rsellers.partner
+package com.oursellers.partner
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1124,18 +1124,18 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
     String? imageUrl;
     if (name.contains('iphone')) {
       imageUrl =
-          'https://casmik-one.vercel.app/assets/images/refurbished/iphone-15-pro.png';
+          'https://oursellers.asauvia.com/assets/images/refurbished/iphone-15-pro.png';
     } else if (name.contains('oneplus')) {
       imageUrl =
-          'https://casmik-one.vercel.app/assets/images/refurbished/oneplus-12.png';
+          'https://oursellers.asauvia.com/assets/images/refurbished/oneplus-12.png';
     } else if (name.contains('macbook') || name.contains('laptop')) {
       imageUrl =
-          'https://casmik-one.vercel.app/assets/images/refurbished/macbook-air-m2.png';
+          'https://oursellers.asauvia.com/assets/images/refurbished/macbook-air-m2.png';
     } else if (name.contains('dslr') ||
         name.contains('canon') ||
         name.contains('camera')) {
       imageUrl =
-          'https://casmik-one.vercel.app/assets/images/categories/dslr.png';
+          'https://oursellers.asauvia.com/assets/images/categories/dslr.png';
     }
     if (imageUrl != null) {
       return Image.network(

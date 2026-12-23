@@ -2,7 +2,7 @@ class ApiConstants {
   ApiConstants._();
 
   // Primary Server & API Base URL
-  static String serverUrl = "https://casmik-one.vercel.app";
+  static String serverUrl = "https://oursellers.asauvia.com";
   static String get baseUrl => "$serverUrl/api";
 
   // Fallback Server URLs for local development / testing
@@ -10,8 +10,8 @@ class ApiConstants {
     'http://localhost:4028',
     'http://10.83.192.150:4028',
     'http://10.0.2.2:4028',
-    'https://casmik-one.vercel.app',
-    'https://casmik.vercel.app',
+    'https://oursellers.asauvia.com',
+    'https://oursellers.vercel.app',
   ];
 
   // ── Authentication Endpoints ──

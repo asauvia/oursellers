@@ -187,9 +187,9 @@ class _AdminServerSettingsScreenState extends State<AdminServerSettingsScreen> {
 
             _buildPresetOption(
               title: 'Production (Vercel)',
-              subtitle: 'Live Cloud deployment: https://casmik-one.vercel.app',
-              url: 'https://casmik-one.vercel.app',
-              isActive: activeUrl == 'https://casmik-one.vercel.app',
+              subtitle: 'Live Cloud deployment: https://oursellers.asauvia.com',
+              url: 'https://oursellers.asauvia.com',
+              isActive: activeUrl == 'https://oursellers.asauvia.com',
             ),
             const SizedBox(height: 24),
 

@@ -310,7 +310,7 @@ class _ProfileView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                     onTap: () async {
                       final url = Uri.parse(
-                        'https://casmik-one.vercel.app/partner/privacy',
+                        'https://oursellers.asauvia.com/partner/privacy',
                       );
                       try {
                         await launchUrl(
